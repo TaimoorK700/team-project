@@ -6,7 +6,8 @@ import java.beans.PropertyChangeSupport;
 public final class RoadRestrictionDetailsViewModel {
     public static final String DETAILS_PROPERTY = "roadRestrictionDetails";
 
-    private final PropertyChangeSupport changes = new PropertyChangeSupport(this);
+    private final PropertyChangeSupport changes =
+            new PropertyChangeSupport(this);
     private String details = "";
     private String error = "";
     private boolean bookmarked;
@@ -28,21 +29,21 @@ public final class RoadRestrictionDetailsViewModel {
     }
 
     // Change the state together before telling the Swing panel to redraw.
-    void showDetails(String details, boolean bookmarked) {
+    void showDetails(final String details, final boolean bookmarked) {
         this.details = details;
         this.bookmarked = bookmarked;
         error = "";
         changes.firePropertyChange(DETAILS_PROPERTY, null, details);
     }
 
-    void showError(String message) {
+    void showError(final String message) {
         details = "";
         bookmarked = false;
         error = message;
         changes.firePropertyChange(DETAILS_PROPERTY, null, message);
     }
 
-    public void addPropertyChangeListener(PropertyChangeListener listener) {
+    public void addPropertyChangeListener(final PropertyChangeListener listener) {
         changes.addPropertyChangeListener(listener);
     }
 }

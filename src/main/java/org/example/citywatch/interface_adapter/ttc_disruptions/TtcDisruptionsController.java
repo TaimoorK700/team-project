@@ -5,7 +5,7 @@ import org.example.citywatch.use_case.ttc_disruptions.TtcDisruptionsInputBoundar
 public class TtcDisruptionsController {
     private final TtcDisruptionsInputBoundary interactor;
 
-    public TtcDisruptionsController(TtcDisruptionsInputBoundary interactor) {
+    public TtcDisruptionsController(final TtcDisruptionsInputBoundary interactor) {
         this.interactor = interactor;
     }
 

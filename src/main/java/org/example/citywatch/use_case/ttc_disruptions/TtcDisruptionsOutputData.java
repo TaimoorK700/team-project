@@ -9,18 +9,22 @@ import java.util.Optional;
  */
 public final class TtcDisruptionsOutputData {
 
-    public final Optional<Instant> retrievedAt;     // when the alerts were fetched
+    public final Optional<Instant> retrievedAt;
+            // when the alerts were fetched
     public final boolean hasSubscriptions;
     public final List<AlertRow> matches;
     public final List<AlertRow> generalAdvisories;
 
     /**
-     * @param retrievedAt when the TTC snapshot was fetched, or empty if there is none
+     * @param retrievedAt      when the TTC snapshot was fetched, or empty if
+     *                        there is none
      * @param hasSubscriptions whether the user follows any route or station
-     * @param result the matcher result
+     * @param result           the matcher result
      */
-    public TtcDisruptionsOutputData(Optional<Instant> retrievedAt, boolean hasSubscriptions,
-                                    List<AlertRow> matches, List<AlertRow> generalAdvisories) {
+    public TtcDisruptionsOutputData(final Optional<Instant> retrievedAt,
+                                    final boolean hasSubscriptions,
+                                    final List<AlertRow> matches,
+                                    final List<AlertRow> generalAdvisories) {
         this.retrievedAt = retrievedAt;
         this.hasSubscriptions = hasSubscriptions;
         this.matches = List.copyOf(matches);
@@ -34,12 +38,15 @@ public final class TtcDisruptionsOutputData {
         public final String alertId;
         public final String title;
         public final Optional<String> description;
-        public final List<String> affectedNames;    // Display names of the affected subscriptions
+        public final List<String> affectedNames;
+                // Display names of the affected subscriptions
         public final List<PeriodRow> periods;
         public final Optional<String> sourceUrl;
 
-        public AlertRow(String alertId, String title, Optional<String> description,
-                        List<String> affectedNames, List<PeriodRow> periods, Optional<String> sourceUrl) {
+        public AlertRow(final String alertId, final String title,
+                        final Optional<String> description,
+                        final List<String> affectedNames, final List<PeriodRow> periods,
+                        final Optional<String> sourceUrl) {
             this.alertId = alertId;
             this.title = title;
             this.description = description;
@@ -56,7 +63,7 @@ public final class TtcDisruptionsOutputData {
         public final Optional<Instant> start;
         public final Optional<Instant> end;
 
-        public PeriodRow(Optional<Instant> start, Optional<Instant> end) {
+        public PeriodRow(final Optional<Instant> start, final Optional<Instant> end) {
             this.start = start;
             this.end = end;
         }

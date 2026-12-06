@@ -9,21 +9,23 @@ public final class SavedLocation {
     private final Coordinates coordinates;
     private final double radiusMetres;
 
-    public SavedLocation(String id, String label,
-                         Coordinates coordinates, double radiusMetres) {
+    public SavedLocation(final String id, final String label,
+                         final Coordinates coordinates, final double radiusMetres) {
         this(id, label, "", coordinates, radiusMetres);
     }
 
-    public SavedLocation(String id, String label, String address,
-                         Coordinates coordinates, double radiusMetres) {
+    public SavedLocation(final String id, final String label, final String address,
+                         final Coordinates coordinates, final double radiusMetres) {
         if (!Double.isFinite(radiusMetres) || radiusMetres <= 0) {
-            throw new IllegalArgumentException("Radius must be finite and positive.");
+            throw new IllegalArgumentException(
+                    "Radius must be finite and positive.");
         }
 
         this.id = Checks.text(id);
         this.label = Checks.text(label);
         this.address = Objects.requireNonNull(address);
-        this.coordinates = Objects.requireNonNull(coordinates, "Coordinates are required.");
+        this.coordinates = Objects.requireNonNull(coordinates,
+                "Coordinates are required.");
         this.radiusMetres = radiusMetres;
     }
 

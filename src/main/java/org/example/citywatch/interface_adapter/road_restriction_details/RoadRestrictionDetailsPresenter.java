@@ -1,5 +1,11 @@
 package org.example.citywatch.interface_adapter.road_restriction_details;
 
+import org.example.citywatch.entity.EffectivePeriod;
+import org.example.citywatch.entity.Incident;
+import org.example.citywatch.use_case.road_restriction_details.RoadRestrictionDetailsOutputBoundary;
+import org.example.citywatch.use_case.road_restriction_details.RoadRestrictionDetailsOutputData;
+
+import javax.swing.SwingUtilities;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -16,9 +22,11 @@ public final class RoadRestrictionDetailsPresenter implements RoadRestrictionDet
     private final RoadRestrictionDetailsViewModel viewModel;
     private final DateTimeFormatter timeFormat;
 
-    public RoadRestrictionDetailsPresenter(RoadRestrictionDetailsViewModel viewModel, ZoneId zone) {
+    public RoadRestrictionDetailsPresenter(
+            final RoadRestrictionDetailsViewModel viewModel, final ZoneId zone) {
         this.viewModel = viewModel;
-        timeFormat = DateTimeFormatter.ofPattern("d MMM yyyy, h:mm a", Locale.ENGLISH).withZone(zone);
+        timeFormat = DateTimeFormatter.ofPattern("d MMM yyyy, h:mm a",
+                Locale.ENGLISH).withZone(zone);
     }
 
     @Override
@@ -33,7 +41,9 @@ public final class RoadRestrictionDetailsPresenter implements RoadRestrictionDet
                 .append(" m from ").append(data.matchedLocationLabel).append('\n');
 
         if (!data.listed) {
-            text.append("Status: No longer listed by source. Showing last-known details.\n");
+            text.append(
+                    "Status: No longer listed by source. Showing last-known "
+                            + "details.\n");
         }
 
         if (data.periods.isEmpty()) {
@@ -53,16 +63,17 @@ public final class RoadRestrictionDetailsPresenter implements RoadRestrictionDet
     }
 
     @Override
-    public void presentError(String message) {
+    public void presentError(final String message) {
         onEventThread(() -> viewModel.showError(message));
     }
 
-    private String formatTime(Optional<Instant> time) {
+    private String formatTime(final Optional<Instant> time) {
         return time.map(timeFormat::format).orElse("Unavailable");
     }
 
-    private static void onEventThread(Runnable action) {
-        // File access runs in the background. Swing receives updates on its event thread.
+    private static void onEventThread(final Runnable action) {
+        // File access runs in the background. Swing receives updates on its
+        // event thread.
         if (SwingUtilities.isEventDispatchThread()) {
             action.run();
         } else {

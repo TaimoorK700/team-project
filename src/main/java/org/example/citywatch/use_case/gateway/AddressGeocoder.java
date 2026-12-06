@@ -1,8 +1,8 @@
 package org.example.citywatch.use_case.gateway;
 
-import java.util.List;
-
 import org.example.citywatch.entity.Coordinates;
+
+import java.util.List;
 
 public interface AddressGeocoder {
     List<Match> lookup(String address) throws DataAccessException;
@@ -13,8 +13,9 @@ public interface AddressGeocoder {
         public final Coordinates coordinates;
         public final boolean exact;
 
-        public Match(String address, String municipality, Coordinates coordinates,
-                     boolean exact) {
+        public Match(final String address, final String municipality,
+                     final Coordinates coordinates,
+                     final boolean exact) {
             this.address = address;
             this.municipality = municipality;
             this.coordinates = coordinates;

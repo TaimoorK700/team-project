@@ -10,7 +10,9 @@ public final class NearbyRoadRestrictionMatch {
     private final double distanceMeters;
 
 
-    public NearbyRoadRestrictionMatch(Incident incident, SavedLocation matchedLocation, double distanceMeters) {
+    public NearbyRoadRestrictionMatch(final Incident incident,
+                                      final SavedLocation matchedLocation,
+                                      final double distanceMeters) {
         this.incident = incident;
         this.matchedLocation = matchedLocation;
         this.distanceMeters = distanceMeters;

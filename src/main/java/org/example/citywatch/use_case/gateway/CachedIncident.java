@@ -1,19 +1,27 @@
 package org.example.citywatch.use_case.gateway;
 
-import java.util.*;
-import java.time.*;
-import org.example.citywatch.entity.*;
+import org.example.citywatch.entity.Incident;
+import org.example.citywatch.entity.IncidentUpdate;
 
-/** Immutable shared value used by CityWatch. */
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+
+/**
+ * Immutable shared value used by CityWatch.
+ */
 public final class CachedIncident {
     private final Incident incident;
     private final boolean listed;
     private final List<IncidentUpdate> updates;
 
-    public CachedIncident(Incident incident, boolean listed, List<IncidentUpdate> updates) {
+    public CachedIncident(final Incident incident, final boolean listed,
+                          final List<IncidentUpdate> updates) {
         Set<String> ids = new HashSet<>();
         for (IncidentUpdate update : updates) {
-            if (!update.getIncidentKey().equals(incident.getKey()) || !ids.add(update.getId())) {
+            if (!update.getIncidentKey().equals(incident.getKey()) || !ids.add(
+                    update.getId())) {
                 throw new IllegalArgumentException("Invalid report history");
             }
         }
@@ -22,10 +30,16 @@ public final class CachedIncident {
         this.updates = List.copyOf(updates);
     }
 
-    public Incident getIncident() { return incident; }
+    public Incident getIncident() {
+        return incident;
+    }
 
-    public boolean getListed() { return listed; }
+    public boolean getListed() {
+        return listed;
+    }
 
-    public List<IncidentUpdate> getUpdates() { return updates; }
+    public List<IncidentUpdate> getUpdates() {
+        return updates;
+    }
 
 }

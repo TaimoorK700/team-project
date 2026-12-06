@@ -1,5 +1,17 @@
 package org.example.citywatch.data_access.profile;
 
+import org.example.citywatch.entity.Bookmark;
+import org.example.citywatch.entity.Coordinates;
+import org.example.citywatch.entity.IncidentKey;
+import org.example.citywatch.entity.IncidentSource;
+import org.example.citywatch.entity.RankingWeights;
+import org.example.citywatch.entity.SavedLocation;
+import org.example.citywatch.entity.TransitSubscription;
+import org.example.citywatch.entity.UserPreferences;
+import org.example.citywatch.entity.UserProfile;
+import org.example.citywatch.use_case.gateway.DataAccessException;
+import org.example.citywatch.use_case.gateway.ProfileRepository;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -19,18 +31,6 @@ import java.util.Optional;
 import java.util.Properties;
 import java.util.Set;
 
-import org.example.citywatch.entity.Bookmark;
-import org.example.citywatch.entity.Coordinates;
-import org.example.citywatch.entity.IncidentKey;
-import org.example.citywatch.entity.IncidentSource;
-import org.example.citywatch.entity.RankingWeights;
-import org.example.citywatch.entity.SavedLocation;
-import org.example.citywatch.entity.TransitSubscription;
-import org.example.citywatch.entity.UserPreferences;
-import org.example.citywatch.entity.UserProfile;
-import org.example.citywatch.use_case.gateway.DataAccessException;
-import org.example.citywatch.use_case.gateway.ProfileRepository;
-
 public final class FileProfileRepository implements ProfileRepository {
     private static final String FORMAT_VERSION = "2";
     private static final List<String> MANAGED_PREFIXES = List.of(
@@ -42,12 +42,13 @@ public final class FileProfileRepository implements ProfileRepository {
 
     private final Path file;
 
-    public FileProfileRepository(Path file) {
+    public FileProfileRepository(final Path file) {
         this.file = file.toAbsolutePath().normalize();
     }
 
     @Override
-    public synchronized Optional<UserProfile> load() throws DataAccessException {
+    public synchronized Optional<UserProfile> load()
+            throws DataAccessException {
         Properties properties = readProperties();
 
         if (properties == null) {
@@ -58,14 +59,14 @@ public final class FileProfileRepository implements ProfileRepository {
     }
 
     @Override
-    public synchronized void save(UserProfile profile) throws DataAccessException {
+    public synchronized void save(final UserProfile profile)
+            throws DataAccessException {
         Objects.requireNonNull(profile, "Profile is required.");
 
         Properties properties = readProperties();
         if (properties == null) {
             properties = new Properties();
-        }
-        else {
+        } else {
             // Refuse to overwrite corrupt or unsupported profile data.
             decode(properties);
         }
@@ -94,16 +95,18 @@ public final class FileProfileRepository implements ProfileRepository {
             }
 
             return properties;
-        }
-        catch (IOException | IllegalArgumentException | SecurityException exception) {
+        } catch (IOException | IllegalArgumentException |
+                 SecurityException exception) {
             throw new DataAccessException(
                     "Could not read " + file
-                            + ". Check its permissions and contents, then reload.",
+                            + ". Check its permissions and contents, then "
+                            + "reload.",
                     exception);
         }
     }
 
-    private void writeProperties(Properties properties) throws DataAccessException {
+    private void writeProperties(final Properties properties)
+            throws DataAccessException {
         Path temporary = null;
 
         try {
@@ -118,27 +121,27 @@ public final class FileProfileRepository implements ProfileRepository {
             Files.move(temporary, file,
                     StandardCopyOption.ATOMIC_MOVE,
                     StandardCopyOption.REPLACE_EXISTING);
-        }
-        catch (IOException | SecurityException exception) {
+        } catch (IOException | SecurityException exception) {
             throw new DataAccessException(
                     "Could not safely save " + file
-                            + ". Check folder permissions, free disk space, and "
-                            + "support for atomic file replacement, then retry.",
+                            + ". Check folder permissions, free disk space, "
+                            + "and "
+                            + "support for atomic file replacement, then "
+                            + "retry.",
                     exception);
-        }
-        finally {
+        } finally {
             if (temporary != null) {
                 try {
                     Files.deleteIfExists(temporary);
-                }
-                catch (IOException | SecurityException ignored) {
+                } catch (IOException | SecurityException ignored) {
                     // Cleanup must not hide the original result.
                 }
             }
         }
     }
 
-    private UserProfile decode(Properties properties) throws DataAccessException {
+    private UserProfile decode(final Properties properties)
+            throws DataAccessException {
         try {
             String version = properties.getProperty("profile.version");
 
@@ -166,8 +169,7 @@ public final class FileProfileRepository implements ProfileRepository {
                     readPreferences(properties),
                     readSubscriptions(properties),
                     readBookmarks(properties));
-        }
-        catch (IllegalArgumentException | DateTimeException exception) {
+        } catch (IllegalArgumentException | DateTimeException exception) {
             throw new DataAccessException(
                     "Profile data in " + file
                             + " is invalid or unsupported. Correct the file "
@@ -176,7 +178,7 @@ public final class FileProfileRepository implements ProfileRepository {
         }
     }
 
-    private static List<SavedLocation> readLocations(Properties properties) {
+    private static List<SavedLocation> readLocations(final Properties properties) {
         List<SavedLocation> locations = new ArrayList<>();
         int count = readCount(properties, "savedLocations.");
 
@@ -196,7 +198,7 @@ public final class FileProfileRepository implements ProfileRepository {
         return locations;
     }
 
-    private static UserPreferences readPreferences(Properties properties) {
+    private static UserPreferences readPreferences(final Properties properties) {
         String maximumAge = required(properties, "preferences.maximumAge");
 
         Optional<Duration> age = maximumAge.isEmpty()
@@ -216,7 +218,8 @@ public final class FileProfileRepository implements ProfileRepository {
                 weights);
     }
 
-    private static Set<TransitSubscription> readSubscriptions(Properties properties) {
+    private static Set<TransitSubscription> readSubscriptions(
+            final Properties properties) {
         Set<TransitSubscription> subscriptions = new LinkedHashSet<>();
         int count = readCount(properties, "transitSubscriptions.");
 
@@ -239,7 +242,8 @@ public final class FileProfileRepository implements ProfileRepository {
         return subscriptions;
     }
 
-    private static Map<IncidentKey, Bookmark> readBookmarks(Properties properties) {
+    private static Map<IncidentKey, Bookmark> readBookmarks(
+            final Properties properties) {
         Map<IncidentKey, Bookmark> bookmarks = new LinkedHashMap<>();
         int count = readCount(properties, "bookmarks.");
 
@@ -247,15 +251,18 @@ public final class FileProfileRepository implements ProfileRepository {
             String base = "bookmarks." + i + ".";
 
             IncidentKey key = new IncidentKey(
-                    IncidentSource.valueOf(required(properties, base + "source")),
+                    IncidentSource.valueOf(
+                            required(properties, base + "source")),
                     required(properties, base + "sourceRecordId"));
 
-            String reviewed = required(properties, base + "lastReviewedUpdateId");
+            String reviewed =
+                    required(properties, base + "lastReviewedUpdateId");
 
             Bookmark bookmark = new Bookmark(
                     key,
                     Instant.parse(required(properties, base + "savedAt")),
-                    reviewed.isEmpty() ? Optional.empty() : Optional.of(reviewed));
+                    reviewed.isEmpty() ? Optional.empty() :
+                            Optional.of(reviewed));
 
             if (bookmarks.put(key, bookmark) != null) {
                 throw new IllegalArgumentException("Duplicate bookmark.");
@@ -265,7 +272,7 @@ public final class FileProfileRepository implements ProfileRepository {
         return bookmarks;
     }
 
-    private static void encode(UserProfile profile, Properties properties) {
+    private static void encode(final UserProfile profile, final Properties properties) {
         properties.setProperty("profile.version", FORMAT_VERSION);
         properties.setProperty("profile.id", profile.getId());
 
@@ -298,21 +305,29 @@ public final class FileProfileRepository implements ProfileRepository {
                 Boolean.toString(preferences.getIncludeUnknownTimes()));
 
         RankingWeights weights = preferences.getRankingWeights();
-        putNumber(properties, "preferences.weights.proximity", weights.getProximity());
-        putNumber(properties, "preferences.weights.recency", weights.getRecency());
-        putNumber(properties, "preferences.weights.category", weights.getCategory());
-        putNumber(properties, "preferences.weights.severity", weights.getSeverity());
+        putNumber(properties, "preferences.weights.proximity",
+                weights.getProximity());
+        putNumber(properties, "preferences.weights.recency",
+                weights.getRecency());
+        putNumber(properties, "preferences.weights.category",
+                weights.getCategory());
+        putNumber(properties, "preferences.weights.severity",
+                weights.getSeverity());
 
         properties.setProperty("transitSubscriptions.count",
                 Integer.toString(profile.getTransitSubscriptions().size()));
 
         int index = 0;
-        for (TransitSubscription subscription : profile.getTransitSubscriptions()) {
+        for (TransitSubscription subscription :
+                profile.getTransitSubscriptions()) {
             String base = "transitSubscriptions." + index++ + ".";
 
-            properties.setProperty(base + "type", subscription.getType().name());
-            properties.setProperty(base + "serviceId", subscription.getServiceId());
-            properties.setProperty(base + "displayName", subscription.getDisplayName());
+            properties.setProperty(base + "type",
+                    subscription.getType().name());
+            properties.setProperty(base + "serviceId",
+                    subscription.getServiceId());
+            properties.setProperty(base + "displayName",
+                    subscription.getDisplayName());
             writeStrings(properties, base + "stopIds.",
                     subscription.getAssociatedStopIds());
         }
@@ -326,14 +341,16 @@ public final class FileProfileRepository implements ProfileRepository {
             IncidentKey key = bookmark.getIncidentKey();
 
             properties.setProperty(base + "source", key.getSource().name());
-            properties.setProperty(base + "sourceRecordId", key.getSourceRecordId());
-            properties.setProperty(base + "savedAt", bookmark.getSavedAt().toString());
+            properties.setProperty(base + "sourceRecordId",
+                    key.getSourceRecordId());
+            properties.setProperty(base + "savedAt",
+                    bookmark.getSavedAt().toString());
             properties.setProperty(base + "lastReviewedUpdateId",
                     bookmark.getLastReviewedUpdateId().orElse(""));
         }
     }
 
-    private static Set<String> readStrings(Properties properties, String base) {
+    private static Set<String> readStrings(final Properties properties, final String base) {
         Set<String> values = new LinkedHashSet<>();
         int count = readCount(properties, base);
 
@@ -348,7 +365,7 @@ public final class FileProfileRepository implements ProfileRepository {
     }
 
     private static void writeStrings(
-            Properties properties, String base, Set<String> values) {
+            final Properties properties, final String base, final Set<String> values) {
         properties.setProperty(base + "count", Integer.toString(values.size()));
 
         int index = 0;
@@ -357,7 +374,7 @@ public final class FileProfileRepository implements ProfileRepository {
         }
     }
 
-    private static int readCount(Properties properties, String base) {
+    private static int readCount(final Properties properties, final String base) {
         int count = Integer.parseInt(required(properties, base + "count"));
         if (count < 0) {
             throw new IllegalArgumentException("Negative count: " + base);
@@ -365,16 +382,16 @@ public final class FileProfileRepository implements ProfileRepository {
         return count;
     }
 
-    private static double readNumber(Properties properties, String key) {
+    private static double readNumber(final Properties properties, final String key) {
         return Double.parseDouble(required(properties, key));
     }
 
     private static void putNumber(
-            Properties properties, String key, double value) {
+            final Properties properties, final String key, final double value) {
         properties.setProperty(key, Double.toString(value));
     }
 
-    private static boolean readBoolean(Properties properties, String key) {
+    private static boolean readBoolean(final Properties properties, final String key) {
         String value = required(properties, key);
         if (!"true".equals(value) && !"false".equals(value)) {
             throw new IllegalArgumentException("Invalid boolean: " + key);
@@ -382,7 +399,7 @@ public final class FileProfileRepository implements ProfileRepository {
         return Boolean.parseBoolean(value);
     }
 
-    private static String required(Properties properties, String key) {
+    private static String required(final Properties properties, final String key) {
         String value = properties.getProperty(key);
         if (value == null) {
             throw new IllegalArgumentException("Missing property: " + key);
@@ -390,7 +407,7 @@ public final class FileProfileRepository implements ProfileRepository {
         return value;
     }
 
-    private static boolean isManaged(String key) {
+    private static boolean isManaged(final String key) {
         for (String prefix : MANAGED_PREFIXES) {
             if (key.startsWith(prefix)) {
                 return true;

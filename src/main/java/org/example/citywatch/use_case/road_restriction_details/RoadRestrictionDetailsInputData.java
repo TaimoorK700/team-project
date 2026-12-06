@@ -16,7 +16,8 @@ public final class RoadRestrictionDetailsInputData {
         this.matchedLocationLabel = Objects.requireNonNull(matchedLocationLabel);
 
         if (!Double.isFinite(distanceMetres) || distanceMetres < 0) {
-            throw new IllegalArgumentException("Distance must be finite and non-negative.");
+            throw new IllegalArgumentException(
+                    "Distance must be finite and non-negative.");
         }
         this.distanceMetres = distanceMetres;
     }

@@ -1,7 +1,8 @@
 package org.example.citywatch.view.road_restriction_details;
 
-import java.awt.BorderLayout;
-import java.util.concurrent.ExecutionException;
+import org.example.citywatch.interface_adapter.road_restriction_details.RoadRestrictionDetailsController;
+import org.example.citywatch.interface_adapter.road_restriction_details.RoadRestrictionDetailsViewModel;
+import org.example.citywatch.use_case.road_dashboard.NearbyRoadRestrictionMatch;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -27,8 +28,9 @@ public final class RoadRestrictionDetailsView extends JPanel {
     private boolean busy;
     private boolean bookmarkAttempted;
 
-    public RoadRestrictionDetailsView(RoadRestrictionDetailsController controller,
-                                      RoadRestrictionDetailsViewModel viewModel) {
+    public RoadRestrictionDetailsView(
+            final RoadRestrictionDetailsController controller,
+            final RoadRestrictionDetailsViewModel viewModel) {
         super(new BorderLayout(8, 8));
         this.controller = controller;
         this.viewModel = viewModel;
@@ -45,7 +47,8 @@ public final class RoadRestrictionDetailsView extends JPanel {
         footer.add(bookmarkButton, BorderLayout.EAST);
         add(footer, BorderLayout.SOUTH);
 
-        // Send the selected match to the controller and listen for the updated screen state.
+        // Send the selected match to the controller and listen for the
+        // updated screen state.
         bookmarkButton.addActionListener(event -> {
             bookmarkAttempted = true;
             runAsync(bookmarkAction, "Saving bookmark...");
@@ -96,7 +99,7 @@ public final class RoadRestrictionDetailsView extends JPanel {
                 && !viewModel.isBookmarked() && !busy);
     }
 
-    private void runAsync(Runnable action, String progress) {
+    private void runAsync(final Runnable action, final String progress) {
         // Cache and profile reads or writes run off the Swing event thread.
         busy = true;
         status.setText(progress);
@@ -117,7 +120,8 @@ public final class RoadRestrictionDetailsView extends JPanel {
                     Thread.currentThread().interrupt();
                     status.setText("Operation interrupted.");
                 } catch (ExecutionException exception) {
-                    status.setText("Could not complete the request. Try again.");
+                    status.setText(
+                            "Could not complete the request. Try again.");
                 } finally {
                     busy = false;
                     updateButton();

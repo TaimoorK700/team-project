@@ -9,7 +9,8 @@ import java.util.Optional;
 public final class RoadDashboardViewModel {
     public static final String PAGE_PROPERTY = "page";
 
-    private final PropertyChangeSupport changes = new PropertyChangeSupport(this);
+    private final PropertyChangeSupport changes =
+            new PropertyChangeSupport(this);
     private Page page;
     private String error = "";
 
@@ -21,19 +22,20 @@ public final class RoadDashboardViewModel {
         return error;
     }
 
-    // Tell the view to redraw whenever the presenter publishes a page or an error.
-    void showPage(Page page) {
+    // Tell the view to redraw whenever the presenter publishes a page or an
+    // error.
+    void showPage(final Page page) {
         this.page = page;
         error = "";
         changes.firePropertyChange(PAGE_PROPERTY, null, page);
     }
 
-    void showError(String message) {
+    void showError(final String message) {
         error = message;
         changes.firePropertyChange(PAGE_PROPERTY, null, message);
     }
 
-    public void addPropertyChangeListener(PropertyChangeListener listener) {
+    public void addPropertyChangeListener(final PropertyChangeListener listener) {
         changes.addPropertyChangeListener(listener);
     }
 
@@ -41,7 +43,7 @@ public final class RoadDashboardViewModel {
         public final String id;
         public final String label;
 
-        LocationChoice(String id, String label) {
+        LocationChoice(final String id, final String label) {
             this.id = id;
             this.label = label;
         }
@@ -56,9 +58,10 @@ public final class RoadDashboardViewModel {
         public final String message;
         public final String lastRetrievedText;
 
-        Page(List<LocationChoice> locations, List<String> categories,
-             Optional<String> selectedLocationId, Optional<String> selectedCategory,
-             List<Row> rows, String message, String lastRetrievedText) {
+        Page(final List<LocationChoice> locations, final List<String> categories,
+             final Optional<String> selectedLocationId,
+             final Optional<String> selectedCategory,
+             final List<Row> rows, final String message, final String lastRetrievedText) {
             this.locations = List.copyOf(locations);
             this.categories = List.copyOf(categories);
             this.selectedLocationId = selectedLocationId;
@@ -73,7 +76,7 @@ public final class RoadDashboardViewModel {
         public final String text;
         public final String sourceRecordId;
 
-        Row(String text, String sourceRecordId) {
+        Row(final String text, final String sourceRecordId) {
             this.text = text;
             this.sourceRecordId = sourceRecordId;
         }

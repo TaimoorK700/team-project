@@ -13,7 +13,10 @@ import org.example.citywatch.use_case.gateway.IncidentCache;
 import org.example.citywatch.use_case.gateway.ProfileRepository;
 import org.example.citywatch.use_case.road_restriction_details.RoadRestrictionDetailsOutputData.Period;
 
-public final class RoadRestrictionDetailsInteractor implements RoadRestrictionDetailsInputBoundary {
+import java.util.Optional;
+
+public final class RoadRestrictionDetailsInteractor
+        implements RoadRestrictionDetailsInputBoundary {
     private final IncidentCache cache;
     private final ProfileRepository profiles;
     private final RoadRestrictionDetailsOutputBoundary output;
@@ -27,7 +30,7 @@ public final class RoadRestrictionDetailsInteractor implements RoadRestrictionDe
     }
 
     @Override
-    public void open(RoadRestrictionDetailsInputData input) {
+    public void open(final RoadRestrictionDetailsInputData input) {
         try {
             IncidentKey key = new IncidentKey(IncidentSource.TORONTO_ROAD, input.sourceRecordId);
             Optional<CachedIncident> found = cache.find(key);
@@ -52,7 +55,8 @@ public final class RoadRestrictionDetailsInteractor implements RoadRestrictionDe
                     input.matchedLocationId, input.matchedLocationLabel, input.distanceMetres,
                     cached.getListed(), bookmarked));
         } catch (DataAccessException exception) {
-            output.presentError("Could not load road restriction details. " + exception.getMessage());
+            output.presentError("Could not load road restriction details. "
+                    + exception.getMessage());
         }
     }
 }

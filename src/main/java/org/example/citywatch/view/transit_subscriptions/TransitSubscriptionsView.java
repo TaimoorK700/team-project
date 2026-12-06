@@ -4,10 +4,23 @@ import org.example.citywatch.interface_adapter.transit_subscriptions.TransitSubs
 import org.example.citywatch.interface_adapter.transit_subscriptions.TransitSubscriptionsViewModel;
 import org.example.citywatch.interface_adapter.transit_subscriptions.TransitSubscriptionsViewModel.ServiceItem;
 
-import javax.swing.*;
+import javax.swing.BorderFactory;
+import javax.swing.DefaultListModel;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingWorker;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.GridLayout;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.ExecutionException;
@@ -21,23 +34,29 @@ public final class TransitSubscriptionsView extends JPanel {
 
     // Left side: search box & catalog list
     private final JTextField searchField = new JTextField();
-    private final DefaultListModel<ServiceItem> availableModel = new DefaultListModel<>();
-    private final JList<ServiceItem> availableList = new JList<>(availableModel);
+    private final DefaultListModel<ServiceItem> availableModel =
+            new DefaultListModel<>();
+    private final JList<ServiceItem> availableList =
+            new JList<>(availableModel);
     private final JButton followButton = new JButton("Follow");
 
     // Right side: the user's subscriptions
-    private final DefaultListModel<ServiceItem> subscriptionModel = new DefaultListModel<>();
-    private final JList<ServiceItem> subscriptionList = new JList<>(subscriptionModel);
+    private final DefaultListModel<ServiceItem> subscriptionModel =
+            new DefaultListModel<>();
+    private final JList<ServiceItem> subscriptionList =
+            new JList<>(subscriptionModel);
     private final JButton unfollowButton = new JButton("Unfollow");
 
     // Bottom: feedback and errors
     private final JLabel messageLabel = new JLabel(" ");
     private final JTextArea errorArea = new JTextArea(2, 40);
 
-    private boolean busy;   // true while a background action is running, so buttons can't be pressed until it finishes
+    private boolean busy;
+            // true while a background action is running, so buttons can't be
+    // pressed until it finishes
 
-    public TransitSubscriptionsView(TransitSubscriptionsController controller,
-                                    TransitSubscriptionsViewModel viewModel) {
+    public TransitSubscriptionsView(final TransitSubscriptionsController controller,
+                                    final TransitSubscriptionsViewModel viewModel) {
         super(new BorderLayout(12, 12));
         this.controller = Objects.requireNonNull(controller);
         this.viewModel = Objects.requireNonNull(viewModel);
@@ -86,17 +105,17 @@ public final class TransitSubscriptionsView extends JPanel {
         // Re-filter the left list every time the search text changes
         searchField.getDocument().addDocumentListener(new DocumentListener() {
             @Override
-            public void insertUpdate(DocumentEvent e) {
+            public void insertUpdate(final DocumentEvent e) {
                 showAvailable();
             }
 
             @Override
-            public void removeUpdate(DocumentEvent e) {
+            public void removeUpdate(final DocumentEvent e) {
                 showAvailable();
             }
 
             @Override
-            public void changedUpdate(DocumentEvent e) {
+            public void changedUpdate(final DocumentEvent e) {
                 showAvailable();
             }
         });
@@ -105,13 +124,15 @@ public final class TransitSubscriptionsView extends JPanel {
         followButton.addActionListener(event -> {
             ServiceItem selected = availableList.getSelectedValue();
             if (selected != null) {
-                runAsync(() -> controller.add(selected.type, selected.serviceId));
+                runAsync(() -> controller.add(selected.type,
+                        selected.serviceId));
             }
         });
         unfollowButton.addActionListener(event -> {
             ServiceItem selected = subscriptionList.getSelectedValue();
             if (selected != null) {
-                runAsync(() -> controller.remove(selected.type, selected.serviceId));
+                runAsync(() -> controller.remove(selected.type,
+                        selected.serviceId));
             }
         });
 
@@ -120,13 +141,15 @@ public final class TransitSubscriptionsView extends JPanel {
 
         // Redraw when the view model changes
         viewModel.addPropertyChangeListener(event -> {
-            if (TransitSubscriptionsViewModel.SUBSCRIPTIONS_PROPERTY.equals(event.getPropertyName())) {
+            if (TransitSubscriptionsViewModel.SUBSCRIPTIONS_PROPERTY.equals(
+                    event.getPropertyName())) {
                 showAvailable();
                 subscriptionModel.clear();
                 for (ServiceItem item : viewModel.getSubscriptions()) {
                     subscriptionModel.addElement(item);
                 }
-                messageLabel.setText(viewModel.getMessage().isEmpty() ? " " : viewModel.getMessage());
+                messageLabel.setText(viewModel.getMessage().isEmpty() ? " " :
+                        viewModel.getMessage());
             }
             errorArea.setText(viewModel.getError());
             updateControls();
@@ -135,12 +158,18 @@ public final class TransitSubscriptionsView extends JPanel {
         updateControls();
     }
 
-    /** Asks for the catalog and saved subscriptions. Call once when the app starts. */
+    /**
+     * Asks for the catalog and saved subscriptions. Call once when the app
+     * starts.
+     */
     public void loadSubscriptions() {
         runAsync(controller::load);
     }
 
-    /** Fills the left list with catalog items whose label contains the search text (ignoring case). */
+    /**
+     * Fills the left list with catalog items whose label contains the search
+     * text (ignoring case).
+     */
     private void showAvailable() {
         String query = searchField.getText().trim().toLowerCase(Locale.ROOT);
         availableModel.clear();
@@ -151,14 +180,21 @@ public final class TransitSubscriptionsView extends JPanel {
         }
     }
 
-    /** Buttons only work when something is selected and nothing else is running. */
+    /**
+     * Buttons only work when something is selected and nothing else is running.
+     */
     private void updateControls() {
-        followButton.setEnabled(!busy && availableList.getSelectedValue() != null);
-        unfollowButton.setEnabled(!busy && subscriptionList.getSelectedValue() != null);
+        followButton.setEnabled(
+                !busy && availableList.getSelectedValue() != null);
+        unfollowButton.setEnabled(
+                !busy && subscriptionList.getSelectedValue() != null);
     }
 
-    /** Runs the action off the Swing thread so the window doesn't freeze while files are read or saved. */
-    private void runAsync(Runnable action) {
+    /**
+     * Runs the action off the Swing thread so the window doesn't freeze
+     * while files are read or saved.
+     */
+    private void runAsync(final Runnable action) {
         if (busy) {
             return;
         }
