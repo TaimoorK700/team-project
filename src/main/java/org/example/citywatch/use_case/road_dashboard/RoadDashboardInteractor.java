@@ -32,7 +32,7 @@ public final class RoadDashboardInteractor
     private volatile List<RankedRoadRestriction> displayedResults = List.of();
 
     public Optional<NearbyRoadRestrictionMatch> findDisplayedMatch(
-            String sourceRecordId) {
+            final String sourceRecordId) {
         return displayedResults.stream()
                 .map(RankedRoadRestriction::getMatch)
                 .filter(match -> match.getIncident().getKey()
@@ -41,11 +41,11 @@ public final class RoadDashboardInteractor
                 .findFirst();
     }
 
-    public RoadDashboardInteractor(ProfileRepository profiles,
-                                   IncidentCache cache,
-                                   NearbyRoadRestrictionFilter filter,
-                                   RoadRestrictionRanker ranker, Clock clock,
-                                   RoadDashboardOutputBoundary output) {
+    public RoadDashboardInteractor(final ProfileRepository profiles,
+                                   final IncidentCache cache,
+                                   final NearbyRoadRestrictionFilter filter,
+                                   final RoadRestrictionRanker ranker, final Clock clock,
+                                   final RoadDashboardOutputBoundary output) {
         this.profiles = profiles;
         this.cache = cache;
         this.filter = filter;
@@ -55,7 +55,7 @@ public final class RoadDashboardInteractor
     }
 
     @Override
-    public void load(RoadDashboardInputData input) {
+    public void load(final RoadDashboardInputData input) {
         displayedResults = List.of();
         try {
             output.present(buildPage(input));
@@ -64,7 +64,7 @@ public final class RoadDashboardInteractor
         }
     }
 
-    private RoadDashboardOutputData buildPage(RoadDashboardInputData input)
+    private RoadDashboardOutputData buildPage(final RoadDashboardInputData input)
             throws DataAccessException {
         UserProfile profile =
                 profiles.load().orElseGet(() -> UserProfile.empty("local"));
@@ -126,7 +126,7 @@ public final class RoadDashboardInteractor
                 Optional.of(snapshot.getRetrievedAt()));
     }
 
-    private static RankedRow toOutputRow(NearbyRoadRestrictionMatch match) {
+    private static RankedRow toOutputRow(final NearbyRoadRestrictionMatch match) {
         Incident report = match.getIncident();
 
         List<Period> periods = new ArrayList<>();

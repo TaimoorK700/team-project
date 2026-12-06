@@ -70,8 +70,8 @@ public class TorontoRoadRestrictionsFeed implements IncidentFeed {
         return response.body();
     }
 
-    private IncidentFetchResult parseResponse(String body,
-                                              Instant retrievedAt) {
+    private IncidentFetchResult parseResponse(final String body,
+                                              final Instant retrievedAt) {
         IncidentSource source = getSource();
         JsonNode root;
         try {
@@ -108,7 +108,7 @@ public class TorontoRoadRestrictionsFeed implements IncidentFeed {
         }
     }
 
-    static Incident toIncident(JsonNode closure) {
+    static Incident toIncident(final JsonNode closure) {
         if (!closure.isObject()) {
             throw new IllegalArgumentException(
                     "Expected a road closure object");
@@ -152,8 +152,8 @@ public class TorontoRoadRestrictionsFeed implements IncidentFeed {
         return builder.build();
     }
 
-    private static Optional<String> optionalText(JsonNode closure,
-                                                 String field) {
+    private static Optional<String> optionalText(final JsonNode closure,
+                                                 final String field) {
         JsonNode value = closure.path(field);
         if (value.isMissingNode() || value.isNull()) {
             return Optional.empty();
@@ -165,8 +165,8 @@ public class TorontoRoadRestrictionsFeed implements IncidentFeed {
                 .filter(text -> !text.isEmpty());
     }
 
-    private static Optional<Instant> optionalTime(JsonNode closure,
-                                                  String field) {
+    private static Optional<Instant> optionalTime(final JsonNode closure,
+                                                  final String field) {
         return optionalText(closure, field).map(Long::parseLong)
                 .map(Instant::ofEpochMilli);
     }

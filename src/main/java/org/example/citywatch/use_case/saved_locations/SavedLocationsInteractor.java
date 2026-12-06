@@ -18,9 +18,9 @@ public final class SavedLocationsInteractor
     private final AddressGeocoder geocoder;
     private final SavedLocationsOutputBoundary output;
 
-    public SavedLocationsInteractor(ProfileRepository repository,
-                                    AddressGeocoder geocoder,
-                                    SavedLocationsOutputBoundary output) {
+    public SavedLocationsInteractor(final ProfileRepository repository,
+                                    final AddressGeocoder geocoder,
+                                    final SavedLocationsOutputBoundary output) {
         this.repository = repository;
         this.geocoder = geocoder;
         this.output = output;
@@ -41,17 +41,17 @@ public final class SavedLocationsInteractor
     }
 
     @Override
-    public void add(SavedLocationsInputData input) {
+    public void add(final SavedLocationsInputData input) {
         saveLocation(null, input, false);
     }
 
     @Override
-    public void edit(String locationId, SavedLocationsInputData input) {
+    public void edit(final String locationId, final SavedLocationsInputData input) {
         saveLocation(locationId, input, true);
     }
 
     @Override
-    public void delete(String locationId) {
+    public void delete(final String locationId) {
         update(locations ->
                 locations.remove(findIndex(locations, locationId)));
     }
@@ -61,7 +61,7 @@ public final class SavedLocationsInteractor
                 .orElseGet(() -> UserProfile.empty("local"));
     }
 
-    private void update(Consumer<List<SavedLocation>> change) {
+    private void update(final Consumer<List<SavedLocation>> change) {
         UserProfile updatedProfile;
 
         try {
@@ -86,7 +86,7 @@ public final class SavedLocationsInteractor
         presentLocations(updatedProfile.getSavedLocations());
     }
 
-    private void presentLocations(List<SavedLocation> savedLocations) {
+    private void presentLocations(final List<SavedLocation> savedLocations) {
         List<SavedLocationsOutputData.LocationData> rows =
                 new ArrayList<>(savedLocations.size());
         for (SavedLocation location : savedLocations) {
@@ -99,8 +99,8 @@ public final class SavedLocationsInteractor
         output.presentLocations(new SavedLocationsOutputData(rows));
     }
 
-    private void saveLocation(String locationId, SavedLocationsInputData input,
-                              boolean editing) {
+    private void saveLocation(final String locationId, final SavedLocationsInputData input,
+                              final boolean editing) {
         try {
             SavedLocation previous = null;
             if (editing) {
@@ -126,8 +126,8 @@ public final class SavedLocationsInteractor
         }
     }
 
-    private SavedLocation resolveLocation(SavedLocation previous,
-                                          SavedLocationsInputData input)
+    private SavedLocation resolveLocation(final SavedLocation previous,
+                                          final SavedLocationsInputData input)
             throws DataAccessException {
         if (input == null) {
             throw new IllegalArgumentException("Enter the location details.");
@@ -184,7 +184,7 @@ public final class SavedLocationsInteractor
                 radius);
     }
 
-    private static double parseNumber(String value, String field) {
+    private static double parseNumber(final String value, final String field) {
         if (value == null || value.isBlank()) {
             throw new IllegalArgumentException(field + " is required.");
         }
@@ -205,7 +205,7 @@ public final class SavedLocationsInteractor
         return number;
     }
 
-    private static int findIndex(List<SavedLocation> locations, String id) {
+    private static int findIndex(final List<SavedLocation> locations, final String id) {
         for (int i = 0; i < locations.size(); i++) {
             if (locations.get(i).getId().equals(id)) {
                 return i;

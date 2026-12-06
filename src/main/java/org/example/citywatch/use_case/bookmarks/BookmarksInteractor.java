@@ -28,8 +28,8 @@ public final class BookmarksInteractor implements BookmarksInputBoundary {
     private final Clock clock;
     private final BookmarksOutputBoundary output;
 
-    public BookmarksInteractor(ProfileRepository profiles, IncidentCache cache,
-                               Clock clock, BookmarksOutputBoundary output) {
+    public BookmarksInteractor(final ProfileRepository profiles, final IncidentCache cache,
+                               final Clock clock, final BookmarksOutputBoundary output) {
         this.profiles = profiles;
         this.cache = cache;
         this.clock = clock;
@@ -52,7 +52,7 @@ public final class BookmarksInteractor implements BookmarksInputBoundary {
     }
 
     @Override
-    public void add(BookmarksInputData input) {
+    public void add(final BookmarksInputData input) {
         UserProfile updated;
         try {
             IncidentKey key = toKey(input);
@@ -86,7 +86,7 @@ public final class BookmarksInteractor implements BookmarksInputBoundary {
     }
 
     @Override
-    public void remove(BookmarksInputData input) {
+    public void remove(final BookmarksInputData input) {
         UserProfile updated;
         try {
             IncidentKey key = toKey(input);
@@ -132,7 +132,7 @@ public final class BookmarksInteractor implements BookmarksInputBoundary {
      * @throws IllegalArgumentException if the source or record ID is null or
      * blank.
      */
-    private static IncidentKey toKey(BookmarksInputData input) {
+    private static IncidentKey toKey(final BookmarksInputData input) {
         if (input == null || input.source == null) {
             throw new IllegalArgumentException("Select a report to bookmark.");
         }
@@ -149,7 +149,7 @@ public final class BookmarksInteractor implements BookmarksInputBoundary {
     /**
      * Returns the ID of the report's most recently recorded update.
      */
-    private Optional<String> latestUpdateId(IncidentKey key) {
+    private Optional<String> latestUpdateId(final IncidentKey key) {
         try {
             return cache.find(key)
                     .map(CachedIncident::getUpdates)    //same as calling
@@ -165,8 +165,8 @@ public final class BookmarksInteractor implements BookmarksInputBoundary {
      * Builds the presented list
      * (newest first, each bookmark containing whatever details the cache has).
      */
-    private BookmarksOutputData buildOutput(BookmarksOutputData.Outcome outcome,
-                                            UserProfile profile) {
+    private BookmarksOutputData buildOutput(final BookmarksOutputData.Outcome outcome,
+                                            final UserProfile profile) {
         List<Bookmark> sorted =
                 new ArrayList<>(profile.getBookmarks().values());
         sorted.sort(Comparator.comparing(Bookmark::getSavedAt).reversed()
@@ -184,7 +184,7 @@ public final class BookmarksInteractor implements BookmarksInputBoundary {
      * Turns one bookmark and its cached details (if any) into a plain row
      * for the presenter.
      */
-    private SavedReportRow toRow(Bookmark bookmark) {
+    private SavedReportRow toRow(final Bookmark bookmark) {
         IncidentKey key = bookmark.getIncidentKey();
         Optional<CachedIncident> cached;
         try {

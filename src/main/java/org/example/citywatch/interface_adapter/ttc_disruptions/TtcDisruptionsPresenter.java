@@ -37,8 +37,8 @@ public final class TtcDisruptionsPresenter
      * @param zone      time zone for showing times (the computer's zone in
      *                  the app)
      */
-    public TtcDisruptionsPresenter(TtcDisruptionsViewModel viewModel,
-                                   ZoneId zone) {
+    public TtcDisruptionsPresenter(final TtcDisruptionsViewModel viewModel,
+                                   final ZoneId zone) {
         this.viewModel = Objects.requireNonNull(viewModel);
         // Same format as the refresh status line, so times look the same
         // everywhere
@@ -47,7 +47,7 @@ public final class TtcDisruptionsPresenter
     }
 
     @Override
-    public void presentDisruptions(TtcDisruptionsOutputData data) {
+    public void presentDisruptions(final TtcDisruptionsOutputData data) {
         List<AlertItem> matches = toItems(data.matches, false);
         List<AlertItem> advisories = toItems(data.generalAdvisories, true);
         String statusText = data.retrievedAt
@@ -60,7 +60,7 @@ public final class TtcDisruptionsPresenter
     }
 
     @Override
-    public void presentError(String message) {
+    public void presentError(final String message) {
         onEventThread(() -> viewModel.showError(message));
     }
 
@@ -70,7 +70,7 @@ public final class TtcDisruptionsPresenter
      * Chooses the message shown when there is nothing to list; "" when there
      * are matches.
      */
-    static String emptyTextFor(TtcDisruptionsOutputData data) {
+    static String emptyTextFor(final TtcDisruptionsOutputData data) {
         if (data.retrievedAt.isEmpty()) {
             return NO_DATA_YET;          // before the first successful refresh
         }
@@ -84,7 +84,7 @@ public final class TtcDisruptionsPresenter
         return "";
     }
 
-    private List<AlertItem> toItems(List<AlertRow> rows, boolean advisory) {
+    private List<AlertItem> toItems(final List<AlertRow> rows, final boolean advisory) {
         List<AlertItem> items = new ArrayList<>();
         for (AlertRow row : rows) {
             String title = shortTitle(row.title);
@@ -109,7 +109,7 @@ public final class TtcDisruptionsPresenter
      * When one alert covers several routes, don't list the name: "– Route
      * change ...".
      */
-    static String shortTitle(String title) {
+    static String shortTitle(final String title) {
         String text = title.trim();
         int cutIndex = -1;
         for (String separator : new String[] {": ", "– "}) {
@@ -131,7 +131,7 @@ public final class TtcDisruptionsPresenter
      * One line per period, e.g. "From 3 Dec 2026, 10:00 AM until 5 Dec 2026,
      * 5:00 AM". Either end may be missing.
      */
-    String timeText(List<PeriodRow> periods) {
+    String timeText(final List<PeriodRow> periods) {
         if (periods.isEmpty()) {
             return NO_TIME;
         }
@@ -152,14 +152,14 @@ public final class TtcDisruptionsPresenter
         return String.join("\n", lines);
     }
 
-    private String format(Instant time) {
+    private String format(final Instant time) {
         return timeFormat.format(time);
     }
 
     /**
      * Runs the update on the Swing thread. If not on that thread, queues it.
      */
-    private static void onEventThread(Runnable action) {
+    private static void onEventThread(final Runnable action) {
         if (SwingUtilities.isEventDispatchThread()) {
             action.run();
         } else {

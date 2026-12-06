@@ -76,12 +76,12 @@ public final class TtcDisruptionsView extends JPanel {
             // a reload was asked for while busy; run it when the current
     // action ends
 
-    public TtcDisruptionsView(TtcDisruptionsController controller,
-                              TtcDisruptionsViewModel viewModel,
-                              RefreshReportsController refreshController,
-                              RefreshReportsViewModel refreshViewModel,
-                              BookmarksController bookmarksController,
-                              BookmarksViewModel bookmarksViewModel) {
+    public TtcDisruptionsView(final TtcDisruptionsController controller,
+                              final TtcDisruptionsViewModel viewModel,
+                              final RefreshReportsController refreshController,
+                              final RefreshReportsViewModel refreshViewModel,
+                              final BookmarksController bookmarksController,
+                              final BookmarksViewModel bookmarksViewModel) {
         super(new BorderLayout(12, 12));
         this.controller = Objects.requireNonNull(controller);
         this.viewModel = Objects.requireNonNull(viewModel);
@@ -277,7 +277,7 @@ public final class TtcDisruptionsView extends JPanel {
         updateControls();
     }
 
-    private static String html(String text) {
+    private static String html(final String text) {
         return text.replace("&", "&amp;")
                 .replace("<", "&lt;")
                 .replace(">", "&gt;")
@@ -297,8 +297,8 @@ public final class TtcDisruptionsView extends JPanel {
     /**
      * Replaces a list's items with the new ones.
      */
-    private static void fill(DefaultListModel<AlertItem> model,
-                             List<AlertItem> items) {
+    private static void fill(final DefaultListModel<AlertItem> model,
+                             final List<AlertItem> items) {
         model.clear();
         for (AlertItem item : items) {
             model.addElement(item);
@@ -308,7 +308,7 @@ public final class TtcDisruptionsView extends JPanel {
     /**
      * JLabel collapses when empty, so keep a space to hold its height.
      */
-    private static String textOrSpace(String text) {
+    private static String textOrSpace(final String text) {
         return text.isEmpty() ? " " : text;
     }
 
@@ -324,7 +324,7 @@ public final class TtcDisruptionsView extends JPanel {
      * Runs the action off the Swing thread so the window doesn't freeze
      * while files are read or saved.
      */
-    private void runAsync(Runnable action) {
+    private void runAsync(final Runnable action) {
         if (busy) {
             return;
         }

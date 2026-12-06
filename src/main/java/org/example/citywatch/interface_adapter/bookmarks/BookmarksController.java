@@ -6,7 +6,7 @@ import org.example.citywatch.use_case.bookmarks.BookmarksInputData;
 public final class BookmarksController {
     private final BookmarksInputBoundary interactor;
 
-    public BookmarksController(BookmarksInputBoundary interactor) {
+    public BookmarksController(final BookmarksInputBoundary interactor) {
         this.interactor = interactor;
     }
 
@@ -14,11 +14,11 @@ public final class BookmarksController {
         interactor.load();
     }
 
-    public void add(String source, String sourceRecordId) {
+    public void add(final String source, final String sourceRecordId) {
         interactor.add(new BookmarksInputData(source, sourceRecordId));
     }
 
-    public void remove(String source, String sourceRecordId) {
+    public void remove(final String source, final String sourceRecordId) {
         interactor.remove(new BookmarksInputData(source, sourceRecordId));
     }
 }

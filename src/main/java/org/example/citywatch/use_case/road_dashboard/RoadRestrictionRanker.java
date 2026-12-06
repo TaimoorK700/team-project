@@ -19,8 +19,8 @@ public class RoadRestrictionRanker {
             Duration.ofDays(7).getSeconds();
 
     public List<RankedRoadRestriction> rank(
-            List<NearbyRoadRestrictionMatch> matches,
-            UserPreferences preferences, Instant now) {
+            final List<NearbyRoadRestrictionMatch> matches,
+            final UserPreferences preferences, final Instant now) {
         RankingWeights weights = preferences.getRankingWeights();
         double totalWeight = weights.getProximity() + weights.getRecency()
                 + weights.getCategory() + weights.getSeverity();
@@ -63,7 +63,7 @@ public class RoadRestrictionRanker {
         return List.copyOf(ranked);
     }
 
-    private static double recencyScore(Incident incident, Instant now) {
+    private static double recencyScore(final Incident incident, final Instant now) {
         // Keep timestamp selection consistent with the filter
         Optional<Instant> timestamp =
                 incident.getSourceUpdatedAt().or(incident::getReportedAt);
@@ -77,7 +77,7 @@ public class RoadRestrictionRanker {
         return Math.max(0.0, Math.min(1.0, score));
     }
 
-    private static OptionalDouble severityScore(Incident incident) {
+    private static OptionalDouble severityScore(final Incident incident) {
         String severity = incident.getSeverity().orElse("").strip()
                 .toLowerCase(Locale.ROOT);
         switch (severity) {

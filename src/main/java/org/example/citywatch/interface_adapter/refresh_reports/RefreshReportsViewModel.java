@@ -17,7 +17,7 @@ public class RefreshReportsViewModel {
         return statuses;
     }
 
-    public Optional<SourceStatus> getStatus(String source) {
+    public Optional<SourceStatus> getStatus(final String source) {
         return statuses.stream().filter(s -> s.source.equals(source))
                 .findFirst();
     }
@@ -26,13 +26,13 @@ public class RefreshReportsViewModel {
         return summary;
     }
 
-    public void showRefresh(List<SourceStatus> statuses, String summary) {
+    public void showRefresh(final List<SourceStatus> statuses, final String summary) {
         this.statuses = List.copyOf(statuses);
         this.summary = Objects.requireNonNull(summary);
         changes.firePropertyChange(REFRESH_PROPERTY, null, this.statuses);
     }
 
-    public void addPropertyChangeListener(PropertyChangeListener listener) {
+    public void addPropertyChangeListener(final PropertyChangeListener listener) {
         changes.addPropertyChangeListener(listener);
     }
 
@@ -42,8 +42,8 @@ public class RefreshReportsViewModel {
         public final String statusText;
         public final String lastRetrievedText;
 
-        public SourceStatus(String source, boolean refreshed,
-                            String statusText, String lastRetrievedText) {
+        public SourceStatus(final String source, final boolean refreshed,
+                            final String statusText, final String lastRetrievedText) {
             this.source = Objects.requireNonNull(source);
             this.refreshed = refreshed;
             this.statusText = Objects.requireNonNull(statusText);

@@ -14,9 +14,9 @@ public final class IncidentUpdate {
     private final Kind kind;
     private final Map<String, FieldChange> changedFields;
 
-    public IncidentUpdate(String id, IncidentKey incidentKey,
-                          Instant observedAt, Kind kind,
-                          Map<String, FieldChange> changedFields) {
+    public IncidentUpdate(final String id, final IncidentKey incidentKey,
+                          final Instant observedAt, final Kind kind,
+                          final Map<String, FieldChange> changedFields) {
         changedFields.keySet().forEach(Checks::text);
         if (kind == Kind.CHANGED && changedFields.isEmpty()) {
             throw new IllegalArgumentException(

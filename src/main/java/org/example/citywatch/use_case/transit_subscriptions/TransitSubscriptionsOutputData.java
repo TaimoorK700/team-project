@@ -33,8 +33,8 @@ public final class TransitSubscriptionsOutputData {
      * @param available     all services from the TTC catalog
      */
     public TransitSubscriptionsOutputData(
-            Outcome outcome, List<ServiceRow> subscriptions,
-            List<ServiceRow> available) {
+            final Outcome outcome, final List<ServiceRow> subscriptions,
+            final List<ServiceRow> available) {
         this.outcome = Objects.requireNonNull(outcome);
         this.subscriptions = List.copyOf(subscriptions);
         this.available = List.copyOf(available);
@@ -48,7 +48,7 @@ public final class TransitSubscriptionsOutputData {
         public final String serviceId;
         public final String displayName;
 
-        public ServiceRow(String type, String serviceId, String displayName) {
+        public ServiceRow(final String type, final String serviceId, final String displayName) {
             this.type = type;
             this.serviceId = serviceId;
             this.displayName = displayName;

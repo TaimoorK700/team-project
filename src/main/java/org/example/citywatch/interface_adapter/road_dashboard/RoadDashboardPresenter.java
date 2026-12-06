@@ -21,15 +21,15 @@ public final class RoadDashboardPresenter
     private final RoadDashboardViewModel viewModel;
     private final DateTimeFormatter timeFormat;
 
-    public RoadDashboardPresenter(RoadDashboardViewModel viewModel,
-                                  ZoneId zone) {
+    public RoadDashboardPresenter(final RoadDashboardViewModel viewModel,
+                                  final ZoneId zone) {
         this.viewModel = viewModel;
         timeFormat = DateTimeFormatter.ofPattern("d MMM yyyy, h:mm a",
                 Locale.ENGLISH).withZone(zone);
     }
 
     @Override
-    public void present(RoadDashboardOutputData data) {
+    public void present(final RoadDashboardOutputData data) {
         List<Row> rows = data.ranked.stream()
                 .map(this::toRow)
                 .collect(Collectors.toList());
@@ -48,11 +48,11 @@ public final class RoadDashboardPresenter
 
 
     @Override
-    public void presentError(String message) {
+    public void presentError(final String message) {
         onEventThread(() -> viewModel.showError(message));
     }
 
-    private Row toRow(RankedRow result) {
+    private Row toRow(final RankedRow result) {
         String street = result.street.filter(value -> !value.isBlank())
                 .orElse(result.title);
 
@@ -79,7 +79,7 @@ public final class RoadDashboardPresenter
         return new Row(text, result.sourceRecordId);
     }
 
-    private static String messageFor(RoadDashboardOutputData data) {
+    private static String messageFor(final RoadDashboardOutputData data) {
         // These cases need distinct messages because the user can take
         // different actions.
         switch (data.state) {
@@ -100,7 +100,7 @@ public final class RoadDashboardPresenter
         }
     }
 
-    private static void onEventThread(Runnable action) {
+    private static void onEventThread(final Runnable action) {
         // The interactor runs in the background. Swing controls update on
         // the event thread.
         if (SwingUtilities.isEventDispatchThread()) {

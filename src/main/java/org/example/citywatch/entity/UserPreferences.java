@@ -14,10 +14,10 @@ public final class UserPreferences {
     private final boolean includeUnknownTimes;
     private final RankingWeights rankingWeights;
 
-    public UserPreferences(Set<String> categories,
-                           Optional<Duration> maximumAge,
-                           boolean includeUnknownTimes,
-                           RankingWeights rankingWeights) {
+    public UserPreferences(final Set<String> categories,
+                           final Optional<Duration> maximumAge,
+                           final boolean includeUnknownTimes,
+                           final RankingWeights rankingWeights) {
         categories.forEach(Checks::text);
         maximumAge.ifPresent(age -> {
             if (age.isNegative() || age.isZero()) {
@@ -58,7 +58,7 @@ public final class UserPreferences {
     /**
      * An empty category selection means all categories.
      */
-    public boolean acceptsCategory(String category) {
+    public boolean acceptsCategory(final String category) {
         return categories.isEmpty() || categories.contains(category);
     }
 

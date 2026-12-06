@@ -18,14 +18,14 @@ public final class RoadRestrictionDetailsPresenter
     private final DateTimeFormatter timeFormat;
 
     public RoadRestrictionDetailsPresenter(
-            RoadRestrictionDetailsViewModel viewModel, ZoneId zone) {
+            final RoadRestrictionDetailsViewModel viewModel, final ZoneId zone) {
         this.viewModel = viewModel;
         timeFormat = DateTimeFormatter.ofPattern("d MMM yyyy, h:mm a",
                 Locale.ENGLISH).withZone(zone);
     }
 
     @Override
-    public void presentDetails(RoadRestrictionDetailsOutputData data) {
+    public void presentDetails(final RoadRestrictionDetailsOutputData data) {
         Incident report = data.report;
 
         // Show the report and the same matched location and distance as the
@@ -72,15 +72,15 @@ public final class RoadRestrictionDetailsPresenter
     }
 
     @Override
-    public void presentError(String message) {
+    public void presentError(final String message) {
         onEventThread(() -> viewModel.showError(message));
     }
 
-    private String formatTime(Optional<Instant> time) {
+    private String formatTime(final Optional<Instant> time) {
         return time.map(timeFormat::format).orElse("Unavailable");
     }
 
-    private static void onEventThread(Runnable action) {
+    private static void onEventThread(final Runnable action) {
         // File access runs in the background. Swing receives updates on its
         // event thread.
         if (SwingUtilities.isEventDispatchThread()) {

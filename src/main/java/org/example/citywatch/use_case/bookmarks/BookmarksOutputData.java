@@ -22,8 +22,8 @@ public final class BookmarksOutputData {
      *                  ALREADY_BOOKMARKED, REMOVED
      * @param bookmarks rows already sorted into display order by the interactor
      */
-    public BookmarksOutputData(Outcome outcome,
-                               List<SavedReportRow> bookmarks) {
+    public BookmarksOutputData(final Outcome outcome,
+                               final List<SavedReportRow> bookmarks) {
         this.outcome = Objects.requireNonNull(outcome);
         this.bookmarks = List.copyOf(bookmarks);
     }
@@ -36,10 +36,10 @@ public final class BookmarksOutputData {
         public final String title;  //title == "" when details are unavailable
         public final boolean listed;    //only used when detailsAvailable
 
-        public SavedReportRow(String source, String sourceRecordId,
-                              Instant savedAt,
-                              boolean detailsAvailable, String title,
-                              boolean listed) {
+        public SavedReportRow(final String source, final String sourceRecordId,
+                              final Instant savedAt,
+                              final boolean detailsAvailable, final String title,
+                              final boolean listed) {
             this.source = Objects.requireNonNull(source);
             this.sourceRecordId = Objects.requireNonNull(sourceRecordId);
             this.savedAt = Objects.requireNonNull(savedAt);

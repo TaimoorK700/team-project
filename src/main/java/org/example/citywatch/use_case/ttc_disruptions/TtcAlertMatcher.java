@@ -26,8 +26,8 @@ public class TtcAlertMatcher {
      * @return Result object with subscription and alert matches and gneral
      * advisories.
      */
-    public Result match(List<Incident> alerts,
-                        Set<TransitSubscription> subscriptionSet) {
+    public Result match(final List<Incident> alerts,
+                        final Set<TransitSubscription> subscriptionSet) {
 
         List<Match> matches = new ArrayList<>();
         List<Incident> generalAdvisories = new ArrayList<>();
@@ -61,7 +61,7 @@ public class TtcAlertMatcher {
         return new Result(matches, generalAdvisories);
     }
 
-    static boolean isNoEffect(Incident alert) {
+    static boolean isNoEffect(final Incident alert) {
         return "NO_EFFECT".equals(alert.getCategory().orElse(null));
     }
 
@@ -82,8 +82,8 @@ public class TtcAlertMatcher {
      * @param subscription one route or station the user follows
      * @return true if the scope affects the subscription
      */
-    static boolean affects(TransitScope scope,
-                           TransitSubscription subscription) {
+    static boolean affects(final TransitScope scope,
+                           final TransitSubscription subscription) {
         if (subscription.getType() == TransitSubscription.Type.ROUTE) {
             return scope.getRouteId().isPresent() && scope.getRouteId().get()
                     .equals(subscription.getServiceId());
@@ -100,7 +100,7 @@ public class TtcAlertMatcher {
         public final Incident alert;
         public final Set<TransitSubscription> affected;
 
-        private Match(Incident alert, Set<TransitSubscription> affected) {
+        private Match(final Incident alert, final Set<TransitSubscription> affected) {
             this.alert = alert;
             this.affected = Set.copyOf(affected);
         }
@@ -113,7 +113,7 @@ public class TtcAlertMatcher {
         public final List<Match> matches;
         public final List<Incident> generalAdvisories;
 
-        private Result(List<Match> matches, List<Incident> generalAdvisories) {
+        private Result(final List<Match> matches, final List<Incident> generalAdvisories) {
             this.matches = List.copyOf(matches);
             this.generalAdvisories = List.copyOf(generalAdvisories);
         }

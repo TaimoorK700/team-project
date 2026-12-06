@@ -10,7 +10,7 @@ public final class TransitScope {
     private final Optional<String> routeId;
     private final Optional<String> stopId;
 
-    public TransitScope(Optional<String> routeId, Optional<String> stopId) {
+    public TransitScope(final Optional<String> routeId, final Optional<String> stopId) {
         Objects.requireNonNull(routeId).ifPresent(Checks::text);
         Objects.requireNonNull(stopId).ifPresent(Checks::text);
         this.routeId = routeId;

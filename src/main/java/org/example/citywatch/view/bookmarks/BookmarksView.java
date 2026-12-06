@@ -45,8 +45,8 @@ public final class BookmarksView extends JPanel {
     };
     private boolean busy;
 
-    public BookmarksView(BookmarksController controller,
-                         BookmarksViewModel viewModel) {
+    public BookmarksView(final BookmarksController controller,
+                         final BookmarksViewModel viewModel) {
         super(new BorderLayout(12, 12));
         this.controller = Objects.requireNonNull(controller);
         this.viewModel = Objects.requireNonNull(viewModel);
@@ -143,7 +143,7 @@ public final class BookmarksView extends JPanel {
      * Sets what happens when the user opens a bookmark,
      * e.g. showing update history(not implemented yet, to do for UC8).
      */
-    public void setOnOpen(BiConsumer<String, String> onOpen) {
+    public void setOnOpen(final BiConsumer<String, String> onOpen) {
         this.onOpen = Objects.requireNonNull(onOpen);
     }
 
@@ -151,18 +151,18 @@ public final class BookmarksView extends JPanel {
      * Sets what happens when a bookmark disappears from the list, e.g.
      * clearing its details panel.
      */
-    public void setOnRemove(BiConsumer<String, String> onRemove) {
+    public void setOnRemove(final BiConsumer<String, String> onRemove) {
         this.onRemove = Objects.requireNonNull(onRemove);
     }
 
-    private static String describe(SavedReportItem item) {
+    private static String describe(final SavedReportItem item) {
         String text = item.title + "  |  " + item.savedAtText;
         return item.statusText.isEmpty() ? text :
                 text + "  |  " + item.statusText;
     }
 
-    private static boolean contains(List<SavedReportItem> items,
-                                    SavedReportItem target) {
+    private static boolean contains(final List<SavedReportItem> items,
+                                    final SavedReportItem target) {
         for (SavedReportItem item : items) {
             if (item.source.equals(target.source) && item.sourceRecordId.equals(
                     target.sourceRecordId)) {
@@ -180,7 +180,7 @@ public final class BookmarksView extends JPanel {
         reloadButton.setEnabled(!busy);
     }
 
-    private void runAsync(Runnable action) {
+    private void runAsync(final Runnable action) {
         if (busy) {
             return;
         }

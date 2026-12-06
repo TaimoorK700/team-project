@@ -18,10 +18,10 @@ public class BookmarkUpdatesOutputData {
     public final List<UpdateRow> updates;
     public final int unreadCount;
 
-    public BookmarkUpdatesOutputData(Outcome outcome, String source,
-                                     String sourceRecordId,
-                                     Optional<Details> details,
-                                     boolean listed, List<UpdateRow> updates) {
+    public BookmarkUpdatesOutputData(final Outcome outcome, final String source,
+                                     final String sourceRecordId,
+                                     final Optional<Details> details,
+                                     final boolean listed, final List<UpdateRow> updates) {
         this.outcome = Objects.requireNonNull(outcome);
         this.source = Objects.requireNonNull(source);
         this.sourceRecordId = Objects.requireNonNull(sourceRecordId);
@@ -46,12 +46,12 @@ public class BookmarkUpdatesOutputData {
         public final Optional<String> sourceUrl;
         public final Optional<Instant> reportedAt;
 
-        public Details(String title, Optional<String> description,
-                       Optional<String> street,
-                       Optional<String> category, Optional<String> severity,
-                       Optional<String> status,
-                       Optional<String> sourceUrl,
-                       Optional<Instant> reportedAt) {
+        public Details(final String title, final Optional<String> description,
+                       final Optional<String> street,
+                       final Optional<String> category, final Optional<String> severity,
+                       final Optional<String> status,
+                       final Optional<String> sourceUrl,
+                       final Optional<Instant> reportedAt) {
             this.title = Objects.requireNonNull(title);
             this.description = Objects.requireNonNull(description);
             this.street = Objects.requireNonNull(street);
@@ -74,8 +74,8 @@ public class BookmarkUpdatesOutputData {
         //empty unless kind is CHANGED
         public final List<ChangeRow> changes;
 
-        public UpdateRow(String id, String kind, Instant observedAt,
-                         boolean unread, List<ChangeRow> changes) {
+        public UpdateRow(final String id, final String kind, final Instant observedAt,
+                         final boolean unread, final List<ChangeRow> changes) {
             this.id = Objects.requireNonNull(id);
             this.kind = Objects.requireNonNull(kind);
             this.observedAt = Objects.requireNonNull(observedAt);
@@ -93,8 +93,8 @@ public class BookmarkUpdatesOutputData {
         public final Optional<String> previousValue;
         public final Optional<String> newValue;
 
-        public ChangeRow(String field, Optional<String> previousValue,
-                         Optional<String> newValue) {
+        public ChangeRow(final String field, final Optional<String> previousValue,
+                         final Optional<String> newValue) {
             this.field = Objects.requireNonNull(field);
             this.previousValue = Objects.requireNonNull(previousValue);
             this.newValue = Objects.requireNonNull(newValue);

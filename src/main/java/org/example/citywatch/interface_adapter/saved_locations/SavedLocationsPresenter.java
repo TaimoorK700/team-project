@@ -11,26 +11,26 @@ public final class SavedLocationsPresenter
         implements SavedLocationsOutputBoundary {
     private final SavedLocationsViewModel viewModel;
 
-    public SavedLocationsPresenter(SavedLocationsViewModel viewModel) {
+    public SavedLocationsPresenter(final SavedLocationsViewModel viewModel) {
         this.viewModel = viewModel;
     }
 
     @Override
-    public void presentLocations(SavedLocationsOutputData output) {
+    public void presentLocations(final SavedLocationsOutputData output) {
         onEventThread(() -> viewModel.showLocations(output.locations));
     }
 
     @Override
-    public void presentAddressChoices(List<Match> choices) {
+    public void presentAddressChoices(final List<Match> choices) {
         onEventThread(() -> viewModel.showAddressChoices(choices));
     }
 
     @Override
-    public void presentError(String message) {
+    public void presentError(final String message) {
         onEventThread(() -> viewModel.showError(message));
     }
 
-    private static void onEventThread(Runnable action) {
+    private static void onEventThread(final Runnable action) {
         if (SwingUtilities.isEventDispatchThread()) {
             action.run();
         } else {

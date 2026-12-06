@@ -5,7 +5,7 @@ import java.util.List;
 public final class SavedLocationsOutputData {
     public final List<LocationData> locations;
 
-    public SavedLocationsOutputData(List<LocationData> locations) {
+    public SavedLocationsOutputData(final List<LocationData> locations) {
         this.locations = List.copyOf(locations);
     }
 
@@ -15,8 +15,8 @@ public final class SavedLocationsOutputData {
         public final String address;
         public final double radiusMetres;
 
-        LocationData(String id, String label, String address,
-                     double radiusMetres) {
+        LocationData(final String id, final String label, final String address,
+                     final double radiusMetres) {
             this.id = id;
             this.label = label;
             this.address = address;

@@ -49,12 +49,12 @@ public class TtcAlertsFeed implements IncidentFeed {
         return response.body();
     }
 
-    static FeedMessage parseFeed(byte[] bytes)
+    static FeedMessage parseFeed(final byte[] bytes)
             throws InvalidProtocolBufferException {
         return FeedMessage.parseFrom(bytes);
     }
 
-    static Optional<Incident> toIncident(FeedEntity entity) {
+    static Optional<Incident> toIncident(final FeedEntity entity) {
         if (!entity.hasAlert() || entity.getId().isBlank()) {
             return Optional.empty();
         }
@@ -85,7 +85,7 @@ public class TtcAlertsFeed implements IncidentFeed {
         return Optional.of(builder.build());
     }
 
-    private static List<TransitScope> toScopes(List<EntitySelector> selectors) {
+    private static List<TransitScope> toScopes(final List<EntitySelector> selectors) {
 
         List<TransitScope> scopes = new ArrayList<>();
 
@@ -108,7 +108,7 @@ public class TtcAlertsFeed implements IncidentFeed {
         return scopes;
     }
 
-    private static List<EffectivePeriod> toPeriods(List<TimeRange> ranges) {
+    private static List<EffectivePeriod> toPeriods(final List<TimeRange> ranges) {
         List<EffectivePeriod> periods = new ArrayList<>();
         for (TimeRange range : ranges) {
             Optional<Instant> start = Optional.empty();
@@ -132,7 +132,7 @@ public class TtcAlertsFeed implements IncidentFeed {
      * Remove that dash so every screen
      * (TTC Disruptions, Bookmarks) shows a clean title.
      */
-    static String withoutLeadingDash(String title) {
+    static String withoutLeadingDash(final String title) {
         String text = title.trim();
         if (text.startsWith(
                 "–")) {                // "–" is the en dash TTC uses
@@ -142,7 +142,7 @@ public class TtcAlertsFeed implements IncidentFeed {
                 text;           // never return an empty title
     }
 
-    static Optional<String> firstText(TranslatedString text) {
+    static Optional<String> firstText(final TranslatedString text) {
         Optional<String> fallBack = Optional.empty();
         for (TranslatedString.Translation translation :
                 text.getTranslationList()) {
@@ -186,7 +186,7 @@ public class TtcAlertsFeed implements IncidentFeed {
         return toResult(feed, Instant.now());
     }
 
-    static IncidentFetchResult toResult(FeedMessage feed, Instant retrievedAt) {
+    static IncidentFetchResult toResult(final FeedMessage feed, final Instant retrievedAt) {
         List<Incident> incidents = new ArrayList<>();
         int skipped = 0;
         for (FeedEntity entity : feed.getEntityList()) {

@@ -22,9 +22,9 @@ public enum RankingPreset {
     private final RankingWeights weights;
 
     RankingPreset(
-            String label,
-            String description,
-            RankingWeights weights) {
+            final String label,
+            final String description,
+            final RankingWeights weights) {
         this.label = label;
         this.description = description;
         this.weights = weights;
@@ -42,7 +42,7 @@ public enum RankingPreset {
         return weights;
     }
 
-    public boolean matches(RankingWeights candidate) {
+    public boolean matches(final RankingWeights candidate) {
         return Double.compare(
                 weights.getProximity(), candidate.getProximity()) == 0
                 && Double.compare(

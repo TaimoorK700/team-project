@@ -7,7 +7,7 @@ import org.example.citywatch.use_case.saved_locations.SavedLocationsInputData;
 public final class SavedLocationsController {
     private final SavedLocationsInputBoundary interactor;
 
-    public SavedLocationsController(SavedLocationsInputBoundary interactor) {
+    public SavedLocationsController(final SavedLocationsInputBoundary interactor) {
         this.interactor = interactor;
     }
 
@@ -15,19 +15,19 @@ public final class SavedLocationsController {
         interactor.load();
     }
 
-    public void add(String label, String address,
-                    String radiusMetres, Match match) {
+    public void add(final String label, final String address,
+                    final String radiusMetres, final Match match) {
         interactor.add(new SavedLocationsInputData(label, address, radiusMetres,
                 match));
     }
 
-    public void edit(String id, String label, String address,
-                     String radiusMetres, Match match) {
+    public void edit(final String id, final String label, final String address,
+                     final String radiusMetres, final Match match) {
         interactor.edit(id, new SavedLocationsInputData(
                 label, address, radiusMetres, match));
     }
 
-    public void delete(String id) {
+    public void delete(final String id) {
         interactor.delete(id);
     }
 }

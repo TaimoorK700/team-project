@@ -33,8 +33,8 @@ public final class BookmarkUpdatesPresenter
      * @param viewModel the view model to update
      * @param zone      the time zone used to show times
      */
-    public BookmarkUpdatesPresenter(BookmarkUpdatesViewModel viewModel,
-                                    ZoneId zone) {
+    public BookmarkUpdatesPresenter(final BookmarkUpdatesViewModel viewModel,
+                                    final ZoneId zone) {
         this.viewModel = Objects.requireNonNull(viewModel);
         this.timeFormat = DateTimeFormatter.ofPattern("d MMM yyyy, h:mm a",
                         Locale.ENGLISH)
@@ -42,7 +42,7 @@ public final class BookmarkUpdatesPresenter
     }
 
     @Override
-    public void presentUpdates(BookmarkUpdatesOutputData data) {
+    public void presentUpdates(final BookmarkUpdatesOutputData data) {
         List<UpdateItem> items = new ArrayList<>();
         for (UpdateRow row : data.updates) {
             items.add(toItem(row));
@@ -62,13 +62,13 @@ public final class BookmarkUpdatesPresenter
     }
 
     @Override
-    public void presentError(String message) {
+    public void presentError(final String message) {
         onEventThread(() -> viewModel.showError(message));
     }
 
     //HELPERS
 
-    private UpdateItem toItem(UpdateRow row) {
+    private UpdateItem toItem(final UpdateRow row) {
         List<String> lines = new ArrayList<>();
         for (ChangeRow change : row.changes) {
             lines.add(fieldLabel(change.field) + ": "
@@ -84,7 +84,7 @@ public final class BookmarkUpdatesPresenter
      * Labels a report the cache does not know, or one its source no longer
      * lists.
      */
-    private static String listingText(BookmarkUpdatesOutputData data) {
+    private static String listingText(final BookmarkUpdatesOutputData data) {
         if (data.details.isEmpty()) {
             return DETAILS_UNAVAILABLE;
         }
@@ -94,7 +94,7 @@ public final class BookmarkUpdatesPresenter
     /**
      * One line per detail the source supplied; missing details are left out.
      */
-    private List<String> detailLines(Optional<Details> details) {
+    private List<String> detailLines(final Optional<Details> details) {
         List<String> lines = new ArrayList<>();
         if (details.isEmpty()) {
             return lines;
@@ -111,7 +111,7 @@ public final class BookmarkUpdatesPresenter
         return lines;
     }
 
-    private static String summaryText(BookmarkUpdatesOutputData data) {
+    private static String summaryText(final BookmarkUpdatesOutputData data) {
         if (data.updates.isEmpty()) {
             return NO_UPDATES;
         }
@@ -122,7 +122,7 @@ public final class BookmarkUpdatesPresenter
                 data.unreadCount + " unread updates.";
     }
 
-    private static String kindText(String kind) {
+    private static String kindText(final String kind) {
         switch (kind) {
             case "NEWLY_OBSERVED":
                 return "First observed";
@@ -139,7 +139,7 @@ public final class BookmarkUpdatesPresenter
     /**
      * Turns the change detector's field names into readable labels.
      */
-    private static String fieldLabel(String field) {
+    private static String fieldLabel(final String field) {
         switch (field) {
             case "title":
                 return "Title";
@@ -168,7 +168,7 @@ public final class BookmarkUpdatesPresenter
         }
     }
 
-    private static String sourceName(String source) {
+    private static String sourceName(final String source) {
         switch (source) {
             case "TTC":
                 return "TTC";
@@ -182,7 +182,7 @@ public final class BookmarkUpdatesPresenter
      * Runs the update on the Swing thread. If not on the EDT, queues the
      * action.
      */
-    private static void onEventThread(Runnable action) {
+    private static void onEventThread(final Runnable action) {
         if (SwingUtilities.isEventDispatchThread()) {
             action.run();
         } else {

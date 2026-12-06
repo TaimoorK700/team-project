@@ -97,9 +97,9 @@ public final class AppBuilder {
                         new TtcAlertsFeed()));
     }
 
-    public AppBuilder(ProfileRepository profileRepository,
-                      IncidentCache incidentCache,
-                      List<IncidentFeed> feeds) {
+    public AppBuilder(final ProfileRepository profileRepository,
+                      final IncidentCache incidentCache,
+                      final List<IncidentFeed> feeds) {
         this.profileRepository = Objects.requireNonNull(profileRepository);
         this.incidentCache = Objects.requireNonNull(incidentCache);
         this.refreshController = createRefreshController(feeds);
@@ -242,8 +242,8 @@ public final class AppBuilder {
      * Puts the bookmark list on the left and the selected bookmark's updates
      * on the right.
      */
-    private static JSplitPane createBookmarksTab(BookmarksView bookmarks,
-                                                 BookmarkUpdatesView updates) {
+    private static JSplitPane createBookmarksTab(final BookmarksView bookmarks,
+                                                 final BookmarkUpdatesView updates) {
         bookmarks.setPreferredSize(new Dimension(380, 400));
         JSplitPane split =
                 new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, bookmarks, updates);
@@ -251,7 +251,7 @@ public final class AppBuilder {
         return split;
     }
 
-    private RoadDashboardView createRoadDashboardView(JFrame window) {
+    private RoadDashboardView createRoadDashboardView(final JFrame window) {
         // Share the app's profile, incident cache, and refresh objects with
         // this tab.
         RoadDashboardViewModel viewModel = new RoadDashboardViewModel();
@@ -277,8 +277,8 @@ public final class AppBuilder {
                                                 + ".")));
     }
 
-    private void showRoadDetails(JFrame window,
-                                 NearbyRoadRestrictionMatch match) {
+    private void showRoadDetails(final JFrame window,
+                                 final NearbyRoadRestrictionMatch match) {
         // Create a fresh details screen for this selection. Reuse the app's
         // cache, profile repository, and existing Bookmarks controller.
         RoadRestrictionDetailsViewModel viewModel =
@@ -303,7 +303,7 @@ public final class AppBuilder {
      * freezes.
      */
     private RefreshReportsController createRefreshController(
-            List<IncidentFeed> feeds) {
+            final List<IncidentFeed> feeds) {
         RefreshReportsPresenter presenter =
                 new RefreshReportsPresenter(refreshViewModel,
                         ZoneId.systemDefault());
@@ -318,7 +318,7 @@ public final class AppBuilder {
      * A fixed thread pool whose threads do not keep the app running after
      * the window closes.
      */
-    private static ExecutorService daemonPool(String name, int threads) {
+    private static ExecutorService daemonPool(final String name, final int threads) {
         return Executors.newFixedThreadPool(threads, task -> {
             Thread thread = new Thread(task, name);
             thread.setDaemon(true);
@@ -326,7 +326,7 @@ public final class AppBuilder {
         });
     }
 
-    private static Path dataFile(String name) {
+    private static Path dataFile(final String name) {
         return Path.of(System.getProperty("user.home"), ".citywatch", name);
     }
 }

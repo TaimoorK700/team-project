@@ -11,7 +11,7 @@ public final class EffectivePeriod {
     private final Optional<Instant> start;
     private final Optional<Instant> end;
 
-    public EffectivePeriod(Optional<Instant> start, Optional<Instant> end) {
+    public EffectivePeriod(final Optional<Instant> start, final Optional<Instant> end) {
         if (start.isPresent() && end.isPresent() && end.get()
                 .isBefore(start.get())) {
             throw new IllegalArgumentException("End precedes start");

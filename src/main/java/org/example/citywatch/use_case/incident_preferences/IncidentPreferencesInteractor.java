@@ -15,8 +15,8 @@ public final class IncidentPreferencesInteractor
     private final IncidentPreferencesOutputBoundary output;
 
     public IncidentPreferencesInteractor(
-            ProfileRepository repository,
-            IncidentPreferencesOutputBoundary output) {
+            final ProfileRepository repository,
+            final IncidentPreferencesOutputBoundary output) {
         this.repository = Objects.requireNonNull(repository);
         this.output = Objects.requireNonNull(output);
     }
@@ -36,7 +36,7 @@ public final class IncidentPreferencesInteractor
     }
 
     @Override
-    public void save(IncidentPreferencesInputData input) {
+    public void save(final IncidentPreferencesInputData input) {
         UserProfile updated;
 
         try {
@@ -60,8 +60,8 @@ public final class IncidentPreferencesInteractor
         presentPreferences(UserPreferences.defaults(), false);
     }
 
-    private void presentPreferences(UserPreferences preferences,
-                                    boolean saved) {
+    private void presentPreferences(final UserPreferences preferences,
+                                    final boolean saved) {
         RankingWeights weights = preferences.getRankingWeights();
         output.presentPreferences(new IncidentPreferencesOutputData(
                 preferences.getCategories(),
@@ -80,7 +80,7 @@ public final class IncidentPreferencesInteractor
     }
 
     private static UserPreferences createPreferences(
-            IncidentPreferencesInputData input) {
+            final IncidentPreferencesInputData input) {
         if (input == null) {
             throw new IllegalArgumentException(
                     "Enter the incident preferences.");
@@ -128,7 +128,7 @@ public final class IncidentPreferencesInteractor
     }
 
 
-    private static double parseWeight(String text, String field) {
+    private static double parseWeight(final String text, final String field) {
         if (text == null || text.isBlank()) {
             throw new IllegalArgumentException(field + " is required.");
         }

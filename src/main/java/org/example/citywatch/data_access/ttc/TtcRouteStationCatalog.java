@@ -58,8 +58,8 @@ public class TtcRouteStationCatalog implements TransitCatalog {
     }
 
     @Override
-    public Optional<TransitSubscription> find(TransitSubscription.Type type,
-                                              String serviceId)
+    public Optional<TransitSubscription> find(final TransitSubscription.Type type,
+                                              final String serviceId)
             throws DataAccessException {
         for (TransitSubscription service : listServices()) {
             if (service.getType() == type && service.getServiceId()
@@ -70,7 +70,7 @@ public class TtcRouteStationCatalog implements TransitCatalog {
         return Optional.empty();
     }
 
-    static List<TransitSubscription> toRoutes(List<String> lines) {
+    static List<TransitSubscription> toRoutes(final List<String> lines) {
         // lines = ["route_id,agency_id,route_short_name,...,
         // route_text_color", "1,1,1,Line 1 (Yonge-University),,1,,D5C82B,
         // 000000", ...]
@@ -103,8 +103,8 @@ public class TtcRouteStationCatalog implements TransitCatalog {
         return routes;
     }
 
-    private static String getName(List<String> row, int longColumn,
-                                  int shortColumn) {
+    private static String getName(final List<String> row, final int longColumn,
+                                  final int shortColumn) {
         String longName =
                 row.get(longColumn); // longName = "Line 1 (Yonge-University)"
 
@@ -129,7 +129,7 @@ public class TtcRouteStationCatalog implements TransitCatalog {
      * @return list of stations where each station holds the stop ids of its
      * platforms
      */
-    static List<TransitSubscription> toStations(List<String> lines) {
+    static List<TransitSubscription> toStations(final List<String> lines) {
 
         List<String> headers = columns(lines.get(
                 0)); // ["stop_id","stop_code",...,"wheelchair_boarding"]
@@ -178,7 +178,7 @@ public class TtcRouteStationCatalog implements TransitCatalog {
 
     // Finds a column by its header name; fails with a clear message if the
     // file format changed
-    private static int columnIndex(List<String> headers, String name) {
+    private static int columnIndex(final List<String> headers, final String name) {
         int index = headers.indexOf(name);
         if (index < 0) {
             throw new IllegalArgumentException("missing column " + name);
@@ -186,11 +186,11 @@ public class TtcRouteStationCatalog implements TransitCatalog {
         return index;
     }
 
-    private static List<String> columns(String line) {
+    private static List<String> columns(final String line) {
         return Arrays.asList(line.split(",", -1));
     }
 
-    private static List<String> readLines(String resource) throws IOException {
+    private static List<String> readLines(final String resource) throws IOException {
         InputStream stream =
                 TtcRouteStationCatalog.class.getResourceAsStream(resource);
 

@@ -26,9 +26,9 @@ public final class TransitSubscriptionsInteractor
             // all valid routes and stations
     private final TransitSubscriptionsOutputBoundary output;    // the presenter
 
-    public TransitSubscriptionsInteractor(ProfileRepository profiles,
-                                          TransitCatalog catalog,
-                                          TransitSubscriptionsOutputBoundary output) {
+    public TransitSubscriptionsInteractor(final ProfileRepository profiles,
+                                          final TransitCatalog catalog,
+                                          final TransitSubscriptionsOutputBoundary output) {
         this.profiles = profiles;
         this.catalog = catalog;
         this.output = output;
@@ -48,7 +48,7 @@ public final class TransitSubscriptionsInteractor
     }
 
     @Override
-    public void add(TransitSubscriptionsInputData input) {
+    public void add(final TransitSubscriptionsInputData input) {
         TransitSubscriptionsOutputData data;
         try {
             TransitSubscription.Type type = checkInput(input);
@@ -94,7 +94,7 @@ public final class TransitSubscriptionsInteractor
     }
 
     @Override
-    public void remove(TransitSubscriptionsInputData input) {
+    public void remove(final TransitSubscriptionsInputData input) {
         TransitSubscriptionsOutputData data;
         try {
             TransitSubscription.Type type = checkInput(input);
@@ -136,7 +136,7 @@ public final class TransitSubscriptionsInteractor
      * Verify user input.
      */
     private static TransitSubscription.Type checkInput(
-            TransitSubscriptionsInputData input) {
+            final TransitSubscriptionsInputData input) {
         if (input == null || input.type == null || input.serviceId == null
                 || input.serviceId.isBlank()) {
             throw new IllegalArgumentException("Select a route or station.");
@@ -168,7 +168,7 @@ public final class TransitSubscriptionsInteractor
      * @throws DataAccessException if the TTC catalog can't be read
      */
     private TransitSubscriptionsOutputData buildOutput(
-            TransitSubscriptionsOutputData.Outcome outcome, UserProfile profile)
+            final TransitSubscriptionsOutputData.Outcome outcome, final UserProfile profile)
             throws DataAccessException {
         List<TransitSubscription> sorted =
                 new ArrayList<>(profile.getTransitSubscriptions());
@@ -178,7 +178,7 @@ public final class TransitSubscriptionsInteractor
                 toRows(catalog.listServices()));
     }
 
-    private static List<ServiceRow> toRows(List<TransitSubscription> services) {
+    private static List<ServiceRow> toRows(final List<TransitSubscription> services) {
         List<ServiceRow> rows = new ArrayList<>();
         for (TransitSubscription service : services) {
             rows.add(new ServiceRow(service.getType().name(),

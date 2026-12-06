@@ -5,12 +5,12 @@ public class BookmarkUpdatesInputData {
     public final String sourceRecordId;
     public final String reviewedUpdateId;
 
-    public BookmarkUpdatesInputData(String source, String sourceRecordId) {
+    public BookmarkUpdatesInputData(final String source, final String sourceRecordId) {
         this(source, sourceRecordId, null);
     }
 
-    public BookmarkUpdatesInputData(String source, String sourceRecordId,
-                                    String reviewUpdateId) {
+    public BookmarkUpdatesInputData(final String source, final String sourceRecordId,
+                                    final String reviewUpdateId) {
         this.source = source;
         this.sourceRecordId = sourceRecordId;
         this.reviewedUpdateId = reviewUpdateId;

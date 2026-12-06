@@ -12,8 +12,8 @@ public class RefreshReportsController {
     private final Executor background;
     private final AtomicBoolean running = new AtomicBoolean(false);
 
-    public RefreshReportsController(RefreshReportsInputBoundary interactor,
-                                    Executor background) {
+    public RefreshReportsController(final RefreshReportsInputBoundary interactor,
+                                    final Executor background) {
         this.interactor = Objects.requireNonNull(interactor);
         this.background = Objects.requireNonNull(background);
     }

@@ -18,28 +18,28 @@ public final class IncidentFetchResult {
     private final Optional<IncidentSnapshot> snapshot;
     private final Optional<String> message;
 
-    private IncidentFetchResult(IncidentSource source, Outcome outcome,
-                                Optional<IncidentSnapshot> snapshot,
-                                Optional<String> message) {
+    private IncidentFetchResult(final IncidentSource source, final Outcome outcome,
+                                final Optional<IncidentSnapshot> snapshot,
+                                final Optional<String> message) {
         this.source = Objects.requireNonNull(source);
         this.outcome = outcome;
         this.snapshot = snapshot;
         this.message = message;
     }
 
-    public static IncidentFetchResult complete(IncidentSnapshot snapshot) {
+    public static IncidentFetchResult complete(final IncidentSnapshot snapshot) {
         return new IncidentFetchResult(snapshot.getSource(), Outcome.COMPLETE,
                 Optional.of(snapshot), Optional.empty());
     }
 
-    public static IncidentFetchResult incomplete(IncidentSource source,
-                                                 String reason) {
+    public static IncidentFetchResult incomplete(final IncidentSource source,
+                                                 final String reason) {
         return new IncidentFetchResult(source, Outcome.INCOMPLETE,
                 Optional.empty(), Optional.of(Checks.text(reason)));
     }
 
-    public static IncidentFetchResult failed(IncidentSource source,
-                                             String reason) {
+    public static IncidentFetchResult failed(final IncidentSource source,
+                                             final String reason) {
         return new IncidentFetchResult(source, Outcome.FAILED,
                 Optional.empty(), Optional.of(Checks.text(reason)));
     }

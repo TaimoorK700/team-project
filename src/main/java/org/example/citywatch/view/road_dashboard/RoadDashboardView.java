@@ -46,11 +46,11 @@ public final class RoadDashboardView extends JPanel {
     private boolean reloadPending;
     private boolean refreshing;
 
-    public RoadDashboardView(RoadDashboardController controller,
-                             RoadDashboardViewModel viewModel,
-                             RefreshReportsController refreshController,
-                             RefreshReportsViewModel refreshViewModel,
-                             Consumer<String> onOpen) {
+    public RoadDashboardView(final RoadDashboardController controller,
+                             final RoadDashboardViewModel viewModel,
+                             final RefreshReportsController refreshController,
+                             final RefreshReportsViewModel refreshViewModel,
+                             final Consumer<String> onOpen) {
         super(new BorderLayout(8, 8));
         this.controller = controller;
         this.viewModel = viewModel;
@@ -252,12 +252,12 @@ public final class RoadDashboardView extends JPanel {
         refreshButton.setEnabled(!refreshing);
     }
 
-    private static Optional<String> selectedId(JComboBox<Choice> box) {
+    private static Optional<String> selectedId(final JComboBox<Choice> box) {
         Choice choice = (Choice) box.getSelectedItem();
         return choice == null ? Optional.empty() : choice.id;
     }
 
-    private static void select(JComboBox<Choice> box, Optional<String> id) {
+    private static void select(final JComboBox<Choice> box, final Optional<String> id) {
         // Restore the selection by ID. Two locations can have the same label.
         for (int index = 0; index < box.getItemCount(); index++) {
             if (box.getItemAt(index).id.equals(id)) {
@@ -267,7 +267,7 @@ public final class RoadDashboardView extends JPanel {
         }
     }
 
-    private static String categoryLabel(String category) {
+    private static String categoryLabel(final String category) {
         switch (category) {
             case "CONSTRUCTION":
                 return "Construction";
@@ -285,12 +285,12 @@ public final class RoadDashboardView extends JPanel {
         private final Optional<String> id;
         private final String label;
 
-        private Choice(Optional<String> id, String label) {
+        private Choice(final Optional<String> id, final String label) {
             this.id = id;
             this.label = label;
         }
 
-        private static Choice all(String label) {
+        private static Choice all(final String label) {
             return new Choice(Optional.empty(), label);
         }
 

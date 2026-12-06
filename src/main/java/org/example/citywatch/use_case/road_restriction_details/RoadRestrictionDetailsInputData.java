@@ -10,9 +10,9 @@ public final class RoadRestrictionDetailsInputData {
     public final SavedLocation matchedLocation;
     public final double distanceMetres;
 
-    public RoadRestrictionDetailsInputData(IncidentKey key,
-                                           SavedLocation matchedLocation,
-                                           double distanceMetres) {
+    public RoadRestrictionDetailsInputData(final IncidentKey key,
+                                           final SavedLocation matchedLocation,
+                                           final double distanceMetres) {
         this.key = Objects.requireNonNull(key);
         this.matchedLocation = Objects.requireNonNull(matchedLocation);
 

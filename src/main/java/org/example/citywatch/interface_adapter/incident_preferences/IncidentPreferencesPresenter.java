@@ -10,12 +10,12 @@ public final class IncidentPreferencesPresenter
     private final IncidentPreferencesViewModel viewModel;
 
     public IncidentPreferencesPresenter(
-            IncidentPreferencesViewModel viewModel) {
+            final IncidentPreferencesViewModel viewModel) {
         this.viewModel = viewModel;
     }
 
     @Override
-    public void presentPreferences(IncidentPreferencesOutputData output) {
+    public void presentPreferences(final IncidentPreferencesOutputData output) {
         IncidentPreferencesViewModel.PreferencesState state =
                 new IncidentPreferencesViewModel.PreferencesState(
                         output.categories,
@@ -30,11 +30,11 @@ public final class IncidentPreferencesPresenter
     }
 
     @Override
-    public void presentError(String message) {
+    public void presentError(final String message) {
         onEventThread(() -> viewModel.showError(message));
     }
 
-    private static void onEventThread(Runnable action) {
+    private static void onEventThread(final Runnable action) {
         if (SwingUtilities.isEventDispatchThread()) {
             action.run();
         } else {

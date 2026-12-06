@@ -11,7 +11,7 @@ public final class IncidentPreferencesController {
     private final IncidentPreferencesInputBoundary interactor;
 
     public IncidentPreferencesController(
-            IncidentPreferencesInputBoundary interactor) {
+            final IncidentPreferencesInputBoundary interactor) {
         this.interactor = interactor;
     }
 
@@ -24,13 +24,13 @@ public final class IncidentPreferencesController {
     }
 
     public void save(
-            Optional<Set<String>> specificCategories,
-            Optional<Duration> maximumAge,
-            boolean includeUnknownTimes,
-            String proximityWeight,
-            String recencyWeight,
-            String categoryWeight,
-            String severityWeight) {
+            final Optional<Set<String>> specificCategories,
+            final Optional<Duration> maximumAge,
+            final boolean includeUnknownTimes,
+            final String proximityWeight,
+            final String recencyWeight,
+            final String categoryWeight,
+            final String severityWeight) {
         interactor.save(new IncidentPreferencesInputData(
                 specificCategories,
                 maximumAge,

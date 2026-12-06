@@ -42,7 +42,7 @@ public final class FileProfileRepository implements ProfileRepository {
 
     private final Path file;
 
-    public FileProfileRepository(Path file) {
+    public FileProfileRepository(final Path file) {
         this.file = file.toAbsolutePath().normalize();
     }
 
@@ -59,7 +59,7 @@ public final class FileProfileRepository implements ProfileRepository {
     }
 
     @Override
-    public synchronized void save(UserProfile profile)
+    public synchronized void save(final UserProfile profile)
             throws DataAccessException {
         Objects.requireNonNull(profile, "Profile is required.");
 
@@ -105,7 +105,7 @@ public final class FileProfileRepository implements ProfileRepository {
         }
     }
 
-    private void writeProperties(Properties properties)
+    private void writeProperties(final Properties properties)
             throws DataAccessException {
         Path temporary = null;
 
@@ -140,7 +140,7 @@ public final class FileProfileRepository implements ProfileRepository {
         }
     }
 
-    private UserProfile decode(Properties properties)
+    private UserProfile decode(final Properties properties)
             throws DataAccessException {
         try {
             String version = properties.getProperty("profile.version");
@@ -178,7 +178,7 @@ public final class FileProfileRepository implements ProfileRepository {
         }
     }
 
-    private static List<SavedLocation> readLocations(Properties properties) {
+    private static List<SavedLocation> readLocations(final Properties properties) {
         List<SavedLocation> locations = new ArrayList<>();
         int count = readCount(properties, "savedLocations.");
 
@@ -198,7 +198,7 @@ public final class FileProfileRepository implements ProfileRepository {
         return locations;
     }
 
-    private static UserPreferences readPreferences(Properties properties) {
+    private static UserPreferences readPreferences(final Properties properties) {
         String maximumAge = required(properties, "preferences.maximumAge");
 
         Optional<Duration> age = maximumAge.isEmpty()
@@ -219,7 +219,7 @@ public final class FileProfileRepository implements ProfileRepository {
     }
 
     private static Set<TransitSubscription> readSubscriptions(
-            Properties properties) {
+            final Properties properties) {
         Set<TransitSubscription> subscriptions = new LinkedHashSet<>();
         int count = readCount(properties, "transitSubscriptions.");
 
@@ -243,7 +243,7 @@ public final class FileProfileRepository implements ProfileRepository {
     }
 
     private static Map<IncidentKey, Bookmark> readBookmarks(
-            Properties properties) {
+            final Properties properties) {
         Map<IncidentKey, Bookmark> bookmarks = new LinkedHashMap<>();
         int count = readCount(properties, "bookmarks.");
 
@@ -272,7 +272,7 @@ public final class FileProfileRepository implements ProfileRepository {
         return bookmarks;
     }
 
-    private static void encode(UserProfile profile, Properties properties) {
+    private static void encode(final UserProfile profile, final Properties properties) {
         properties.setProperty("profile.version", FORMAT_VERSION);
         properties.setProperty("profile.id", profile.getId());
 
@@ -350,7 +350,7 @@ public final class FileProfileRepository implements ProfileRepository {
         }
     }
 
-    private static Set<String> readStrings(Properties properties, String base) {
+    private static Set<String> readStrings(final Properties properties, final String base) {
         Set<String> values = new LinkedHashSet<>();
         int count = readCount(properties, base);
 
@@ -365,7 +365,7 @@ public final class FileProfileRepository implements ProfileRepository {
     }
 
     private static void writeStrings(
-            Properties properties, String base, Set<String> values) {
+            final Properties properties, final String base, final Set<String> values) {
         properties.setProperty(base + "count", Integer.toString(values.size()));
 
         int index = 0;
@@ -374,7 +374,7 @@ public final class FileProfileRepository implements ProfileRepository {
         }
     }
 
-    private static int readCount(Properties properties, String base) {
+    private static int readCount(final Properties properties, final String base) {
         int count = Integer.parseInt(required(properties, base + "count"));
         if (count < 0) {
             throw new IllegalArgumentException("Negative count: " + base);
@@ -382,16 +382,16 @@ public final class FileProfileRepository implements ProfileRepository {
         return count;
     }
 
-    private static double readNumber(Properties properties, String key) {
+    private static double readNumber(final Properties properties, final String key) {
         return Double.parseDouble(required(properties, key));
     }
 
     private static void putNumber(
-            Properties properties, String key, double value) {
+            final Properties properties, final String key, final double value) {
         properties.setProperty(key, Double.toString(value));
     }
 
-    private static boolean readBoolean(Properties properties, String key) {
+    private static boolean readBoolean(final Properties properties, final String key) {
         String value = required(properties, key);
         if (!"true".equals(value) && !"false".equals(value)) {
             throw new IllegalArgumentException("Invalid boolean: " + key);
@@ -399,7 +399,7 @@ public final class FileProfileRepository implements ProfileRepository {
         return Boolean.parseBoolean(value);
     }
 
-    private static String required(Properties properties, String key) {
+    private static String required(final Properties properties, final String key) {
         String value = properties.getProperty(key);
         if (value == null) {
             throw new IllegalArgumentException("Missing property: " + key);
@@ -407,7 +407,7 @@ public final class FileProfileRepository implements ProfileRepository {
         return value;
     }
 
-    private static boolean isManaged(String key) {
+    private static boolean isManaged(final String key) {
         for (String prefix : MANAGED_PREFIXES) {
             if (key.startsWith(prefix)) {
                 return true;

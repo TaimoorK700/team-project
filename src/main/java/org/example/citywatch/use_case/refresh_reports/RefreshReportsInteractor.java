@@ -35,10 +35,10 @@ public final class RefreshReportsInteractor
     /**
      * Fetches sources one at a time on the calling thread.
      */
-    public RefreshReportsInteractor(List<IncidentFeed> feeds,
-                                    IncidentCache cache,
-                                    ReportChangeDetector detector,
-                                    RefreshReportsOutputBoundary output) {
+    public RefreshReportsInteractor(final List<IncidentFeed> feeds,
+                                    final IncidentCache cache,
+                                    final ReportChangeDetector detector,
+                                    final RefreshReportsOutputBoundary output) {
         this(feeds, cache, detector, output, Runnable::run);
     }
 
@@ -47,11 +47,11 @@ public final class RefreshReportsInteractor
      *                      per source
      *                      fetches all sources at the same time
      */
-    public RefreshReportsInteractor(List<IncidentFeed> feeds,
-                                    IncidentCache cache,
-                                    ReportChangeDetector detector,
-                                    RefreshReportsOutputBoundary output,
-                                    Executor fetchExecutor) {
+    public RefreshReportsInteractor(final List<IncidentFeed> feeds,
+                                    final IncidentCache cache,
+                                    final ReportChangeDetector detector,
+                                    final RefreshReportsOutputBoundary output,
+                                    final Executor fetchExecutor) {
         this.feeds = List.copyOf(feeds);
         this.cache = Objects.requireNonNull(cache);
         this.detector = Objects.requireNonNull(detector);
@@ -104,7 +104,7 @@ public final class RefreshReportsInteractor
      * becomes a FAILED result, so one broken source cannot stop the others.
      */
     private CompletableFuture<IncidentFetchResult> fetchInBackground(
-            IncidentFeed feed) {
+            final IncidentFeed feed) {
         IncidentSource source = feed.getSource();
         try {
             return CompletableFuture.supplyAsync(() -> {
@@ -131,8 +131,8 @@ public final class RefreshReportsInteractor
      * compared and committed.
      * Every failure becomes a FAILED or INCOMPLETE result for this source only.
      */
-    private SourceResult processResult(IncidentSource source,
-                                       IncidentFetchResult fetched) {
+    private SourceResult processResult(final IncidentSource source,
+                                       final IncidentFetchResult fetched) {
         try {
             if (fetched.getSource() != source) {
                 throw new IllegalStateException("Feed for " + source +
@@ -175,7 +175,7 @@ public final class RefreshReportsInteractor
      * and came back looks NEWLY_OBSERVED. If the cache already knows the
      * report, it's RELISTED.
      */
-    private List<IncidentUpdate> markRelisted(List<IncidentUpdate> updates)
+    private List<IncidentUpdate> markRelisted(final List<IncidentUpdate> updates)
             throws DataAccessException {
         List<IncidentUpdate> result = new ArrayList<>(updates.size());
         for (IncidentUpdate update : updates) {
@@ -196,8 +196,8 @@ public final class RefreshReportsInteractor
      * carrying the retained retrieval time so the UI can show how old its
      * data is.
      */
-    private SourceResult skipped(IncidentSource source, Outcome outcome,
-                                 String message) {
+    private SourceResult skipped(final IncidentSource source, final Outcome outcome,
+                                 final String message) {
         Optional<java.time.Instant> retained;
         try {
             retained = cache.getLatestSnapshot(source)

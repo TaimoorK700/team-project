@@ -10,8 +10,8 @@ public final class FieldChange {
     private final Optional<String> previousValue;
     private final Optional<String> newValue;
 
-    public FieldChange(Optional<String> previousValue,
-                       Optional<String> newValue) {
+    public FieldChange(final Optional<String> previousValue,
+                       final Optional<String> newValue) {
         if (previousValue.equals(newValue)) {
             throw new IllegalArgumentException("Values did not change");
         }

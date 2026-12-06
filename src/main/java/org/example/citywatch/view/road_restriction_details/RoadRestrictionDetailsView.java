@@ -28,8 +28,8 @@ public final class RoadRestrictionDetailsView extends JPanel {
     private boolean bookmarkAttempted;
 
     public RoadRestrictionDetailsView(
-            RoadRestrictionDetailsController controller,
-            RoadRestrictionDetailsViewModel viewModel) {
+            final RoadRestrictionDetailsController controller,
+            final RoadRestrictionDetailsViewModel viewModel) {
         super(new BorderLayout(8, 8));
         this.controller = controller;
         this.viewModel = viewModel;
@@ -56,7 +56,7 @@ public final class RoadRestrictionDetailsView extends JPanel {
         updateButton();
     }
 
-    public void showDialog(JFrame owner, NearbyRoadRestrictionMatch match) {
+    public void showDialog(final JFrame owner, final NearbyRoadRestrictionMatch match) {
         // Remember which row this dialog belongs to before loading its details.
         selected = match;
         JDialog dialog = new JDialog(owner, "Road restriction details", true);
@@ -94,7 +94,7 @@ public final class RoadRestrictionDetailsView extends JPanel {
                 && !viewModel.isBookmarked() && !busy);
     }
 
-    private void runAsync(Runnable action, String progress) {
+    private void runAsync(final Runnable action, final String progress) {
         // Cache and profile reads or writes run off the Swing event thread.
         busy = true;
         status.setText(progress);

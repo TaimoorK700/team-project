@@ -16,8 +16,8 @@ public final class CachedIncident {
     private final boolean listed;
     private final List<IncidentUpdate> updates;
 
-    public CachedIncident(Incident incident, boolean listed,
-                          List<IncidentUpdate> updates) {
+    public CachedIncident(final Incident incident, final boolean listed,
+                          final List<IncidentUpdate> updates) {
         Set<String> ids = new HashSet<>();
         for (IncidentUpdate update : updates) {
             if (!update.getIncidentKey().equals(incident.getKey()) || !ids.add(

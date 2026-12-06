@@ -10,7 +10,7 @@ public final class TransitSubscriptionsController {
     private final TransitSubscriptionsInputBoundary interactor;
 
     public TransitSubscriptionsController(
-            TransitSubscriptionsInputBoundary interactor) {
+            final TransitSubscriptionsInputBoundary interactor) {
         this.interactor = interactor;
     }
 
@@ -24,14 +24,14 @@ public final class TransitSubscriptionsController {
     /**
      * Called when the user presses Add.
      */
-    public void add(String type, String serviceId) {
+    public void add(final String type, final String serviceId) {
         interactor.add(new TransitSubscriptionsInputData(type, serviceId));
     }
 
     /**
      * Called when the user presses Remove.
      */
-    public void remove(String type, String serviceId) {
+    public void remove(final String type, final String serviceId) {
         interactor.remove(new TransitSubscriptionsInputData(type, serviceId));
     }
 }

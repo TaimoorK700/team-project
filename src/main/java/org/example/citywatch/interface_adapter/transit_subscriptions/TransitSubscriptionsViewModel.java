@@ -43,8 +43,8 @@ public final class TransitSubscriptionsViewModel {
      * Replaces both lists and the message, clears any error, and tells the
      * view to redraw.
      */
-    public void showSubscriptions(List<ServiceItem> subscriptions,
-                                  List<ServiceItem> available, String message) {
+    public void showSubscriptions(final List<ServiceItem> subscriptions,
+                                  final List<ServiceItem> available, final String message) {
         this.subscriptions = List.copyOf(subscriptions);
         this.available = List.copyOf(available);
         this.message = Objects.requireNonNull(message);
@@ -56,12 +56,12 @@ public final class TransitSubscriptionsViewModel {
     /**
      * Shows an error and keeps the current lists.
      */
-    public void showError(String message) {
+    public void showError(final String message) {
         this.error = Objects.requireNonNull(message);
         changes.firePropertyChange(ERROR_PROPERTY, null, message);
     }
 
-    public void addPropertyChangeListener(PropertyChangeListener listener) {
+    public void addPropertyChangeListener(final PropertyChangeListener listener) {
         changes.addPropertyChangeListener(listener);
     }
 
@@ -75,7 +75,7 @@ public final class TransitSubscriptionsViewModel {
         public final String label;
                 // text shown to the user, e.g. "Station: Finch West Station"
 
-        public ServiceItem(String type, String serviceId, String label) {
+        public ServiceItem(final String type, final String serviceId, final String label) {
             this.type = Objects.requireNonNull(type);
             this.serviceId = Objects.requireNonNull(serviceId);
             this.label = Objects.requireNonNull(label);

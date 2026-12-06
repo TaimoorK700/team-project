@@ -31,7 +31,7 @@ public final class TorontoAddressGeocoder implements AddressGeocoder {
     private final ObjectMapper mapper = new ObjectMapper();
 
     @Override
-    public List<Match> lookup(String address) throws DataAccessException {
+    public List<Match> lookup(final String address) throws DataAccessException {
         String query = "?singleLine=" + URLEncoder.encode(address,
                 StandardCharsets.UTF_8)
                 + "&retRowLimit=10&matchAddress=1&matchIntersection=0"

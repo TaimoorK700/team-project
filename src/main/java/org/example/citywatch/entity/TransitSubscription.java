@@ -12,8 +12,8 @@ public final class TransitSubscription {
     private final String displayName;
     private final Set<String> associatedStopIds;
 
-    public TransitSubscription(Type type, String serviceId, String displayName,
-                               Set<String> associatedStopIds) {
+    public TransitSubscription(final Type type, final String serviceId, final String displayName,
+                               final Set<String> associatedStopIds) {
         associatedStopIds.forEach(Checks::text);
         this.type = Objects.requireNonNull(type);
         this.serviceId = Checks.text(serviceId);
@@ -43,7 +43,7 @@ public final class TransitSubscription {
      * Identity excludes labels and mappings, which may change.
      */
     @Override
-    public boolean equals(Object other) {
+    public boolean equals(final Object other) {
         if (!(other instanceof TransitSubscription)) {
             return false;
         }

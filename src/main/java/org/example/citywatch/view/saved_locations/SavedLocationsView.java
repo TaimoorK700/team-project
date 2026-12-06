@@ -54,8 +54,8 @@ public final class SavedLocationsView extends JPanel {
     private final JTextArea errorArea = new JTextArea(3, 40);
     private boolean busy;
 
-    public SavedLocationsView(SavedLocationsController controller,
-                              SavedLocationsViewModel viewModel) {
+    public SavedLocationsView(final SavedLocationsController controller,
+                              final SavedLocationsViewModel viewModel) {
         super(new BorderLayout(12, 12));
         this.controller = controller;
         this.viewModel = viewModel;
@@ -165,7 +165,7 @@ public final class SavedLocationsView extends JPanel {
         runAsync(controller::load);
     }
 
-    private void save(boolean editing) {
+    private void save(final boolean editing) {
         LocationData selected = locations.getSelectedValue();
         if (editing && selected == null) {
             return;
@@ -192,7 +192,7 @@ public final class SavedLocationsView extends JPanel {
         runAsync(() -> submit.accept(null), () -> chooseAddress(submit));
     }
 
-    private void chooseAddress(Consumer<Match> submit) {
+    private void chooseAddress(final Consumer<Match> submit) {
         List<Match> choices = viewModel.takeAddressChoices();
         if (choices.isEmpty()) {
             return;
@@ -229,12 +229,12 @@ public final class SavedLocationsView extends JPanel {
         reloadButton.setEnabled(!busy);
     }
 
-    private void runAsync(Runnable action) {
+    private void runAsync(final Runnable action) {
         runAsync(action, () -> {
         });
     }
 
-    private void runAsync(Runnable action, Runnable afterSuccess) {
+    private void runAsync(final Runnable action, final Runnable afterSuccess) {
         if (busy) {
             return;
         }
@@ -279,14 +279,14 @@ public final class SavedLocationsView extends JPanel {
         private final String distanceLabel;
         private final double radiusMetres;
 
-        CoveragePreset(String label, String distanceLabel,
-                       double radiusMetres) {
+        CoveragePreset(final String label, final String distanceLabel,
+                       final double radiusMetres) {
             this.label = label;
             this.distanceLabel = distanceLabel;
             this.radiusMetres = radiusMetres;
         }
 
-        private static CoveragePreset fromRadius(double radiusMetres) {
+        private static CoveragePreset fromRadius(final double radiusMetres) {
             for (CoveragePreset preset : values()) {
                 if (preset.radiusMetres == radiusMetres) {
                     return preset;

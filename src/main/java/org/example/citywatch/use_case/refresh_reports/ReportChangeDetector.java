@@ -33,8 +33,8 @@ public class ReportChangeDetector {
      * - In both, with no meaningful field different: no update
      * - Only in previous snapshot: NO_LONGER_LISTED
      */
-    public List<IncidentUpdate> detect(Optional<IncidentSnapshot> previous,
-                                       IncidentSnapshot current) {
+    public List<IncidentUpdate> detect(final Optional<IncidentSnapshot> previous,
+                                       final IncidentSnapshot current) {
         Objects.requireNonNull(previous);
         Objects.requireNonNull(current);
 
@@ -87,7 +87,7 @@ public class ReportChangeDetector {
     /**
      * Turns a snapshot's list of reports into a map from key to report.
      */
-    private static Map<IncidentKey, Incident> byKey(IncidentSnapshot snapshot) {
+    private static Map<IncidentKey, Incident> byKey(final IncidentSnapshot snapshot) {
         Map<IncidentKey, Incident> map = new LinkedHashMap<>();
         for (Incident incident : snapshot.getIncidents()) {
             map.put(incident.getKey(), incident);
@@ -99,8 +99,8 @@ public class ReportChangeDetector {
      * Compares two versions of the same report field by field.
      * Returns empty if no meaningful fields has changed.
      */
-    private static Map<String, FieldChange> compare(Incident old,
-                                                    Incident now) {
+    private static Map<String, FieldChange> compare(final Incident old,
+                                                    final Incident now) {
         Map<String, Optional<String>> before = meaningfulFields(old);
         Map<String, Optional<String>> after = meaningfulFields(now);
         Map<String, FieldChange> changes = new LinkedHashMap<>();
@@ -118,7 +118,7 @@ public class ReportChangeDetector {
      * Lists the fields users care about, each converted to comaprable text.
      */
     private static Map<String, Optional<String>> meaningfulFields(
-            Incident incident) {
+            final Incident incident) {
         Map<String, Optional<String>> fields = new LinkedHashMap<>();
         fields.put("title", Optional.of(incident.getTitle()));
         fields.put("description", incident.getDescription());
@@ -143,7 +143,7 @@ public class ReportChangeDetector {
     /**
      * Formats coordinates as text.
      */
-    private static String coordinatesText(Coordinates c) {
+    private static String coordinatesText(final Coordinates c) {
         return String.format(Locale.ROOT, "%.6f, %.6f", c.getLatitude(),
                 c.getLongitude());
     }
@@ -151,7 +151,7 @@ public class ReportChangeDetector {
     /**
      * Formats one effective time period.
      */
-    private static String periodText(EffectivePeriod p) {
+    private static String periodText(final EffectivePeriod p) {
         return p.getStart().map(Instant::toString).orElse("unknown start")
                 + " to " + p.getEnd().map(Instant::toString).orElse("no end");
     }
@@ -159,7 +159,7 @@ public class ReportChangeDetector {
     /**
      * Formats one affected TTC route or stop.
      */
-    private static String scopeText(TransitScope s) {
+    private static String scopeText(final TransitScope s) {
         if (s.isGeneralAdvisory()) {
             return "general advisory";
         }
@@ -175,8 +175,8 @@ public class ReportChangeDetector {
      * unit (a scope keeps
      * its route and stop together), and duplicates are kept.
      */
-    private static <T> Optional<String> joined(List<T> items,
-                                               Function<T, String> toText) {
+    private static <T> Optional<String> joined(final List<T> items,
+                                               final Function<T, String> toText) {
         if (items.isEmpty()) {
             return Optional.empty();
         }
@@ -195,9 +195,9 @@ public class ReportChangeDetector {
      * millisecond would otherwise produce the same ID, which the
      * IncidentCache rejects.
      */
-    private static IncidentUpdate update(IncidentKey key, Instant observedAt,
-                                         IncidentUpdate.Kind kind,
-                                         Map<String, FieldChange> changes) {
+    private static IncidentUpdate update(final IncidentKey key, final Instant observedAt,
+                                         final IncidentUpdate.Kind kind,
+                                         final Map<String, FieldChange> changes) {
         String id = UUID.randomUUID().toString();
         return new IncidentUpdate(id, key, observedAt, kind, changes);
     }

@@ -40,9 +40,9 @@ public class TtcDisruptionsViewModel {
         return error;
     }
 
-    public void showDisruptions(List<AlertItem> matches,
-                                List<AlertItem> advisories, String statusText,
-                                String emptyText) {
+    public void showDisruptions(final List<AlertItem> matches,
+                                final List<AlertItem> advisories, final String statusText,
+                                final String emptyText) {
         this.matches = List.copyOf(matches);
         this.advisories = List.copyOf(advisories);
         this.statusText = statusText;
@@ -52,12 +52,12 @@ public class TtcDisruptionsViewModel {
         changes.firePropertyChange(DISRUPTIONS_PROPERTY, null, this.matches);
     }
 
-    public void showError(String message) {
+    public void showError(final String message) {
         this.error = Objects.requireNonNull(message);
         changes.firePropertyChange(ERROR_PROPERTY, null, message);
     }
 
-    public void addPropertyChangeListener(PropertyChangeListener listener) {
+    public void addPropertyChangeListener(final PropertyChangeListener listener) {
         changes.addPropertyChangeListener(listener);
     }
 
@@ -73,9 +73,9 @@ public class TtcDisruptionsViewModel {
         public final String timeText;
         public final String sourceUrl;
 
-        public AlertItem(String alertId, String label, String title,
-                         String description, String affectedText,
-                         String timeText, String sourceUrl) {
+        public AlertItem(final String alertId, final String label, final String title,
+                         final String description, final String affectedText,
+                         final String timeText, final String sourceUrl) {
             this.alertId = alertId;
             this.label = label;
             this.title = title;

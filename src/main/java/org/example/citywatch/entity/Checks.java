@@ -8,7 +8,7 @@ public final class Checks {
     private Checks() {
     }
 
-    public static String text(String value) {
+    public static String text(final String value) {
         if (value == null || value.trim().isEmpty()) {
             throw new IllegalArgumentException(
                     "Required text must not be blank");

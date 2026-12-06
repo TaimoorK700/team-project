@@ -14,13 +14,13 @@ public final class IncidentPreferencesInputData {
     public final String severityWeight;
 
     public IncidentPreferencesInputData(
-            Optional<Set<String>> specificCategories,
-            Optional<Duration> maximumAge,
-            boolean includeUnknownTimes,
-            String proximityWeight,
-            String recencyWeight,
-            String categoryWeight,
-            String severityWeight) {
+            final Optional<Set<String>> specificCategories,
+            final Optional<Duration> maximumAge,
+            final boolean includeUnknownTimes,
+            final String proximityWeight,
+            final String recencyWeight,
+            final String categoryWeight,
+            final String severityWeight) {
         this.specificCategories = specificCategories == null ? null :
                 specificCategories.map(Set::copyOf);
         this.maximumAge = maximumAge;

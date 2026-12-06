@@ -49,8 +49,8 @@ public class BookmarkUpdatesView extends JPanel {
 
     private boolean busy;
 
-    public BookmarkUpdatesView(BookmarkUpdatesController controller,
-                               BookmarkUpdatesViewModel viewModel) {
+    public BookmarkUpdatesView(final BookmarkUpdatesController controller,
+                               final BookmarkUpdatesViewModel viewModel) {
         //same gaps as BookmarksView, so the two boxes line up
         super(new BorderLayout(12, 12));
         this.controller = Objects.requireNonNull(controller);
@@ -119,7 +119,7 @@ public class BookmarkUpdatesView extends JPanel {
      * Shows a bookmark's details and update history. Called when the user
      * opens a bookmark.
      */
-    public void open(String source, String sourceRecordId) {
+    public void open(final String source, final String sourceRecordId) {
         runAsync(() -> controller.open(source, sourceRecordId));
     }
 
@@ -136,7 +136,7 @@ public class BookmarkUpdatesView extends JPanel {
      * Clears the panel if it is showing this report, e.g. after its bookmark
      * was removed.
      */
-    public void close(String source, String sourceRecordId) {
+    public void close(final String source, final String sourceRecordId) {
         viewModel.getReport()
                 .filter(report -> report.source.equals(source)
                         && report.sourceRecordId.equals(sourceRecordId))
@@ -154,7 +154,7 @@ public class BookmarkUpdatesView extends JPanel {
         content.repaint();
     }
 
-    private void render(Report report) {
+    private void render(final Report report) {
         titleLabel.setText(report.title);
         showListing(report.listingText);
         messageLabel.setText(report.message.isEmpty() ? " " : report.message);
@@ -175,7 +175,7 @@ public class BookmarkUpdatesView extends JPanel {
         content.repaint();
     }
 
-    private void addToContent(JComponent part) {
+    private void addToContent(final JComponent part) {
         part.setAlignmentX(Component.LEFT_ALIGNMENT);
         content.add(part);
     }
@@ -184,7 +184,7 @@ public class BookmarkUpdatesView extends JPanel {
      * One update as a heading plus one line per changed field; unread
      * updates are highlighted.
      */
-    private static JTextArea updateArea(UpdateItem item) {
+    private static JTextArea updateArea(final UpdateItem item) {
         StringBuilder text = new StringBuilder();
         if (item.unread) {
             text.append("NEW  ");
@@ -211,7 +211,7 @@ public class BookmarkUpdatesView extends JPanel {
      * Shows the listing label only when it has text, so an empty label takes
      * no space.
      */
-    private void showListing(String text) {
+    private void showListing(final String text) {
         listingLabel.setText(text);
         listingLabel.setVisible(!text.isEmpty());
     }
@@ -227,7 +227,7 @@ public class BookmarkUpdatesView extends JPanel {
      * Runs a controller call off the Swing thread; ignores the call if one
      * is already running.
      */
-    private void runAsync(Runnable action) {
+    private void runAsync(final Runnable action) {
         if (busy) {
             return;
         }
@@ -263,7 +263,7 @@ public class BookmarkUpdatesView extends JPanel {
      * A label that never interprets its text as HTML, since report text
      * comes from outside feeds.
      */
-    private static JLabel safeLabel(String text) {
+    private static JLabel safeLabel(final String text) {
         JLabel label = new JLabel(text);
         label.putClientProperty("html.disable", Boolean.TRUE);
         return label;
@@ -300,14 +300,14 @@ public class BookmarkUpdatesView extends JPanel {
         }
 
         @Override
-        public int getScrollableUnitIncrement(Rectangle visible,
-                                              int orientation, int direction) {
+        public int getScrollableUnitIncrement(final Rectangle visible,
+                                              final int orientation, final int direction) {
             return 16;
         }
 
         @Override
-        public int getScrollableBlockIncrement(Rectangle visible,
-                                               int orientation, int direction) {
+        public int getScrollableBlockIncrement(final Rectangle visible,
+                                               final int orientation, final int direction) {
             return visible.height;
         }
 

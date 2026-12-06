@@ -60,8 +60,8 @@ public final class IncidentPreferencesView extends JPanel {
     private boolean busy;
 
     public IncidentPreferencesView(
-            IncidentPreferencesController controller,
-            IncidentPreferencesViewModel viewModel) {
+            final IncidentPreferencesController controller,
+            final IncidentPreferencesViewModel viewModel) {
         super(new BorderLayout(12, 12));
         this.controller = controller;
         this.viewModel = viewModel;
@@ -156,7 +156,7 @@ public final class IncidentPreferencesView extends JPanel {
         return panel;
     }
 
-    private void populateCategoryChoices(Set<String> savedCategories) {
+    private void populateCategoryChoices(final Set<String> savedCategories) {
         Set<String> identifiers = new TreeSet<>(RESTRICTION_TYPES.keySet());
         identifiers.addAll(savedCategories);
 
@@ -220,7 +220,7 @@ public final class IncidentPreferencesView extends JPanel {
                 Double.toString(weights.getSeverity())));
     }
 
-    private void populate(PreferencesState data) {
+    private void populate(final PreferencesState data) {
         populateCategoryChoices(data.categories);
         selectAge(data.maximumAge);
         includeUnknownTimes.setSelected(data.includeUnknownTimes);
@@ -237,7 +237,7 @@ public final class IncidentPreferencesView extends JPanel {
         updateControls();
     }
 
-    private void selectRanking(RankingWeights savedWeights) {
+    private void selectRanking(final RankingWeights savedWeights) {
         rankingChoices.removeAllItems();
 
         RankingOption selected = null;
@@ -275,7 +275,7 @@ public final class IncidentPreferencesView extends JPanel {
                 selected == null ? "" : selected.description);
     }
 
-    private void selectAge(Optional<Duration> maximumAge) {
+    private void selectAge(final Optional<Duration> maximumAge) {
         for (int i = 0; i < ageChoices.getItemCount(); i++) {
             if (ageChoices.getItemAt(i).maximumAge.equals(maximumAge)) {
                 ageChoices.setSelectedIndex(i);
@@ -309,7 +309,7 @@ public final class IncidentPreferencesView extends JPanel {
         reloadButton.setEnabled(!busy);
     }
 
-    private void runAsync(Runnable action) {
+    private void runAsync(final Runnable action) {
         if (busy) {
             return;
         }
@@ -352,9 +352,9 @@ public final class IncidentPreferencesView extends JPanel {
         private final RankingWeights weights;
 
         private RankingOption(
-                String label,
-                String description,
-                RankingWeights weights) {
+                final String label,
+                final String description,
+                final RankingWeights weights) {
             this.label = label;
             this.description = description;
             this.weights = weights;
@@ -370,7 +370,7 @@ public final class IncidentPreferencesView extends JPanel {
         private final String label;
         private final Optional<Duration> maximumAge;
 
-        private AgeOption(String label, Optional<Duration> maximumAge) {
+        private AgeOption(final String label, final Optional<Duration> maximumAge) {
             this.label = label;
             this.maximumAge = maximumAge;
         }

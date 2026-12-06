@@ -12,8 +12,8 @@ public final class Bookmark {
     private final Instant savedAt;
     private final Optional<String> lastReviewedUpdateId;
 
-    public Bookmark(IncidentKey incidentKey, Instant savedAt,
-                    Optional<String> lastReviewedUpdateId) {
+    public Bookmark(final IncidentKey incidentKey, final Instant savedAt,
+                    final Optional<String> lastReviewedUpdateId) {
         lastReviewedUpdateId.ifPresent(Checks::text);
         this.incidentKey = Objects.requireNonNull(incidentKey);
         this.savedAt = Objects.requireNonNull(savedAt);
@@ -33,7 +33,7 @@ public final class Bookmark {
         return lastReviewedUpdateId;
     }
 
-    public Bookmark markAsRead(String updateId) {
+    public Bookmark markAsRead(final String updateId) {
         return new Bookmark(incidentKey, savedAt,
                 Optional.of(Checks.text(updateId)));
     }

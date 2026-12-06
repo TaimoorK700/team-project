@@ -10,7 +10,7 @@ public final class RefreshReportsOutputData {
 
     public final List<SourceResult> results;
 
-    public RefreshReportsOutputData(List<SourceResult> results) {
+    public RefreshReportsOutputData(final List<SourceResult> results) {
         this.results = List.copyOf(results);
     }
 
@@ -25,10 +25,10 @@ public final class RefreshReportsOutputData {
         //updates committed this refresh; 0 for baseline or skipped source
         public final int updatesRecorded;
 
-        public SourceResult(String source, Outcome outcome,
-                            Optional<String> message,
-                            Optional<Instant> lastSuccessfulRetrieval,
-                            int updatesRecorded) {
+        public SourceResult(final String source, final Outcome outcome,
+                            final Optional<String> message,
+                            final Optional<Instant> lastSuccessfulRetrieval,
+                            final int updatesRecorded) {
             if (updatesRecorded < 0) {
                 throw new IllegalArgumentException(
                         "updatesRecorded cannot be negative");

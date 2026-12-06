@@ -16,10 +16,10 @@ public final class UserProfile {
     private final Set<TransitSubscription> transitSubscriptions;
     private final Map<IncidentKey, Bookmark> bookmarks;
 
-    public UserProfile(String id, List<SavedLocation> savedLocations,
-                       UserPreferences preferences,
-                       Set<TransitSubscription> transitSubscriptions,
-                       Map<IncidentKey, Bookmark> bookmarks) {
+    public UserProfile(final String id, final List<SavedLocation> savedLocations,
+                       final UserPreferences preferences,
+                       final Set<TransitSubscription> transitSubscriptions,
+                       final Map<IncidentKey, Bookmark> bookmarks) {
         Set<String> ids = new HashSet<>();
         for (SavedLocation location : savedLocations) {
             if (!ids.add(location.getId())) {
@@ -58,28 +58,28 @@ public final class UserProfile {
         return bookmarks;
     }
 
-    public static UserProfile empty(String id) {
+    public static UserProfile empty(final String id) {
         return new UserProfile(id, List.of(), UserPreferences.defaults(),
                 Set.of(), Map.of());
     }
 
-    public UserProfile withSavedLocations(List<SavedLocation> values) {
+    public UserProfile withSavedLocations(final List<SavedLocation> values) {
         return new UserProfile(id, values, preferences, transitSubscriptions,
                 bookmarks);
     }
 
-    public UserProfile withPreferences(UserPreferences value) {
+    public UserProfile withPreferences(final UserPreferences value) {
         return new UserProfile(id, savedLocations, value, transitSubscriptions,
                 bookmarks);
     }
 
     public UserProfile withTransitSubscriptions(
-            Set<TransitSubscription> values) {
+            final Set<TransitSubscription> values) {
         return new UserProfile(id, savedLocations, preferences, values,
                 bookmarks);
     }
 
-    public UserProfile withBookmarks(Map<IncidentKey, Bookmark> values) {
+    public UserProfile withBookmarks(final Map<IncidentKey, Bookmark> values) {
         return new UserProfile(id, savedLocations, preferences,
                 transitSubscriptions, values);
     }

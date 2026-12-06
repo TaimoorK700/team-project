@@ -13,16 +13,16 @@ public final class RoadRestrictionDetailsInteractor
     private final ProfileRepository profiles;
     private final RoadRestrictionDetailsOutputBoundary output;
 
-    public RoadRestrictionDetailsInteractor(IncidentCache cache,
-                                            ProfileRepository profiles,
-                                            RoadRestrictionDetailsOutputBoundary output) {
+    public RoadRestrictionDetailsInteractor(final IncidentCache cache,
+                                            final ProfileRepository profiles,
+                                            final RoadRestrictionDetailsOutputBoundary output) {
         this.cache = cache;
         this.profiles = profiles;
         this.output = output;
     }
 
     @Override
-    public void open(RoadRestrictionDetailsInputData input) {
+    public void open(final RoadRestrictionDetailsInputData input) {
         try {
             // A refresh may have changed the report since the dashboard loaded.
             // Look it up by its stable key to get the latest cached

@@ -29,9 +29,9 @@ public class BookmarkUpdatesInteractor implements BookmarkUpdatesInputBoundary {
     private final IncidentCache cache;
     private final BookmarkUpdatesOutputBoundary output;
 
-    public BookmarkUpdatesInteractor(ProfileRepository profiles,
-                                     IncidentCache cache,
-                                     BookmarkUpdatesOutputBoundary output) {
+    public BookmarkUpdatesInteractor(final ProfileRepository profiles,
+                                     final IncidentCache cache,
+                                     final BookmarkUpdatesOutputBoundary output) {
         this.profiles = Objects.requireNonNull(profiles);
         this.cache = Objects.requireNonNull(cache);
         this.output = Objects.requireNonNull(output);
@@ -40,7 +40,7 @@ public class BookmarkUpdatesInteractor implements BookmarkUpdatesInputBoundary {
     //INTERFACE METHODS
 
     @Override
-    public void open(BookmarkUpdatesInputData input) {
+    public void open(final BookmarkUpdatesInputData input) {
         BookmarkUpdatesOutputData data;
         try {
             IncidentKey key = toKey(input);
@@ -54,7 +54,7 @@ public class BookmarkUpdatesInteractor implements BookmarkUpdatesInputBoundary {
     }
 
     @Override
-    public void markReviewed(BookmarkUpdatesInputData input) {
+    public void markReviewed(final BookmarkUpdatesInputData input) {
         BookmarkUpdatesOutputData data;
         try {
             IncidentKey key = toKey(input);
@@ -111,7 +111,7 @@ public class BookmarkUpdatesInteractor implements BookmarkUpdatesInputBoundary {
      * @throws IllegalArgumentException if the source or record ID is null or
      * blank.
      */
-    private static IncidentKey toKey(BookmarkUpdatesInputData input) {
+    private static IncidentKey toKey(final BookmarkUpdatesInputData input) {
         if (input == null || input.source == null) {
             throw new IllegalArgumentException("Select a bookmark to open.");
         }
@@ -130,7 +130,7 @@ public class BookmarkUpdatesInteractor implements BookmarkUpdatesInputBoundary {
      *
      * @throws IllegalArgumentException if the report is not bookmarked.
      */
-    private static Bookmark findBookmark(UserProfile profile, IncidentKey key) {
+    private static Bookmark findBookmark(final UserProfile profile, final IncidentKey key) {
         Bookmark bookmark = profile.getBookmarks().get(key);
         if (bookmark == null) {
             throw new IllegalArgumentException(
@@ -144,8 +144,8 @@ public class BookmarkUpdatesInteractor implements BookmarkUpdatesInputBoundary {
      * first),
      * or -1 if the ID is empty or not in history.
      */
-    private static int indexOf(List<IncidentUpdate> history,
-                               Optional<String> updateId) {
+    private static int indexOf(final List<IncidentUpdate> history,
+                               final Optional<String> updateId) {
         if (updateId.isEmpty()) {
             return -1;
         }
@@ -162,9 +162,9 @@ public class BookmarkUpdatesInteractor implements BookmarkUpdatesInputBoundary {
      * with every update after the bookmark's last reviewed update marked as
      * unread.
      */
-    private static BookmarkUpdatesOutputData buildOutput(Outcome outcome,
-                                                         Bookmark bookmark,
-                                                         Optional<CachedIncident> cached) {
+    private static BookmarkUpdatesOutputData buildOutput(final Outcome outcome,
+                                                         final Bookmark bookmark,
+                                                         final Optional<CachedIncident> cached) {
         IncidentKey key = bookmark.getIncidentKey();
         List<IncidentUpdate> history =
                 cached.map(CachedIncident::getUpdates).orElse(List.of());
@@ -188,7 +188,7 @@ public class BookmarkUpdatesInteractor implements BookmarkUpdatesInputBoundary {
      * Lists an update's changed fields, sorted by field name so the order is
      * always same.
      */
-    private static List<ChangeRow> changeRows(IncidentUpdate update) {
+    private static List<ChangeRow> changeRows(final IncidentUpdate update) {
         List<String> fields =
                 new ArrayList<>(update.getChangedFields().keySet());
         fields.sort(null);
@@ -204,7 +204,7 @@ public class BookmarkUpdatesInteractor implements BookmarkUpdatesInputBoundary {
     /**
      * Copies the rport fields the bookmarks screen shows into a Details object.
      */
-    private static Details toDetails(Incident incident) {
+    private static Details toDetails(final Incident incident) {
         return new Details(incident.getTitle(), incident.getDescription(),
                 incident.getStreet(), incident.getCategory(),
                 incident.getSeverity(), incident.getStatus(),

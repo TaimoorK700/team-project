@@ -18,8 +18,8 @@ public final class IncidentSnapshot {
     private final Instant retrievedAt;
     private final List<Incident> incidents;
 
-    public IncidentSnapshot(IncidentSource source, Instant retrievedAt,
-                            List<Incident> incidents) {
+    public IncidentSnapshot(final IncidentSource source, final Instant retrievedAt,
+                            final List<Incident> incidents) {
         Set<IncidentKey> keys = new HashSet<>();
         for (Incident incident : incidents) {
             if (incident.getKey().getSource() != source || !keys.add(

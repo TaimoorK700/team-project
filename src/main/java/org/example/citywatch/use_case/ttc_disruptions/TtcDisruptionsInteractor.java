@@ -30,10 +30,10 @@ public class TtcDisruptionsInteractor implements TtcDisruptionsInputBoundary {
     private final TtcAlertMatcher matcher;
     private final TtcDisruptionsOutputBoundary output;
 
-    public TtcDisruptionsInteractor(IncidentCache cache,
-                                    ProfileRepository profiles,
-                                    TtcAlertMatcher matcher,
-                                    TtcDisruptionsOutputBoundary output) {
+    public TtcDisruptionsInteractor(final IncidentCache cache,
+                                    final ProfileRepository profiles,
+                                    final TtcAlertMatcher matcher,
+                                    final TtcDisruptionsOutputBoundary output) {
         this.cache = cache;
         this.profiles = profiles;
         this.matcher = matcher;
@@ -67,8 +67,8 @@ public class TtcDisruptionsInteractor implements TtcDisruptionsInputBoundary {
     }
 
     private static TtcDisruptionsOutputData toOutputData(
-            Optional<Instant> retrievedAt, boolean hasSubscriptions,
-            TtcAlertMatcher.Result result) {
+            final Optional<Instant> retrievedAt, final boolean hasSubscriptions,
+            final TtcAlertMatcher.Result result) {
         List<AlertRow> matchRows = new ArrayList<>();
         for (TtcAlertMatcher.Match match : result.matches) {
             matchRows.add(toAlertRow(match.alert, match.affected));
@@ -81,8 +81,8 @@ public class TtcDisruptionsInteractor implements TtcDisruptionsInputBoundary {
                 matchRows, advisoryRows);
     }
 
-    private static AlertRow toAlertRow(Incident alert,
-                                       Set<TransitSubscription> affected) {
+    private static AlertRow toAlertRow(final Incident alert,
+                                       final Set<TransitSubscription> affected) {
         List<String> names = new ArrayList<>();
         for (TransitSubscription subscription : affected) {
             names.add(subscription.getDisplayName());

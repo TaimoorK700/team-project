@@ -9,7 +9,7 @@ public final class IncidentKey {
     private final IncidentSource source;
     private final String sourceRecordId;
 
-    public IncidentKey(IncidentSource source, String sourceRecordId) {
+    public IncidentKey(final IncidentSource source, final String sourceRecordId) {
 
         this.source = Objects.requireNonNull(source);
         this.sourceRecordId = Checks.text(sourceRecordId);
@@ -24,7 +24,7 @@ public final class IncidentKey {
     }
 
     @Override
-    public boolean equals(Object other) {
+    public boolean equals(final Object other) {
         if (this == other) {
             return true;
         }

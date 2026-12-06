@@ -18,12 +18,12 @@ public final class TransitSubscriptionsPresenter
     private final TransitSubscriptionsViewModel viewModel;
 
     public TransitSubscriptionsPresenter(
-            TransitSubscriptionsViewModel viewModel) {
+            final TransitSubscriptionsViewModel viewModel) {
         this.viewModel = Objects.requireNonNull(viewModel);
     }
 
     @Override
-    public void presentSubscriptions(TransitSubscriptionsOutputData data) {
+    public void presentSubscriptions(final TransitSubscriptionsOutputData data) {
         List<ServiceItem> subscriptions = toItems(data.subscriptions);
         List<ServiceItem> available = toItems(data.available);
         String message = messageFor(data.outcome);
@@ -33,7 +33,7 @@ public final class TransitSubscriptionsPresenter
     }
 
     @Override
-    public void presentError(String message) {
+    public void presentError(final String message) {
         onEventThread(() -> viewModel.showError(message));
     }
 
@@ -42,7 +42,7 @@ public final class TransitSubscriptionsPresenter
     /**
      * Formats each row with a "Route: " or "Station: " label.
      */
-    private static List<ServiceItem> toItems(List<ServiceRow> rows) {
+    private static List<ServiceItem> toItems(final List<ServiceRow> rows) {
         List<ServiceItem> items = new ArrayList<>();
         for (ServiceRow row : rows) {
             items.add(new ServiceItem(row.type, row.serviceId, labelFor(row)));
@@ -53,7 +53,7 @@ public final class TransitSubscriptionsPresenter
     /**
      * e.g. "Route: 29 Dufferin" or "Station: Finch West Station".
      */
-    private static String labelFor(ServiceRow row) {
+    private static String labelFor(final ServiceRow row) {
         if (TransitSubscriptionsOutputData.ROUTE.equals(row.type)) {
             return "Route: " + row.displayName;
         }
@@ -64,7 +64,7 @@ public final class TransitSubscriptionsPresenter
      * Chooses the feedback message shown after an action.
      */
     private static String messageFor(
-            TransitSubscriptionsOutputData.Outcome outcome) {
+            final TransitSubscriptionsOutputData.Outcome outcome) {
         switch (outcome) {
             case ADDED:
                 return "Subscription added.";
@@ -81,7 +81,7 @@ public final class TransitSubscriptionsPresenter
     /**
      * Runs the update on the Swing thread. If not on that thread, queues it.
      */
-    private static void onEventThread(Runnable action) {
+    private static void onEventThread(final Runnable action) {
         if (SwingUtilities.isEventDispatchThread()) {
             action.run();
         } else {

@@ -22,15 +22,15 @@ public class RefreshReportsPresenter implements RefreshReportsOutputBoundary {
     private final RefreshReportsViewModel viewModel;
     private final DateTimeFormatter timeFormat;
 
-    public RefreshReportsPresenter(RefreshReportsViewModel viewModel,
-                                   ZoneId zone) {
+    public RefreshReportsPresenter(final RefreshReportsViewModel viewModel,
+                                   final ZoneId zone) {
         this.viewModel = Objects.requireNonNull(viewModel);
         this.timeFormat = DateTimeFormatter.ofPattern("d MMM yyyy, h:mm a",
                 Locale.ENGLISH).withZone(zone);
     }
 
     @Override
-    public void presentRefresh(RefreshReportsOutputData data) {
+    public void presentRefresh(final RefreshReportsOutputData data) {
         List<SourceStatus> statuses = new ArrayList<>();
         int refreshed = 0;
         for (SourceResult result : data.results) {
@@ -48,7 +48,7 @@ public class RefreshReportsPresenter implements RefreshReportsOutputBoundary {
     /**
      * Formats one source's result as a status line.
      */
-    private SourceStatus toStatus(SourceResult result) {
+    private SourceStatus toStatus(final SourceResult result) {
         String name = sourceName(result.source);
         String time = result.lastSuccessfulRetrieval.map(timeFormat::format)
                 .orElse("");
@@ -70,7 +70,7 @@ public class RefreshReportsPresenter implements RefreshReportsOutputBoundary {
     /**
      * Chooses the summary line from how many sources refreshed.
      */
-    private static String summaryFor(int refreshed, int total) {
+    private static String summaryFor(final int refreshed, final int total) {
         if (refreshed == total) {
             return ALL_REFRESHED;
         }
@@ -83,7 +83,7 @@ public class RefreshReportsPresenter implements RefreshReportsOutputBoundary {
     /**
      * Describes how many updates were recorded, or "" for none.
      */
-    private static String changesText(int updates) {
+    private static String changesText(final int updates) {
         if (updates == 0) {
             return "";
         }
@@ -93,7 +93,7 @@ public class RefreshReportsPresenter implements RefreshReportsOutputBoundary {
     /**
      * Names a report source.
      */
-    private static String sourceName(String source) {
+    private static String sourceName(final String source) {
         switch (source) {
             case "TTC":
                 return "TTC";
@@ -107,7 +107,7 @@ public class RefreshReportsPresenter implements RefreshReportsOutputBoundary {
      * Runs the update on the Swing thread. If not on the EDT, queues the
      * action.
      */
-    private static void onEventThread(Runnable action) {
+    private static void onEventThread(final Runnable action) {
         if (SwingUtilities.isEventDispatchThread()) {
             action.run();
         } else {

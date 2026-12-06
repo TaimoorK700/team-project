@@ -22,7 +22,7 @@ public final class MainWindow extends JFrame {
      * Registers a feature's existing view, retaining its state between tab
      * changes.
      */
-    public void addView(String title, JComponent view) {
+    public void addView(final String title, final JComponent view) {
         navigation.addTab(title, view);
     }
 }

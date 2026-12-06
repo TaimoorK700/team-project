@@ -28,24 +28,24 @@ public final class SavedLocationsViewModel {
         return choices;
     }
 
-    public void showAddressChoices(List<Match> choices) {
+    public void showAddressChoices(final List<Match> choices) {
         addressChoices = List.copyOf(choices);
         error = "";
         changes.firePropertyChange("error", null, error);
     }
 
-    public void showLocations(List<LocationData> locations) {
+    public void showLocations(final List<LocationData> locations) {
         this.locations = List.copyOf(locations);
         error = "";
         changes.firePropertyChange("locations", null, this.locations);
     }
 
-    public void showError(String message) {
+    public void showError(final String message) {
         error = message;
         changes.firePropertyChange("error", null, message);
     }
 
-    public void addPropertyChangeListener(PropertyChangeListener listener) {
+    public void addPropertyChangeListener(final PropertyChangeListener listener) {
         changes.addPropertyChangeListener(listener);
     }
 }

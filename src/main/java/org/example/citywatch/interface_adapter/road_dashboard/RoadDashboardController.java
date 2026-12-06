@@ -8,11 +8,11 @@ import java.util.Optional;
 public final class RoadDashboardController {
     private final RoadDashboardInputBoundary interactor;
 
-    public RoadDashboardController(RoadDashboardInputBoundary interactor) {
+    public RoadDashboardController(final RoadDashboardInputBoundary interactor) {
         this.interactor = interactor;
     }
 
-    public void load(Optional<String> locationId, Optional<String> category) {
+    public void load(final Optional<String> locationId, final Optional<String> category) {
         // Bridge between Swing and the use case.
         interactor.load(new RoadDashboardInputData(locationId, category));
     }

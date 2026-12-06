@@ -9,8 +9,8 @@ public final class RankingWeights {
     private final double category;
     private final double severity;
 
-    public RankingWeights(double proximity, double recency, double category,
-                          double severity) {
+    public RankingWeights(final double proximity, final double recency, final double category,
+                          final double severity) {
         double[] weights = {proximity, recency, category, severity};
         double sum = 0;
         for (double weight : weights) {

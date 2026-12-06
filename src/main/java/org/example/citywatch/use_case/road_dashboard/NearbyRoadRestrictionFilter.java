@@ -22,16 +22,16 @@ public class NearbyRoadRestrictionFilter {
     private final IncidentCache cache;
     private final ProfileRepository profileRepository;
 
-    public NearbyRoadRestrictionFilter(IncidentCache cache,
-                                       ProfileRepository profileRepository) {
+    public NearbyRoadRestrictionFilter(final IncidentCache cache,
+                                       final ProfileRepository profileRepository) {
         this.cache = cache;
         this.profileRepository = profileRepository;
     }
 
-    private static boolean matchesPrefernces(Incident incident,
-                                             Optional<String> selectedCategory,
-                                             UserPreferences preferences,
-                                             Instant now) {
+    private static boolean matchesPrefernces(final Incident incident,
+                                             final Optional<String> selectedCategory,
+                                             final UserPreferences preferences,
+                                             final Instant now) {
         Optional<String> category = incident.getCategory();
 
         //  Checks for the exact category
@@ -64,8 +64,8 @@ public class NearbyRoadRestrictionFilter {
     }
 
     public List<NearbyRoadRestrictionMatch> findMatches(
-            Optional<String> selectedLocationId,
-            Optional<String> selectedCategory, Instant now)
+            final Optional<String> selectedLocationId,
+            final Optional<String> selectedCategory, final Instant now)
             throws DataAccessException {
         // This entry point loads the data for callers that only supply filters.
         Optional<UserProfile> profile = profileRepository.load();
@@ -83,9 +83,9 @@ public class NearbyRoadRestrictionFilter {
     // The dashboard already has the profile and snapshot, so it can pass
     // them here.
     List<NearbyRoadRestrictionMatch> findMatches(
-            UserProfile profile, IncidentSnapshot snapshot,
-            Optional<String> selectedLocationId,
-            Optional<String> selectedCategory, Instant now) {
+            final UserProfile profile, final IncidentSnapshot snapshot,
+            final Optional<String> selectedLocationId,
+            final Optional<String> selectedCategory, final Instant now) {
         // When a location is selected, only that location's radius is eligible.
         List<SavedLocation> locations = new ArrayList<>();
         for (SavedLocation location : profile.getSavedLocations()) {
@@ -111,7 +111,7 @@ public class NearbyRoadRestrictionFilter {
 
 
     public List<NearbyRoadRestrictionMatch> filterByDistance(
-            List<Incident> incidents, List<SavedLocation> locations) {
+            final List<Incident> incidents, final List<SavedLocation> locations) {
         List<NearbyRoadRestrictionMatch> matches = new ArrayList<>();
 
         for (Incident incident : incidents) {
@@ -139,15 +139,15 @@ public class NearbyRoadRestrictionFilter {
         return List.copyOf(matches);
     }
 
-    private static boolean isCloser(SavedLocation location, double distance,
-                                    NearbyRoadRestrictionMatch closest) {
+    private static boolean isCloser(final SavedLocation location, final double distance,
+                                    final NearbyRoadRestrictionMatch closest) {
         int byDistance = Double.compare(distance, closest.getDistanceMetres());
         return byDistance < 0 || (byDistance == 0 &&
                 location.getId().compareTo(closest.getMatchedLocation().getId())
                         < 0);
     }
 
-    static double distanceMetres(Coordinates first, Coordinates second) {
+    static double distanceMetres(final Coordinates first, final Coordinates second) {
         double firstLat = Math.toRadians(first.getLatitude());
         double secondLat = Math.toRadians(second.getLatitude());
 

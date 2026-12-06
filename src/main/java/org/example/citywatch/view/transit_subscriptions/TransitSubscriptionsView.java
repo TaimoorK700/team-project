@@ -55,8 +55,8 @@ public final class TransitSubscriptionsView extends JPanel {
             // true while a background action is running, so buttons can't be
     // pressed until it finishes
 
-    public TransitSubscriptionsView(TransitSubscriptionsController controller,
-                                    TransitSubscriptionsViewModel viewModel) {
+    public TransitSubscriptionsView(final TransitSubscriptionsController controller,
+                                    final TransitSubscriptionsViewModel viewModel) {
         super(new BorderLayout(12, 12));
         this.controller = Objects.requireNonNull(controller);
         this.viewModel = Objects.requireNonNull(viewModel);
@@ -105,17 +105,17 @@ public final class TransitSubscriptionsView extends JPanel {
         // Re-filter the left list every time the search text changes
         searchField.getDocument().addDocumentListener(new DocumentListener() {
             @Override
-            public void insertUpdate(DocumentEvent e) {
+            public void insertUpdate(final DocumentEvent e) {
                 showAvailable();
             }
 
             @Override
-            public void removeUpdate(DocumentEvent e) {
+            public void removeUpdate(final DocumentEvent e) {
                 showAvailable();
             }
 
             @Override
-            public void changedUpdate(DocumentEvent e) {
+            public void changedUpdate(final DocumentEvent e) {
                 showAvailable();
             }
         });
@@ -194,7 +194,7 @@ public final class TransitSubscriptionsView extends JPanel {
      * Runs the action off the Swing thread so the window doesn't freeze
      * while files are read or saved.
      */
-    private void runAsync(Runnable action) {
+    private void runAsync(final Runnable action) {
         if (busy) {
             return;
         }

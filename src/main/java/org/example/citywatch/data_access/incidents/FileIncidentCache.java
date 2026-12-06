@@ -56,7 +56,7 @@ public final class FileIncidentCache implements IncidentCache {
     private Map<IncidentSource, IncidentSnapshot> snapshots;
     private Map<IncidentKey, CachedIncident> reports;
 
-    public FileIncidentCache(Path file) {
+    public FileIncidentCache(final Path file) {
         this.file = file.toAbsolutePath().normalize();
     }
 
@@ -64,7 +64,7 @@ public final class FileIncidentCache implements IncidentCache {
 
     @Override
     public synchronized Optional<IncidentSnapshot> getLatestSnapshot(
-            IncidentSource source)
+            final IncidentSource source)
             throws DataAccessException {
         Objects.requireNonNull(source, "Source is required.");
         ensureLoaded();
@@ -72,7 +72,7 @@ public final class FileIncidentCache implements IncidentCache {
     }
 
     @Override
-    public synchronized Optional<CachedIncident> find(IncidentKey key)
+    public synchronized Optional<CachedIncident> find(final IncidentKey key)
             throws DataAccessException {
         Objects.requireNonNull(key, "Report key is required.");
         ensureLoaded();
@@ -80,8 +80,8 @@ public final class FileIncidentCache implements IncidentCache {
     }
 
     @Override
-    public synchronized void commit(IncidentSnapshot snapshot,
-                                    List<IncidentUpdate> updates)
+    public synchronized void commit(final IncidentSnapshot snapshot,
+                                    final List<IncidentUpdate> updates)
             throws DataAccessException {
         Objects.requireNonNull(snapshot, "Snapshot is required.");
         Objects.requireNonNull(updates, "Updates are required.");
@@ -121,7 +121,7 @@ public final class FileIncidentCache implements IncidentCache {
         reports = nextReports;
     }
 
-    private void rejectOlderSnapshot(IncidentSnapshot snapshot)
+    private void rejectOlderSnapshot(final IncidentSnapshot snapshot)
             throws DataAccessException {
         IncidentSnapshot previous = snapshots.get(snapshot.getSource());
         if (previous != null && snapshot.getRetrievedAt()
@@ -139,7 +139,7 @@ public final class FileIncidentCache implements IncidentCache {
      * reports in the snapshot get their latest details and become listed.
      */
     private Map<IncidentKey, CachedIncident> applySnapshot(
-            IncidentSnapshot snapshot) {
+            final IncidentSnapshot snapshot) {
         IncidentSource source = snapshot.getSource();
         Map<IncidentKey, CachedIncident> next = new LinkedHashMap<>(reports);
 
@@ -174,10 +174,10 @@ public final class FileIncidentCache implements IncidentCache {
      * Throws if the update breaks a commit rule; otherwise records its ID in
      * usedIds.
      */
-    private static void validateUpdate(IncidentUpdate update,
-                                       IncidentSnapshot snapshot,
-                                       Map<IncidentKey, CachedIncident> nextReports,
-                                       Set<String> usedIds)
+    private static void validateUpdate(final IncidentUpdate update,
+                                       final IncidentSnapshot snapshot,
+                                       final Map<IncidentKey, CachedIncident> nextReports,
+                                       final Set<String> usedIds)
             throws DataAccessException {
         Objects.requireNonNull(update, "Update must not be null.");
         IncidentKey key = update.getIncidentKey();
@@ -241,7 +241,7 @@ public final class FileIncidentCache implements IncidentCache {
         }
     }
 
-    private void writeProperties(Properties properties)
+    private void writeProperties(final Properties properties)
             throws DataAccessException {
         Path temporary = null;
 
@@ -300,8 +300,8 @@ public final class FileIncidentCache implements IncidentCache {
      * and each source's latest snapshot as an order list of record IDs.
      */
     private static Properties encode(
-            Map<IncidentSource, IncidentSnapshot> snapshots,
-            Map<IncidentKey, CachedIncident> reports) {
+            final Map<IncidentSource, IncidentSnapshot> snapshots,
+            final Map<IncidentKey, CachedIncident> reports) {
         Properties properties = new Properties();
         properties.setProperty("cache.version", FORMAT_VERSION);
 
@@ -336,8 +336,8 @@ public final class FileIncidentCache implements IncidentCache {
      * {@code base}.
      * Absent optional fields are left out.
      */
-    private static void encodeReport(Properties properties, String base,
-                                     CachedIncident report) {
+    private static void encodeReport(final Properties properties, final String base,
+                                     final CachedIncident report) {
         Incident incident = report.getIncident();
 
         properties.setProperty(base + "source",
@@ -403,8 +403,8 @@ public final class FileIncidentCache implements IncidentCache {
      * under {@code base}.
      * Field names are sorted so the same data always produces the same file.
      */
-    private static void encodeUpdate(Properties properties, String base,
-                                     IncidentUpdate update) {
+    private static void encodeUpdate(final Properties properties, final String base,
+                                     final IncidentUpdate update) {
         properties.setProperty(base + "id", update.getId());
         properties.setProperty(base + "kind", update.getKind().name());
         properties.setProperty(base + "observedAt",
@@ -440,7 +440,7 @@ public final class FileIncidentCache implements IncidentCache {
      * @throws DataAccessException if the version is unsupported or the data
      * is missing, malformed, or inconsistent.
      */
-    private void decode(Properties properties) throws DataAccessException {
+    private void decode(final Properties properties) throws DataAccessException {
         try {
             String version = properties.getProperty("cache.version");
             if (!FORMAT_VERSION.equals(version)) {
@@ -521,8 +521,8 @@ public final class FileIncidentCache implements IncidentCache {
      * @throws IllegalArgumentException if a required value is missing or
      * invalid.
      */
-    private static CachedIncident decodeReport(Properties properties,
-                                               String base) {
+    private static CachedIncident decodeReport(final Properties properties,
+                                               final String base) {
         IncidentKey key = new IncidentKey(
                 IncidentSource.valueOf(required(properties, base + "source")),
                 required(properties, base + "id"));
@@ -594,8 +594,8 @@ public final class FileIncidentCache implements IncidentCache {
      * @throws IllegalArgumentException if a required value is missing or
      * invalid.
      */
-    private static IncidentUpdate decodeUpdate(Properties properties,
-                                               String base, IncidentKey key) {
+    private static IncidentUpdate decodeUpdate(final Properties properties,
+                                               final String base, final IncidentKey key) {
         Map<String, FieldChange> changes = new LinkedHashMap<>();
         int count = readCount(properties, base + "changes.");
 
@@ -626,25 +626,25 @@ public final class FileIncidentCache implements IncidentCache {
     /**
      * Writes the key only when the value is present.
      */
-    private static void putOptional(Properties properties, String key,
-                                    Optional<String> value) {
+    private static void putOptional(final Properties properties, final String key,
+                                    final Optional<String> value) {
         value.ifPresent(text -> properties.setProperty(key, text));
     }
 
     /**
      * A missing key means the value was absent.
      */
-    private static Optional<String> optional(Properties properties,
-                                             String key) {
+    private static Optional<String> optional(final Properties properties,
+                                             final String key) {
         return Optional.ofNullable(properties.getProperty(key));
     }
 
-    private static Optional<Instant> optionalInstant(Properties properties,
-                                                     String key) {
+    private static Optional<Instant> optionalInstant(final Properties properties,
+                                                     final String key) {
         return optional(properties, key).map(Instant::parse);
     }
 
-    private static String required(Properties properties, String key) {
+    private static String required(final Properties properties, final String key) {
         String value = properties.getProperty(key);
         if (value == null) {
             throw new IllegalArgumentException("Missing property: " + key);
@@ -652,7 +652,7 @@ public final class FileIncidentCache implements IncidentCache {
         return value;
     }
 
-    private static int readCount(Properties properties, String base) {
+    private static int readCount(final Properties properties, final String base) {
         int count = Integer.parseInt(required(properties, base + "count"));
         if (count < 0) {
             throw new IllegalArgumentException("Negative count: " + base);
@@ -660,7 +660,7 @@ public final class FileIncidentCache implements IncidentCache {
         return count;
     }
 
-    private static boolean readBoolean(Properties properties, String key) {
+    private static boolean readBoolean(final Properties properties, final String key) {
         String value = required(properties, key);
         if (!"true".equals(value) && !"false".equals(value)) {
             throw new IllegalArgumentException("Invalid boolean: " + key);

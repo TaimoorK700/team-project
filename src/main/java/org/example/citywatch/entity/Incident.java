@@ -25,7 +25,7 @@ public final class Incident {
     private final List<EffectivePeriod> effectivePeriods;
     private final List<TransitScope> transitScopes;
 
-    private Incident(Builder b) {
+    private Incident(final Builder b) {
         key = b.key;
         title = b.title;
         description = b.description;
@@ -93,7 +93,7 @@ public final class Incident {
         return transitScopes;
     }
 
-    public static Builder builder(IncidentKey key, String title) {
+    public static Builder builder(final IncidentKey key, final String title) {
         return new Builder(key, title);
     }
 
@@ -112,62 +112,62 @@ public final class Incident {
         private List<EffectivePeriod> effectivePeriods = List.of();
         private List<TransitScope> transitScopes = List.of();
 
-        private Builder(IncidentKey key, String title) {
+        private Builder(final IncidentKey key, final String title) {
             this.key = Objects.requireNonNull(key);
             this.title = Checks.text(title);
         }
 
-        public Builder description(String value) {
+        public Builder description(final String value) {
             this.description = Optional.of(Objects.requireNonNull(value));
             return this;
         }
 
-        public Builder sourceUrl(String value) {
+        public Builder sourceUrl(final String value) {
             this.sourceUrl = Optional.of(Objects.requireNonNull(value));
             return this;
         }
 
-        public Builder category(String value) {
+        public Builder category(final String value) {
             this.category = Optional.of(Objects.requireNonNull(value));
             return this;
         }
 
-        public Builder street(String value) {
+        public Builder street(final String value) {
             this.street = Optional.of(Objects.requireNonNull(value));
             return this;
         }
 
-        public Builder coordinates(Coordinates value) {
+        public Builder coordinates(final Coordinates value) {
             this.coordinates = Optional.of(Objects.requireNonNull(value));
             return this;
         }
 
-        public Builder severity(String value) {
+        public Builder severity(final String value) {
             this.severity = Optional.of(Objects.requireNonNull(value));
             return this;
         }
 
-        public Builder status(String value) {
+        public Builder status(final String value) {
             this.status = Optional.of(Objects.requireNonNull(value));
             return this;
         }
 
-        public Builder reportedAt(Instant value) {
+        public Builder reportedAt(final Instant value) {
             this.reportedAt = Optional.of(Objects.requireNonNull(value));
             return this;
         }
 
-        public Builder sourceUpdatedAt(Instant value) {
+        public Builder sourceUpdatedAt(final Instant value) {
             this.sourceUpdatedAt = Optional.of(Objects.requireNonNull(value));
             return this;
         }
 
-        public Builder effectivePeriods(List<EffectivePeriod> value) {
+        public Builder effectivePeriods(final List<EffectivePeriod> value) {
             this.effectivePeriods = List.copyOf(value);
             return this;
         }
 
-        public Builder transitScopes(List<TransitScope> value) {
+        public Builder transitScopes(final List<TransitScope> value) {
             this.transitScopes = List.copyOf(value);
             return this;
         }
