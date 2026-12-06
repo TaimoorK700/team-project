@@ -24,6 +24,7 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.event.HierarchyEvent;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -211,6 +212,15 @@ public final class TtcDisruptionsView extends JPanel {
                         textOrSpace(bookmarksViewModel.getMessage()));
             } else {
                 errorArea.setText(bookmarksViewModel.getError());
+            }
+        });
+
+        // Both bookmark screens share one view model, so clear any message
+        // left over from the other tab when this tab is shown.
+        addHierarchyListener(event -> {
+            if ((event.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0
+                    && isShowing()) {
+                messageLabel.setText(" ");
             }
         });
 
