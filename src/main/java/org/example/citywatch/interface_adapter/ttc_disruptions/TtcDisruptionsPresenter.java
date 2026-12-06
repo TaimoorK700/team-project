@@ -6,7 +6,7 @@ import org.example.citywatch.use_case.ttc_disruptions.TtcDisruptionsOutputData;
 import org.example.citywatch.use_case.ttc_disruptions.TtcDisruptionsOutputData.AlertRow;
 import org.example.citywatch.use_case.ttc_disruptions.TtcDisruptionsOutputData.PeriodRow;
 
-import javax.swing.SwingUtilities;
+import javax.swing.*;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;

@@ -8,13 +8,11 @@ import com.google.transit.realtime.GtfsRealtime.FeedHeader;
 import com.google.transit.realtime.GtfsRealtime.FeedMessage;
 import com.google.transit.realtime.GtfsRealtime.TimeRange;
 import com.google.transit.realtime.GtfsRealtime.TranslatedString;
-
 import org.example.citywatch.entity.EffectivePeriod;
 import org.example.citywatch.entity.Incident;
 import org.example.citywatch.entity.IncidentKey;
 import org.example.citywatch.entity.IncidentSource;
 import org.example.citywatch.entity.TransitScope;
-
 import org.example.citywatch.use_case.gateway.IncidentFetchResult;
 import org.junit.jupiter.api.Test;
 
@@ -22,7 +20,10 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class TtcAlertsFeedTest {
 

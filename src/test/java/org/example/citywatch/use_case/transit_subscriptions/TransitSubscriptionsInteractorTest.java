@@ -1,15 +1,15 @@
 package org.example.citywatch.use_case.transit_subscriptions;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
-
 import org.example.citywatch.entity.TransitSubscription;
 import org.example.citywatch.entity.UserProfile;
 import org.example.citywatch.test_support.InMemoryProfileRepository;
 import org.example.citywatch.use_case.gateway.TransitCatalog;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
