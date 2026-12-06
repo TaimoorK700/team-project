@@ -15,9 +15,11 @@ public final class IncidentPreferencesOutputData {
     public final boolean saved;
 
     public IncidentPreferencesOutputData(
-            Set<String> categories, Optional<Duration> maximumAge, boolean includeUnknownTimes,
-            double proximityWeight, double recencyWeight, double categoryWeight, double severityWeight,
-            boolean saved) {
+            final Set<String> categories, final Optional<Duration> maximumAge,
+            final boolean includeUnknownTimes,
+            final double proximityWeight, final double recencyWeight, final double categoryWeight,
+            final double severityWeight,
+            final boolean saved) {
         this.categories = Set.copyOf(categories);
         this.maximumAge = maximumAge;
         this.includeUnknownTimes = includeUnknownTimes;

@@ -1,16 +1,5 @@
 package org.example.citywatch.view.ttc_disruptions;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.GridLayout;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.concurrent.ExecutionException;
-
-import javax.swing.*;
-
 import org.example.citywatch.interface_adapter.bookmarks.BookmarksController;
 import org.example.citywatch.interface_adapter.bookmarks.BookmarksViewModel;
 import org.example.citywatch.interface_adapter.refresh_reports.RefreshReportsController;
@@ -20,24 +9,42 @@ import org.example.citywatch.interface_adapter.ttc_disruptions.TtcDisruptionsCon
 import org.example.citywatch.interface_adapter.ttc_disruptions.TtcDisruptionsViewModel;
 import org.example.citywatch.interface_adapter.ttc_disruptions.TtcDisruptionsViewModel.AlertItem;
 
-import javax.swing.*;
-import java.awt.*;
+import javax.swing.BorderFactory;
+import javax.swing.DefaultListModel;
+import javax.swing.JButton;
+import javax.swing.JEditorPane;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingWorker;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.GridLayout;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.ExecutionException;
 
 /**
- * Screen that shows TTC alerts affecting the user's subscriptions, general advisories,
+ * Screen that shows TTC alerts affecting the user's subscriptions, general
+ * advisories,
  * and the details of the selected alert, which the user can bookmark.
  */
 public final class TtcDisruptionsView extends JPanel {
     private final TtcDisruptionsController controller;
     private final TtcDisruptionsViewModel viewModel;
-    private final RefreshReportsController refreshController;   // shared refresh (all sources)
-    private final RefreshReportsViewModel refreshViewModel;     // tells us if the last TTC refresh failed
-    private final BookmarksController bookmarksController;      // UC7: saves a bookmark
-    private final BookmarksViewModel bookmarksViewModel;        // UC7: result of the bookmark action
+    private final RefreshReportsController refreshController;
+            // shared refresh (all sources)
+    private final RefreshReportsViewModel refreshViewModel;
+            // tells us if the last TTC refresh failed
+    private final BookmarksController bookmarksController;
+            // UC7: saves a bookmark
+    private final BookmarksViewModel bookmarksViewModel;
+            // UC7: result of the bookmark action
 
     // Top: last update time, stale warning, refresh button
     private final JLabel statusLabel = new JLabel(" ");
@@ -45,12 +52,14 @@ public final class TtcDisruptionsView extends JPanel {
     private final JButton refreshButton = new JButton("Refresh");
 
     // Left: alerts for my subscriptions, then general advisories
-    private final DefaultListModel<AlertItem> matchModel = new DefaultListModel<>();
+    private final DefaultListModel<AlertItem> matchModel =
+            new DefaultListModel<>();
     private final JList<AlertItem> matchList = new JList<>(matchModel);
     private final JLabel emptyLabel = new JLabel(" ");
-    private final DefaultListModel<AlertItem> advisoryModel = new DefaultListModel<>();
+    private final DefaultListModel<AlertItem> advisoryModel =
+            new DefaultListModel<>();
     private final JList<AlertItem> advisoryList = new JList<>(advisoryModel);
-    private final JPanel advisoryPanel = new JPanel(new BorderLayout(0,4));
+    private final JPanel advisoryPanel = new JPanel(new BorderLayout(0, 4));
 
     // Right: details of the selected alert
     private final JEditorPane detailArea = new JEditorPane();   // simple HTML
@@ -60,12 +69,19 @@ public final class TtcDisruptionsView extends JPanel {
     private final JLabel messageLabel = new JLabel(" ");
     private final JTextArea errorArea = new JTextArea(2, 40);
 
-    private boolean busy;   // true while a background action is running, so buttons can't be pressed until it finishes
-    private boolean reloadPending;   // a reload was asked for while busy; run it when the current action ends
+    private boolean busy;
+            // true while a background action is running, so buttons can't be
+            // pressed until it finishes
+    private boolean reloadPending;
+            // a reload was asked for while busy; run it when the current
+    // action ends
 
-    public TtcDisruptionsView(TtcDisruptionsController controller, TtcDisruptionsViewModel viewModel,
-                              RefreshReportsController refreshController, RefreshReportsViewModel refreshViewModel,
-                              BookmarksController bookmarksController, BookmarksViewModel bookmarksViewModel) {
+    public TtcDisruptionsView(final TtcDisruptionsController controller,
+                              final TtcDisruptionsViewModel viewModel,
+                              final RefreshReportsController refreshController,
+                              final RefreshReportsViewModel refreshViewModel,
+                              final BookmarksController bookmarksController,
+                              final BookmarksViewModel bookmarksViewModel) {
         super(new BorderLayout(12, 12));
         this.controller = Objects.requireNonNull(controller);
         this.viewModel = Objects.requireNonNull(viewModel);
@@ -87,20 +103,23 @@ public final class TtcDisruptionsView extends JPanel {
         top.add(refreshButton, BorderLayout.EAST);
         add(top, BorderLayout.NORTH);
 
-        // Left column: two lists, so advisories are clearly separate from matched alerts
+        // Left column: two lists, so advisories are clearly separate from
+        // matched alerts
         matchList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         advisoryList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
         JPanel matchPanel = new JPanel(new BorderLayout(0, 4));
-        matchPanel.add(new JLabel("Alerts for your routes and stations"), BorderLayout.NORTH);
+        matchPanel.add(new JLabel("Alerts for your routes and stations"),
+                BorderLayout.NORTH);
         matchPanel.add(new JScrollPane(matchList), BorderLayout.CENTER);
         matchPanel.add(emptyLabel, BorderLayout.SOUTH);
 
         advisoryList.setVisibleRowCount(4);
-        advisoryPanel.add(new JLabel("General advisories (all TTC riders)"), BorderLayout.NORTH);
+        advisoryPanel.add(new JLabel("General advisories (all TTC riders)"),
+                BorderLayout.NORTH);
         advisoryPanel.add(new JScrollPane(advisoryList), BorderLayout.CENTER);
 
-        JPanel left = new JPanel(new BorderLayout(0,8));
+        JPanel left = new JPanel(new BorderLayout(0, 8));
         left.add(matchPanel, BorderLayout.CENTER);
         left.add(advisoryPanel, BorderLayout.SOUTH);
         advisoryPanel.setVisible(false);
@@ -130,34 +149,40 @@ public final class TtcDisruptionsView extends JPanel {
         bottom.add(errorArea, BorderLayout.SOUTH);
         add(bottom, BorderLayout.SOUTH);
 
-        // Selecting in one list clears the other, so only one alert is "open" at a time
+        // Selecting in one list clears the other, so only one alert is
+        // "open" at a time
         matchList.addListSelectionListener(event -> {
-            if (!event.getValueIsAdjusting() && matchList.getSelectedValue() != null) {
+            if (!event.getValueIsAdjusting()
+                    && matchList.getSelectedValue() != null) {
                 advisoryList.clearSelection();
             }
             showDetail();
         });
         advisoryList.addListSelectionListener(event -> {
-            if (!event.getValueIsAdjusting() && advisoryList.getSelectedValue() != null) {
+            if (!event.getValueIsAdjusting()
+                    && advisoryList.getSelectedValue() != null) {
                 matchList.clearSelection();
             }
             showDetail();
         });
 
-        // Refresh fetches every source in the background; we reload when it finishes (listener below)
+        // Refresh fetches every source in the background; we reload when it
+        // finishes (listener below)
         refreshButton.addActionListener(event -> {
             if (refreshController.refresh()) {
                 messageLabel.setText("Refreshing...");
             }
         });
 
-        // Bookmark the selected alert through UC7, so it shows in the Bookmarks tab
+        // Bookmark the selected alert through UC7, so it shows in the
+        // Bookmarks tab
         bookmarkButton.addActionListener(event -> selected().ifPresent(item ->
                 runAsync(() -> bookmarksController.add("TTC", item.alertId))));
 
         // Redraw when our view model changes
         viewModel.addPropertyChangeListener(event -> {
-            if (TtcDisruptionsViewModel.DISRUPTIONS_PROPERTY.equals(event.getPropertyName())) {
+            if (TtcDisruptionsViewModel.DISRUPTIONS_PROPERTY.equals(
+                    event.getPropertyName())) {
                 fill(matchModel, viewModel.getMatches());
                 fill(advisoryModel, viewModel.getAdvisories());
                 advisoryPanel.setVisible(!viewModel.getAdvisories().isEmpty());
@@ -170,7 +195,8 @@ public final class TtcDisruptionsView extends JPanel {
             updateControls();
         });
 
-        // After any refresh: show whether TTC failed (stale data), then reload the alerts
+        // After any refresh: show whether TTC failed (stale data), then
+        // reload the alerts
         refreshViewModel.addPropertyChangeListener(event -> {
             showStaleWarning();
             messageLabel.setText(" ");
@@ -179,8 +205,10 @@ public final class TtcDisruptionsView extends JPanel {
 
         // Show the result of the bookmark action
         bookmarksViewModel.addPropertyChangeListener(event -> {
-            if (BookmarksViewModel.BOOKMARKS_PROPERTY.equals(event.getPropertyName())) {
-                messageLabel.setText(textOrSpace(bookmarksViewModel.getMessage()));
+            if (BookmarksViewModel.BOOKMARKS_PROPERTY.equals(
+                    event.getPropertyName())) {
+                messageLabel.setText(
+                        textOrSpace(bookmarksViewModel.getMessage()));
             } else {
                 errorArea.setText(bookmarksViewModel.getError());
             }
@@ -189,16 +217,24 @@ public final class TtcDisruptionsView extends JPanel {
         updateControls();
     }
 
-    /** Asks for the latest saved alerts. Called at start, after a refresh, and after subscriptions change. */
+    /**
+     * Asks for the latest saved alerts. Called at start, after a refresh,
+     * and after subscriptions change.
+     */
     public void loadDisruptions() {
         if (busy) {
-            reloadPending = true;   // don't lose a reload (e.g. a refresh finished during a bookmark)
+            reloadPending =
+                    true;   // don't lose a reload (e.g. a refresh finished
+            // during a bookmark)
             return;
         }
         runAsync(controller::load);
     }
 
-    /** If the last refresh failed for TTC, say that the list is older data (the refresh line has the time). */
+    /**
+     * If the last refresh failed for TTC, say that the list is older data
+     * (the refresh line has the time).
+     */
     private void showStaleWarning() {
         Optional<SourceStatus> status = refreshViewModel.getStatus("TTC");
         if (status.isPresent() && !status.get().refreshed) {
@@ -208,7 +244,10 @@ public final class TtcDisruptionsView extends JPanel {
         }
     }
 
-    /** Shows every detail of the selected alert, or a hint when nothing is selected. */
+    /**
+     * Shows every detail of the selected alert, or a hint when nothing is
+     * selected.
+     */
     private void showDetail() {
         Optional<AlertItem> item = selected();
         if (item.isEmpty()) {
@@ -220,7 +259,8 @@ public final class TtcDisruptionsView extends JPanel {
             if (!alert.affectedText.isEmpty()) {
                 text.append(html(alert.affectedText)).append("<br><br>");
             }
-            text.append("<b>When</b>: ").append(alert.timeText).append("<br><br>");
+            text.append("<b>When</b>: ").append(alert.timeText)
+                    .append("<br><br>");
             if (!alert.description.isEmpty()) {
                 text.append(alert.description).append("</b><br><br>");
             }
@@ -228,21 +268,25 @@ public final class TtcDisruptionsView extends JPanel {
             if (!alert.sourceUrl.isEmpty()) {
                 text.append(" (").append(alert.sourceUrl).append(")");
             }
-            detailArea.setText("<html><body style='font-family: sans-serif; font-size: 11pt'>"
-                    + text + "</body></html>");
+            detailArea.setText(
+                    "<html><body style='font-family: sans-serif; font-size: "
+                            + "11pt'>"
+                            + text + "</body></html>");
             detailArea.setCaretPosition(0);
         }
         updateControls();
     }
 
-    private static String html(String text) {
+    private static String html(final String text) {
         return text.replace("&", "&amp;")
                 .replace("<", "&lt;")
                 .replace(">", "&gt;")
                 .replace("\n", "<br>");
     }
 
-    /** The alert selected in either list. */
+    /**
+     * The alert selected in either list.
+     */
     private Optional<AlertItem> selected() {
         if (matchList.getSelectedValue() != null) {
             return Optional.of(matchList.getSelectedValue());
@@ -250,26 +294,37 @@ public final class TtcDisruptionsView extends JPanel {
         return Optional.ofNullable(advisoryList.getSelectedValue());
     }
 
-    /** Replaces a list's items with the new ones. */
-    private static void fill(DefaultListModel<AlertItem> model, List<AlertItem> items) {
+    /**
+     * Replaces a list's items with the new ones.
+     */
+    private static void fill(final DefaultListModel<AlertItem> model,
+                             final List<AlertItem> items) {
         model.clear();
         for (AlertItem item : items) {
             model.addElement(item);
         }
     }
 
-    /** JLabel collapses when empty, so keep a space to hold its height. */
-    private static String textOrSpace(String text) {
+    /**
+     * JLabel collapses when empty, so keep a space to hold its height.
+     */
+    private static String textOrSpace(final String text) {
         return text.isEmpty() ? " " : text;
     }
 
-    /** Bookmark only works when an alert is selected and nothing else is running. */
+    /**
+     * Bookmark only works when an alert is selected and nothing else is
+     * running.
+     */
     private void updateControls() {
         bookmarkButton.setEnabled(!busy && selected().isPresent());
     }
 
-    /** Runs the action off the Swing thread so the window doesn't freeze while files are read or saved. */
-    private void runAsync(Runnable action) {
+    /**
+     * Runs the action off the Swing thread so the window doesn't freeze
+     * while files are read or saved.
+     */
+    private void runAsync(final Runnable action) {
         if (busy) {
             return;
         }

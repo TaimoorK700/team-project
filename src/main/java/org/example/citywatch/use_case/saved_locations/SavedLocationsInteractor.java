@@ -1,25 +1,26 @@
 package org.example.citywatch.use_case.saved_locations;
 
+import org.example.citywatch.entity.SavedLocation;
+import org.example.citywatch.entity.UserProfile;
+import org.example.citywatch.use_case.gateway.AddressGeocoder;
+import org.example.citywatch.use_case.gateway.AddressGeocoder.Match;
+import org.example.citywatch.use_case.gateway.DataAccessException;
+import org.example.citywatch.use_case.gateway.ProfileRepository;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-import org.example.citywatch.use_case.gateway.AddressGeocoder;
-import org.example.citywatch.use_case.gateway.AddressGeocoder.Match;
-import org.example.citywatch.entity.SavedLocation;
-import org.example.citywatch.entity.UserProfile;
-import org.example.citywatch.use_case.gateway.DataAccessException;
-import org.example.citywatch.use_case.gateway.ProfileRepository;
-
-public final class SavedLocationsInteractor implements SavedLocationsInputBoundary {
+public final class SavedLocationsInteractor
+        implements SavedLocationsInputBoundary {
     private final ProfileRepository repository;
     private final AddressGeocoder geocoder;
     private final SavedLocationsOutputBoundary output;
 
-    public SavedLocationsInteractor(ProfileRepository repository,
-                                    AddressGeocoder geocoder,
-                                    SavedLocationsOutputBoundary output) {
+    public SavedLocationsInteractor(final ProfileRepository repository,
+                                    final AddressGeocoder geocoder,
+                                    final SavedLocationsOutputBoundary output) {
         this.repository = repository;
         this.geocoder = geocoder;
         this.output = output;
@@ -31,8 +32,7 @@ public final class SavedLocationsInteractor implements SavedLocationsInputBounda
 
         try {
             profile = loadProfile();
-        }
-        catch (DataAccessException exception) {
+        } catch (DataAccessException exception) {
             output.presentError(exception.getMessage());
             return;
         }
@@ -41,15 +41,17 @@ public final class SavedLocationsInteractor implements SavedLocationsInputBounda
     }
 
     @Override
-    public void add(SavedLocationsInputData input) { saveLocation(null, input, false); }
+    public void add(final SavedLocationsInputData input) {
+        saveLocation(null, input, false);
+    }
 
     @Override
-    public void edit(String locationId, SavedLocationsInputData input) {
+    public void edit(final String locationId, final SavedLocationsInputData input) {
         saveLocation(locationId, input, true);
     }
 
     @Override
-    public void delete(String locationId) {
+    public void delete(final String locationId) {
         update(locations ->
                 locations.remove(findIndex(locations, locationId)));
     }
@@ -59,7 +61,7 @@ public final class SavedLocationsInteractor implements SavedLocationsInputBounda
                 .orElseGet(() -> UserProfile.empty("local"));
     }
 
-    private void update(Consumer<List<SavedLocation>> change) {
+    private void update(final Consumer<List<SavedLocation>> change) {
         UserProfile updatedProfile;
 
         try {
@@ -75,8 +77,7 @@ public final class SavedLocationsInteractor implements SavedLocationsInputBounda
                     currentProfile.withSavedLocations(updatedLocations);
 
             repository.save(updatedProfile);
-        }
-        catch (IllegalArgumentException | DataAccessException exception) {
+        } catch (IllegalArgumentException | DataAccessException exception) {
             output.presentError(exception.getMessage());
             return;
         }
@@ -85,8 +86,9 @@ public final class SavedLocationsInteractor implements SavedLocationsInputBounda
         presentLocations(updatedProfile.getSavedLocations());
     }
 
-    private void presentLocations(List<SavedLocation> savedLocations) {
-        List<SavedLocationsOutputData.LocationData> rows = new ArrayList<>(savedLocations.size());
+    private void presentLocations(final List<SavedLocation> savedLocations) {
+        List<SavedLocationsOutputData.LocationData> rows =
+                new ArrayList<>(savedLocations.size());
         for (SavedLocation location : savedLocations) {
             rows.add(new SavedLocationsOutputData.LocationData(
                     location.getId(),
@@ -97,11 +99,13 @@ public final class SavedLocationsInteractor implements SavedLocationsInputBounda
         output.presentLocations(new SavedLocationsOutputData(rows));
     }
 
-    private void saveLocation(String locationId, SavedLocationsInputData input, boolean editing) {
+    private void saveLocation(final String locationId, final SavedLocationsInputData input,
+                              final boolean editing) {
         try {
             SavedLocation previous = null;
             if (editing) {
-                List<SavedLocation> locations = loadProfile().getSavedLocations();
+                List<SavedLocation> locations =
+                        loadProfile().getSavedLocations();
                 previous = locations.get(findIndex(locations, locationId));
             }
 
@@ -113,18 +117,17 @@ public final class SavedLocationsInteractor implements SavedLocationsInputBounda
             update(locations -> {
                 if (editing) {
                     locations.set(findIndex(locations, locationId), saved);
-                }
-                else {
+                } else {
                     locations.add(saved);
                 }
             });
-        }
-        catch (IllegalArgumentException | DataAccessException exception) {
+        } catch (IllegalArgumentException | DataAccessException exception) {
             output.presentError(exception.getMessage());
         }
     }
 
-    private SavedLocation resolveLocation(SavedLocation previous, SavedLocationsInputData input)
+    private SavedLocation resolveLocation(final SavedLocation previous,
+                                          final SavedLocationsInputData input)
             throws DataAccessException {
         if (input == null) {
             throw new IllegalArgumentException("Enter the location details.");
@@ -136,16 +139,20 @@ public final class SavedLocationsInteractor implements SavedLocationsInputBounda
         String label = input.label.strip();
         double radius = parseNumber(input.radiusMetres, "Radius");
         if (radius <= 0) {
-            throw new IllegalArgumentException("Radius must be finite and positive.");
+            throw new IllegalArgumentException(
+                    "Radius must be finite and positive.");
         }
 
         String address = input.address == null ? "" : input.address.strip();
-        if (previous != null && address.equalsIgnoreCase(previous.getAddress())) {
-            return new SavedLocation(previous.getId(), label, previous.getAddress(),
+        if (previous != null && address.equalsIgnoreCase(
+                previous.getAddress())) {
+            return new SavedLocation(previous.getId(), label,
+                    previous.getAddress(),
                     previous.getCoordinates(), radius);
         }
         if (address.isEmpty()) {
-            throw new IllegalArgumentException("Enter a Toronto street address.");
+            throw new IllegalArgumentException(
+                    "Enter a Toronto street address.");
         }
 
         Match match = input.selectedMatch;
@@ -153,7 +160,8 @@ public final class SavedLocationsInteractor implements SavedLocationsInputBounda
             List<Match> choices = geocoder.lookup(address);
             if (choices.isEmpty()) {
                 throw new IllegalArgumentException(
-                        "No matching Toronto address found. Check the address and try again.");
+                        "No matching Toronto address found. Check the address"
+                                + " and try again.");
             }
 
             List<Match> exact = new ArrayList<>();
@@ -170,11 +178,13 @@ public final class SavedLocationsInteractor implements SavedLocationsInputBounda
             match = exact.get(0);
         }
 
-        String id = previous == null ? UUID.randomUUID().toString() : previous.getId();
-        return new SavedLocation(id, label, match.address, match.coordinates, radius);
+        String id = previous == null ? UUID.randomUUID().toString() :
+                previous.getId();
+        return new SavedLocation(id, label, match.address, match.coordinates,
+                radius);
     }
 
-    private static double parseNumber(String value, String field) {
+    private static double parseNumber(final String value, final String field) {
         if (value == null || value.isBlank()) {
             throw new IllegalArgumentException(field + " is required.");
         }
@@ -182,8 +192,7 @@ public final class SavedLocationsInteractor implements SavedLocationsInputBounda
         double number;
         try {
             number = Double.parseDouble(value.strip());
-        }
-        catch (NumberFormatException exception) {
+        } catch (NumberFormatException exception) {
             throw new IllegalArgumentException(
                     field + " must be a number, for example 43.66.");
         }
@@ -196,7 +205,7 @@ public final class SavedLocationsInteractor implements SavedLocationsInputBounda
         return number;
     }
 
-    private static int findIndex(List<SavedLocation> locations, String id) {
+    private static int findIndex(final List<SavedLocation> locations, final String id) {
         for (int i = 0; i < locations.size(); i++) {
             if (locations.get(i).getId().equals(id)) {
                 return i;
@@ -204,6 +213,7 @@ public final class SavedLocationsInteractor implements SavedLocationsInputBounda
         }
 
         throw new IllegalArgumentException(
-                "That location no longer exists. Reload and select a location.");
+                "That location no longer exists. Reload and select a location"
+                        + ".");
     }
 }

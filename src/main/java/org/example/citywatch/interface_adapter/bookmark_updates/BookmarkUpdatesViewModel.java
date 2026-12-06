@@ -9,12 +9,14 @@ import java.util.Optional;
 public class BookmarkUpdatesViewModel {
     public static final String UPDATES_PROPERTY = "updates";
     public static final String ERROR_PROPERTY = "error";
-    private final PropertyChangeSupport changes = new PropertyChangeSupport(this);
+    private final PropertyChangeSupport changes =
+            new PropertyChangeSupport(this);
     private Report report;
     private String error;
 
     /**
-     * Returns the report being shown, or empty before any bookmark has been opened.
+     * Returns the report being shown, or empty before any bookmark has been
+     * opened.
      */
     public Optional<Report> getReport() {
         return Optional.ofNullable(report);
@@ -27,7 +29,7 @@ public class BookmarkUpdatesViewModel {
     /**
      * Replaces the shown report, clears any error, then notifies listeners.
      */
-    public void showReport(Report report) {
+    public void showReport(final Report report) {
         this.report = Objects.requireNonNull(report);
         this.error = "";
         changes.firePropertyChange(UPDATES_PROPERTY, null, report);
@@ -36,13 +38,14 @@ public class BookmarkUpdatesViewModel {
     /**
      * Shows an error and leaves the current report unchanged.
      */
-    public void showError(String message) {
+    public void showError(final String message) {
         this.error = Objects.requireNonNull(message);
         changes.firePropertyChange(ERROR_PROPERTY, null, message);
     }
 
     /**
-     * Stops showing any report, e.g. after its bookmark is removed, then notifies listeners.
+     * Stops showing any report, e.g. after its bookmark is removed, then
+     * notifies listeners.
      */
     public void clear() {
         this.report = null;
@@ -50,7 +53,7 @@ public class BookmarkUpdatesViewModel {
         changes.firePropertyChange(UPDATES_PROPERTY, null, null);
     }
 
-    public void addPropertyChangeListener(PropertyChangeListener listener) {
+    public void addPropertyChangeListener(final PropertyChangeListener listener) {
         changes.addPropertyChangeListener(listener);
     }
 
@@ -73,9 +76,11 @@ public class BookmarkUpdatesViewModel {
         public final Optional<String> newestUpdateId;
         public final boolean hasUnread;
 
-        public Report(String source, String sourceRecordId, String title,
-                      String listingText, List<String> detailLines, String summaryText,
-                      String message, List<UpdateItem> updates, boolean hasUnread) {
+        public Report(final String source, final String sourceRecordId, final String title,
+                      final String listingText, final List<String> detailLines,
+                      final String summaryText,
+                      final String message, final List<UpdateItem> updates,
+                      final boolean hasUnread) {
             this.source = Objects.requireNonNull(source);
             this.sourceRecordId = Objects.requireNonNull(sourceRecordId);
             this.title = Objects.requireNonNull(title);
@@ -100,8 +105,8 @@ public class BookmarkUpdatesViewModel {
         public final boolean unread;
         public final List<String> changeLines;
 
-        public UpdateItem(String id, String kindText, String observedAtText,
-                          boolean unread, List<String> changeLines) {
+        public UpdateItem(final String id, final String kindText, final String observedAtText,
+                          final boolean unread, final List<String> changeLines) {
             this.id = Objects.requireNonNull(id);
             this.kindText = Objects.requireNonNull(kindText);
             this.observedAtText = Objects.requireNonNull(observedAtText);

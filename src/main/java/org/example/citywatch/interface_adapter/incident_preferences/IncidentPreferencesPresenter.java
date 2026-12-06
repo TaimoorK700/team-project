@@ -1,21 +1,21 @@
 package org.example.citywatch.interface_adapter.incident_preferences;
 
-import javax.swing.SwingUtilities;
-
 import org.example.citywatch.use_case.incident_preferences.IncidentPreferencesOutputBoundary;
 import org.example.citywatch.use_case.incident_preferences.IncidentPreferencesOutputData;
+
+import javax.swing.SwingUtilities;
 
 public final class IncidentPreferencesPresenter
         implements IncidentPreferencesOutputBoundary {
     private final IncidentPreferencesViewModel viewModel;
 
     public IncidentPreferencesPresenter(
-            IncidentPreferencesViewModel viewModel) {
+            final IncidentPreferencesViewModel viewModel) {
         this.viewModel = viewModel;
     }
 
     @Override
-    public void presentPreferences(IncidentPreferencesOutputData output) {
+    public void presentPreferences(final IncidentPreferencesOutputData output) {
         IncidentPreferencesViewModel.PreferencesState state =
                 new IncidentPreferencesViewModel.PreferencesState(
                         output.categories,
@@ -30,15 +30,14 @@ public final class IncidentPreferencesPresenter
     }
 
     @Override
-    public void presentError(String message) {
+    public void presentError(final String message) {
         onEventThread(() -> viewModel.showError(message));
     }
 
-    private static void onEventThread(Runnable action) {
+    private static void onEventThread(final Runnable action) {
         if (SwingUtilities.isEventDispatchThread()) {
             action.run();
-        }
-        else {
+        } else {
             SwingUtilities.invokeLater(action);
         }
     }

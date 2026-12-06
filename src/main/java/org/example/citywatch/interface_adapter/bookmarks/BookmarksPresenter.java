@@ -1,18 +1,17 @@
 package org.example.citywatch.interface_adapter.bookmarks;
 
+import org.example.citywatch.interface_adapter.bookmarks.BookmarksViewModel.SavedReportItem;
+import org.example.citywatch.use_case.bookmarks.BookmarksOutputBoundary;
+import org.example.citywatch.use_case.bookmarks.BookmarksOutputData;
+import org.example.citywatch.use_case.bookmarks.BookmarksOutputData.SavedReportRow;
+
+import javax.swing.SwingUtilities;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
-
-import javax.swing.SwingUtilities;
-
-import org.example.citywatch.interface_adapter.bookmarks.BookmarksViewModel.SavedReportItem;
-import org.example.citywatch.use_case.bookmarks.BookmarksOutputBoundary;
-import org.example.citywatch.use_case.bookmarks.BookmarksOutputData;
-import org.example.citywatch.use_case.bookmarks.BookmarksOutputData.SavedReportRow;
 
 public final class BookmarksPresenter implements BookmarksOutputBoundary {
     static final String DETAILS_UNAVAILABLE = "Details unavailable";
@@ -23,17 +22,17 @@ public final class BookmarksPresenter implements BookmarksOutputBoundary {
 
     /**
      * @param viewModel the view model to update
-     * @param zone the time zone used to show saved timestamps
+     * @param zone      the time zone used to show saved timestamps
      */
-    public BookmarksPresenter(BookmarksViewModel viewModel, ZoneId zone) {
+    public BookmarksPresenter(final BookmarksViewModel viewModel, final ZoneId zone) {
         this.viewModel = Objects.requireNonNull(viewModel);
         this.savedAtFormat = DateTimeFormatter.ofPattern(
-                "d MMM yyyy, h:mm a", Locale.ENGLISH)
+                        "d MMM yyyy, h:mm a", Locale.ENGLISH)
                 .withZone(zone);
     }
 
     @Override
-    public void presentBookmarks(BookmarksOutputData data) {
+    public void presentBookmarks(final BookmarksOutputData data) {
         List<SavedReportItem> items = new ArrayList<>();
         for (SavedReportRow row : data.bookmarks) {
             items.add(toItem(row));
@@ -43,7 +42,7 @@ public final class BookmarksPresenter implements BookmarksOutputBoundary {
     }
 
     @Override
-    public void presentError(String message){
+    public void presentError(final String message) {
         onEventThread(() -> viewModel.showError(message));
     }
 
@@ -54,7 +53,7 @@ public final class BookmarksPresenter implements BookmarksOutputBoundary {
     /**
      * Formats one bookmark row to display.
      */
-    private SavedReportItem toItem(SavedReportRow row) {
+    private SavedReportItem toItem(final SavedReportRow row) {
         String title;
         String status;
 
@@ -67,13 +66,14 @@ public final class BookmarksPresenter implements BookmarksOutputBoundary {
         }
 
         String savedAt = "Saved " + savedAtFormat.format(row.savedAt);
-        return new SavedReportItem(row.source, row.sourceRecordId, title, savedAt, status);
+        return new SavedReportItem(row.source, row.sourceRecordId, title,
+                savedAt, status);
     }
 
     /**
      * Chooses the status message shown after an action.
      */
-    private static String messageFor(BookmarksOutputData.Outcome outcome) {
+    private static String messageFor(final BookmarksOutputData.Outcome outcome) {
         switch (outcome) {
             case ADDED:
                 return "Bookmark added.";
@@ -90,7 +90,7 @@ public final class BookmarksPresenter implements BookmarksOutputBoundary {
     /**
      * Names a report source.
      */
-    private static String sourceName(String source) {
+    private static String sourceName(final String source) {
         switch (source) {
             case "TTC":
                 return "TTC";
@@ -103,7 +103,7 @@ public final class BookmarksPresenter implements BookmarksOutputBoundary {
     /**
      * Runs the update on the Swing thread. If not on EDT, queues the action.
      */
-    private static void onEventThread(Runnable action) {
+    private static void onEventThread(final Runnable action) {
         if (SwingUtilities.isEventDispatchThread()) {
             action.run();
         } else {

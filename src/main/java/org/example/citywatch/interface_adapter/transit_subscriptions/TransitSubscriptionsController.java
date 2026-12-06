@@ -9,22 +9,29 @@ import org.example.citywatch.use_case.transit_subscriptions.TransitSubscriptions
 public final class TransitSubscriptionsController {
     private final TransitSubscriptionsInputBoundary interactor;
 
-    public TransitSubscriptionsController(TransitSubscriptionsInputBoundary interactor) {
+    public TransitSubscriptionsController(
+            final TransitSubscriptionsInputBoundary interactor) {
         this.interactor = interactor;
     }
 
-    /** Called when the screen opens. */
+    /**
+     * Called when the screen opens.
+     */
     public void load() {
         interactor.load();
     }
 
-    /** Called when the user presses Add. */
-    public void add(String type, String serviceId) {
+    /**
+     * Called when the user presses Add.
+     */
+    public void add(final String type, final String serviceId) {
         interactor.add(new TransitSubscriptionsInputData(type, serviceId));
     }
 
-    /** Called when the user presses Remove. */
-    public void remove(String type, String serviceId) {
+    /**
+     * Called when the user presses Remove.
+     */
+    public void remove(final String type, final String serviceId) {
         interactor.remove(new TransitSubscriptionsInputData(type, serviceId));
     }
 }
