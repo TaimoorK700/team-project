@@ -1,8 +1,7 @@
 package org.example.citywatch.view.road_restriction_details;
 
-import org.example.citywatch.interface_adapter.road_restriction_details.RoadRestrictionDetailsController;
-import org.example.citywatch.interface_adapter.road_restriction_details.RoadRestrictionDetailsViewModel;
-import org.example.citywatch.use_case.road_dashboard.NearbyRoadRestrictionMatch;
+import java.awt.BorderLayout;
+import java.util.concurrent.ExecutionException;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
