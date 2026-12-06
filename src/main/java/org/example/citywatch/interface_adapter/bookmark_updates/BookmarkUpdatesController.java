@@ -1,10 +1,9 @@
 package org.example.citywatch.interface_adapter.bookmark_updates;
 
-import java.util.Objects;
-
-import org.example.citywatch.entity.IncidentSource;
 import org.example.citywatch.use_case.bookmark_updates.BookmarkUpdatesInputBoundary;
 import org.example.citywatch.use_case.bookmark_updates.BookmarkUpdatesInputData;
+
+import java.util.Objects;
 
 public class BookmarkUpdatesController {
     private final BookmarkUpdatesInputBoundary interactor;

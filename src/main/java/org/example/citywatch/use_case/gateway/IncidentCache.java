@@ -1,8 +1,11 @@
 package org.example.citywatch.use_case.gateway;
 
-import java.util.*;
-import java.time.*;
-import org.example.citywatch.entity.*;
+import org.example.citywatch.entity.IncidentKey;
+import org.example.citywatch.entity.IncidentSource;
+import org.example.citywatch.entity.IncidentUpdate;
+
+import java.util.List;
+import java.util.Optional;
 
 public interface IncidentCache {
     /** Empty means no successful fetch yet; a present snapshot may contain zero reports. */

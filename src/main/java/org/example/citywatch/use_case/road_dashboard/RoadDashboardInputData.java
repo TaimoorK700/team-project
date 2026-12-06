@@ -1,6 +1,5 @@
 package org.example.citywatch.use_case.road_dashboard;
 
-import java.util.Objects;
 import java.util.Optional;
 
 public class RoadDashboardInputData {

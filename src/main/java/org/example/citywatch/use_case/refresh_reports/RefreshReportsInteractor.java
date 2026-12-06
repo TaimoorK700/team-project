@@ -1,16 +1,5 @@
 package org.example.citywatch.use_case.refresh_reports;
 
-import java.util.ArrayList;
-import java.util.EnumSet;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.Set;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.Executor;
-
 import org.example.citywatch.entity.IncidentSource;
 import org.example.citywatch.entity.IncidentUpdate;
 import org.example.citywatch.use_case.gateway.DataAccessException;
@@ -20,6 +9,17 @@ import org.example.citywatch.use_case.gateway.IncidentFetchResult;
 import org.example.citywatch.use_case.gateway.IncidentSnapshot;
 import org.example.citywatch.use_case.refresh_reports.RefreshReportsOutputData.Outcome;
 import org.example.citywatch.use_case.refresh_reports.RefreshReportsOutputData.SourceResult;
+
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public final class RefreshReportsInteractor implements RefreshReportsInputBoundary {
     private static final Logger LOGGER = Logger.getLogger(RefreshReportsInteractor.class.getName());

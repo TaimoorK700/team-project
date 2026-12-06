@@ -1,7 +1,7 @@
 package org.example.citywatch.entity;
 
-import java.util.*;
-import java.time.*;
+import java.util.Objects;
+import java.util.Optional;
 
 /** Immutable shared value used by CityWatch. */
 public final class FieldChange {

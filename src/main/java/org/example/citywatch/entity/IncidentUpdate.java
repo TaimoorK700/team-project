@@ -1,7 +1,8 @@
 package org.example.citywatch.entity;
 
-import java.util.*;
-import java.time.*;
+import java.time.Instant;
+import java.util.Map;
+import java.util.Objects;
 
 /** Immutable shared value used by CityWatch. */
 public final class IncidentUpdate {

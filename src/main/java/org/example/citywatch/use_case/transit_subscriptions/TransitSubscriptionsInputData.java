@@ -1,7 +1,5 @@
 package org.example.citywatch.use_case.transit_subscriptions;
 
-import org.example.citywatch.entity.TransitSubscription;
-
 public final class TransitSubscriptionsInputData {
     public final String type;    // ROUTE or STATION
     public final String serviceId;                 // e.g., "1" or "Finch West Station"

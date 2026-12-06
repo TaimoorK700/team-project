@@ -1,6 +1,9 @@
 package org.example.citywatch.data_access.road;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.example.citywatch.entity.Coordinates;
 import org.example.citywatch.entity.EffectivePeriod;
 import org.example.citywatch.entity.Incident;
@@ -8,21 +11,18 @@ import org.example.citywatch.entity.IncidentKey;
 import org.example.citywatch.entity.IncidentSource;
 import org.example.citywatch.use_case.gateway.IncidentFeed;
 import org.example.citywatch.use_case.gateway.IncidentFetchResult;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.example.citywatch.use_case.gateway.IncidentSnapshot;
 
-import java.time.Instant;
-import java.util.List;
-import java.util.Optional;
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 public class TorontoRoadRestrictionsFeed implements IncidentFeed {
     private static final URI FEED_URI = URI.create(

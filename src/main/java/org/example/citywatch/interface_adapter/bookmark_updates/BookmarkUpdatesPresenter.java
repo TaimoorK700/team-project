@@ -1,17 +1,5 @@
 package org.example.citywatch.interface_adapter.bookmark_updates;
 
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
-import java.util.Objects;
-import java.util.Optional;
-
-import javax.swing.SwingUtilities;
-
-import org.example.citywatch.entity.IncidentSource;
-import org.example.citywatch.entity.IncidentUpdate;
 import org.example.citywatch.interface_adapter.bookmark_updates.BookmarkUpdatesViewModel.Report;
 import org.example.citywatch.interface_adapter.bookmark_updates.BookmarkUpdatesViewModel.UpdateItem;
 import org.example.citywatch.use_case.bookmark_updates.BookmarkUpdatesOutputBoundary;
@@ -19,6 +7,15 @@ import org.example.citywatch.use_case.bookmark_updates.BookmarkUpdatesOutputData
 import org.example.citywatch.use_case.bookmark_updates.BookmarkUpdatesOutputData.ChangeRow;
 import org.example.citywatch.use_case.bookmark_updates.BookmarkUpdatesOutputData.Details;
 import org.example.citywatch.use_case.bookmark_updates.BookmarkUpdatesOutputData.UpdateRow;
+
+import javax.swing.SwingUtilities;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.Optional;
 
 public final class BookmarkUpdatesPresenter implements BookmarkUpdatesOutputBoundary {
     static final String NO_LONGER_LISTED = "No longer listed by source";

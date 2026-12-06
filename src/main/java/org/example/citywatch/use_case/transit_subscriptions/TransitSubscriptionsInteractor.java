@@ -1,18 +1,18 @@
 package org.example.citywatch.use_case.transit_subscriptions;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
-
 import org.example.citywatch.entity.TransitSubscription;
 import org.example.citywatch.entity.UserProfile;
 import org.example.citywatch.use_case.gateway.DataAccessException;
 import org.example.citywatch.use_case.gateway.ProfileRepository;
 import org.example.citywatch.use_case.gateway.TransitCatalog;
 import org.example.citywatch.use_case.transit_subscriptions.TransitSubscriptionsOutputData.ServiceRow;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 
 /**
  * Lets the user view, follow/unfollow TTC routes and stations.

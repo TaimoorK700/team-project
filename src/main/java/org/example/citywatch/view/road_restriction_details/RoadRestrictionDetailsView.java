@@ -1,7 +1,8 @@
 package org.example.citywatch.view.road_restriction_details;
 
-import java.awt.BorderLayout;
-import java.util.concurrent.ExecutionException;
+import org.example.citywatch.interface_adapter.road_restriction_details.RoadRestrictionDetailsController;
+import org.example.citywatch.interface_adapter.road_restriction_details.RoadRestrictionDetailsViewModel;
+import org.example.citywatch.use_case.road_dashboard.NearbyRoadRestrictionMatch;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -12,10 +13,8 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.SwingWorker;
-
-import org.example.citywatch.interface_adapter.road_restriction_details.RoadRestrictionDetailsController;
-import org.example.citywatch.interface_adapter.road_restriction_details.RoadRestrictionDetailsViewModel;
-import org.example.citywatch.use_case.road_dashboard.NearbyRoadRestrictionMatch;
+import java.awt.BorderLayout;
+import java.util.concurrent.ExecutionException;
 
 public final class RoadRestrictionDetailsView extends JPanel {
     private final RoadRestrictionDetailsController controller;

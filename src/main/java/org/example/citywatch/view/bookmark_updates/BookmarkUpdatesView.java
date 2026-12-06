@@ -1,14 +1,9 @@
 package org.example.citywatch.view.bookmark_updates;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.Font;
-import java.awt.Rectangle;
-import java.util.Objects;
-import java.util.concurrent.ExecutionException;
+import org.example.citywatch.interface_adapter.bookmark_updates.BookmarkUpdatesController;
+import org.example.citywatch.interface_adapter.bookmark_updates.BookmarkUpdatesViewModel;
+import org.example.citywatch.interface_adapter.bookmark_updates.BookmarkUpdatesViewModel.Report;
+import org.example.citywatch.interface_adapter.bookmark_updates.BookmarkUpdatesViewModel.UpdateItem;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -20,12 +15,15 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.Scrollable;
 import javax.swing.SwingWorker;
-
-import org.example.citywatch.entity.IncidentSource;
-import org.example.citywatch.interface_adapter.bookmark_updates.BookmarkUpdatesController;
-import org.example.citywatch.interface_adapter.bookmark_updates.BookmarkUpdatesViewModel;
-import org.example.citywatch.interface_adapter.bookmark_updates.BookmarkUpdatesViewModel.Report;
-import org.example.citywatch.interface_adapter.bookmark_updates.BookmarkUpdatesViewModel.UpdateItem;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.Rectangle;
+import java.util.Objects;
+import java.util.concurrent.ExecutionException;
 
 public class BookmarkUpdatesView extends JPanel {
     static final String PROMPT = "Select a bookmark and click Open to see its updates.";

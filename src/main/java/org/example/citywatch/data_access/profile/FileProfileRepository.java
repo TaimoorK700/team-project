@@ -1,5 +1,17 @@
 package org.example.citywatch.data_access.profile;
 
+import org.example.citywatch.entity.Bookmark;
+import org.example.citywatch.entity.Coordinates;
+import org.example.citywatch.entity.IncidentKey;
+import org.example.citywatch.entity.IncidentSource;
+import org.example.citywatch.entity.RankingWeights;
+import org.example.citywatch.entity.SavedLocation;
+import org.example.citywatch.entity.TransitSubscription;
+import org.example.citywatch.entity.UserPreferences;
+import org.example.citywatch.entity.UserProfile;
+import org.example.citywatch.use_case.gateway.DataAccessException;
+import org.example.citywatch.use_case.gateway.ProfileRepository;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -18,18 +30,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Properties;
 import java.util.Set;
-
-import org.example.citywatch.entity.Bookmark;
-import org.example.citywatch.entity.Coordinates;
-import org.example.citywatch.entity.IncidentKey;
-import org.example.citywatch.entity.IncidentSource;
-import org.example.citywatch.entity.RankingWeights;
-import org.example.citywatch.entity.SavedLocation;
-import org.example.citywatch.entity.TransitSubscription;
-import org.example.citywatch.entity.UserPreferences;
-import org.example.citywatch.entity.UserProfile;
-import org.example.citywatch.use_case.gateway.DataAccessException;
-import org.example.citywatch.use_case.gateway.ProfileRepository;
 
 public final class FileProfileRepository implements ProfileRepository {
     private static final String FORMAT_VERSION = "2";

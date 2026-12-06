@@ -1,9 +1,9 @@
 package org.example.citywatch.interface_adapter.incident_preferences;
 
-import javax.swing.SwingUtilities;
-
 import org.example.citywatch.use_case.incident_preferences.IncidentPreferencesOutputBoundary;
 import org.example.citywatch.use_case.incident_preferences.IncidentPreferencesOutputData;
+
+import javax.swing.SwingUtilities;
 
 public final class IncidentPreferencesPresenter
         implements IncidentPreferencesOutputBoundary {

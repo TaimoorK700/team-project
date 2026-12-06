@@ -1,10 +1,9 @@
 package org.example.citywatch.view;
 
-import java.awt.Dimension;
-
 import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JTabbedPane;
+import java.awt.Dimension;
 
 /** The application window; feature construction belongs in AppBuilder. */
 public final class MainWindow extends JFrame {

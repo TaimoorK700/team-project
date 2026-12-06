@@ -1,19 +1,18 @@
 package org.example.citywatch.interface_adapter.refresh_reports;
 
+import org.example.citywatch.interface_adapter.refresh_reports.RefreshReportsViewModel.SourceStatus;
+import org.example.citywatch.use_case.refresh_reports.RefreshReportsOutputBoundary;
+import org.example.citywatch.use_case.refresh_reports.RefreshReportsOutputData;
+import org.example.citywatch.use_case.refresh_reports.RefreshReportsOutputData.Outcome;
+import org.example.citywatch.use_case.refresh_reports.RefreshReportsOutputData.SourceResult;
+
+import javax.swing.SwingUtilities;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
-
-import javax.swing.SwingUtilities;
-
-import org.example.citywatch.interface_adapter.refresh_reports.RefreshReportsViewModel.SourceStatus;
-import org.example.citywatch.use_case.refresh_reports.RefreshReportsOutputBoundary;
-import org.example.citywatch.use_case.refresh_reports.RefreshReportsOutputData;
-import org.example.citywatch.use_case.refresh_reports.RefreshReportsOutputData.Outcome;
-import org.example.citywatch.use_case.refresh_reports.RefreshReportsOutputData.SourceResult;
 
 public class RefreshReportsPresenter implements RefreshReportsOutputBoundary{
     static final String ALL_REFRESHED = "Reports refreshed.";

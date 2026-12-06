@@ -1,7 +1,9 @@
 package org.example.citywatch.entity;
 
-import java.util.*;
-import java.time.*;
+import java.time.Duration;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
 
 /** Immutable shared value used by CityWatch. */
 public final class UserPreferences {

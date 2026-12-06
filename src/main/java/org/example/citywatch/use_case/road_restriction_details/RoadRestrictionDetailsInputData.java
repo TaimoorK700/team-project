@@ -1,9 +1,9 @@
 package org.example.citywatch.use_case.road_restriction_details;
 
-import java.util.Objects;
-
 import org.example.citywatch.entity.IncidentKey;
 import org.example.citywatch.entity.SavedLocation;
+
+import java.util.Objects;
 
 public final class RoadRestrictionDetailsInputData {
     public final IncidentKey key;

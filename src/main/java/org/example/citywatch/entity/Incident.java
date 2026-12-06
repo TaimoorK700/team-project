@@ -1,7 +1,9 @@
 package org.example.citywatch.entity;
 
-import java.util.*;
-import java.time.*;
+import java.time.Instant;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 
 /** Normalized source report. Retrieval time belongs to IncidentSnapshot, not this entity.
  * Severity/status are source text; adapters must document any normalization.

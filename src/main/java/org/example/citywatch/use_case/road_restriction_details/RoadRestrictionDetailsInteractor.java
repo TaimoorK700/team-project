@@ -1,11 +1,11 @@
 package org.example.citywatch.use_case.road_restriction_details;
 
-import java.util.Optional;
-
 import org.example.citywatch.use_case.gateway.CachedIncident;
 import org.example.citywatch.use_case.gateway.DataAccessException;
 import org.example.citywatch.use_case.gateway.IncidentCache;
 import org.example.citywatch.use_case.gateway.ProfileRepository;
+
+import java.util.Optional;
 
 public final class RoadRestrictionDetailsInteractor implements RoadRestrictionDetailsInputBoundary {
     private final IncidentCache cache;

@@ -1,18 +1,17 @@
 package org.example.citywatch.interface_adapter.bookmarks;
 
+import org.example.citywatch.interface_adapter.bookmarks.BookmarksViewModel.SavedReportItem;
+import org.example.citywatch.use_case.bookmarks.BookmarksOutputBoundary;
+import org.example.citywatch.use_case.bookmarks.BookmarksOutputData;
+import org.example.citywatch.use_case.bookmarks.BookmarksOutputData.SavedReportRow;
+
+import javax.swing.SwingUtilities;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
-
-import javax.swing.SwingUtilities;
-
-import org.example.citywatch.interface_adapter.bookmarks.BookmarksViewModel.SavedReportItem;
-import org.example.citywatch.use_case.bookmarks.BookmarksOutputBoundary;
-import org.example.citywatch.use_case.bookmarks.BookmarksOutputData;
-import org.example.citywatch.use_case.bookmarks.BookmarksOutputData.SavedReportRow;
 
 public final class BookmarksPresenter implements BookmarksOutputBoundary {
     static final String DETAILS_UNAVAILABLE = "Details unavailable";

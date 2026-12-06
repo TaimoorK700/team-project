@@ -1,8 +1,12 @@
 package org.example.citywatch.use_case.gateway;
 
-import java.util.*;
-import java.time.*;
-import org.example.citywatch.entity.*;
+import org.example.citywatch.entity.Incident;
+import org.example.citywatch.entity.IncidentUpdate;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 
 /** Immutable shared value used by CityWatch. */
 public final class CachedIncident {

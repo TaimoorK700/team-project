@@ -4,8 +4,6 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
-import org.example.citywatch.entity.SavedLocation;
-
 public final class RoadDashboardOutputData {
     // Each state gets its own message in the presenter.
     public enum State {

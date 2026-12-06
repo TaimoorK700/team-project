@@ -1,11 +1,11 @@
 package org.example.citywatch.interface_adapter.refresh_reports;
 
+import org.example.citywatch.use_case.refresh_reports.RefreshReportsInputBoundary;
+
 import java.util.Objects;
 import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicBoolean;
-
-import org.example.citywatch.use_case.refresh_reports.RefreshReportsInputBoundary;
 
 public class RefreshReportsController {
     private final RefreshReportsInputBoundary interactor;

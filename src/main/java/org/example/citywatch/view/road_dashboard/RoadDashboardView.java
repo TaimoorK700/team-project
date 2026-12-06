@@ -1,12 +1,12 @@
 package org.example.citywatch.view.road_dashboard;
 
-import java.awt.BorderLayout;
-import java.awt.Component;
-import java.awt.event.HierarchyEvent;
-import java.util.Optional;
-import java.util.concurrent.ExecutionException;
-import java.util.function.Consumer;
-import javax.swing.SwingUtilities;
+import org.example.citywatch.interface_adapter.refresh_reports.RefreshReportsController;
+import org.example.citywatch.interface_adapter.refresh_reports.RefreshReportsViewModel;
+import org.example.citywatch.interface_adapter.road_dashboard.RoadDashboardController;
+import org.example.citywatch.interface_adapter.road_dashboard.RoadDashboardViewModel;
+import org.example.citywatch.interface_adapter.road_dashboard.RoadDashboardViewModel.Page;
+import org.example.citywatch.interface_adapter.road_dashboard.RoadDashboardViewModel.Row;
+
 import javax.swing.BorderFactory;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.DefaultListModel;
@@ -17,14 +17,14 @@ import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
+import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
-
-import org.example.citywatch.interface_adapter.refresh_reports.RefreshReportsController;
-import org.example.citywatch.interface_adapter.refresh_reports.RefreshReportsViewModel;
-import org.example.citywatch.interface_adapter.road_dashboard.RoadDashboardController;
-import org.example.citywatch.interface_adapter.road_dashboard.RoadDashboardViewModel;
-import org.example.citywatch.interface_adapter.road_dashboard.RoadDashboardViewModel.Page;
-import org.example.citywatch.interface_adapter.road_dashboard.RoadDashboardViewModel.Row;
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.event.HierarchyEvent;
+import java.util.Optional;
+import java.util.concurrent.ExecutionException;
+import java.util.function.Consumer;
 
 public final class RoadDashboardView extends JPanel {
     private final RoadDashboardController controller;

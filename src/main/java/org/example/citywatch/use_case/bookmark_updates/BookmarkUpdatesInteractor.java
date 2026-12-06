@@ -1,19 +1,12 @@
 package org.example.citywatch.use_case.bookmark_updates;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
-
 import org.example.citywatch.entity.Bookmark;
 import org.example.citywatch.entity.FieldChange;
 import org.example.citywatch.entity.Incident;
 import org.example.citywatch.entity.IncidentKey;
+import org.example.citywatch.entity.IncidentSource;
 import org.example.citywatch.entity.IncidentUpdate;
 import org.example.citywatch.entity.UserProfile;
-import org.example.citywatch.entity.IncidentSource;
 import org.example.citywatch.use_case.bookmark_updates.BookmarkUpdatesOutputData.ChangeRow;
 import org.example.citywatch.use_case.bookmark_updates.BookmarkUpdatesOutputData.Details;
 import org.example.citywatch.use_case.bookmark_updates.BookmarkUpdatesOutputData.Outcome;
@@ -22,6 +15,13 @@ import org.example.citywatch.use_case.gateway.CachedIncident;
 import org.example.citywatch.use_case.gateway.DataAccessException;
 import org.example.citywatch.use_case.gateway.IncidentCache;
 import org.example.citywatch.use_case.gateway.ProfileRepository;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 
 public class BookmarkUpdatesInteractor implements BookmarkUpdatesInputBoundary {
 

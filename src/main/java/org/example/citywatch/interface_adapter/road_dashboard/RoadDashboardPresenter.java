@@ -1,21 +1,20 @@
 package org.example.citywatch.interface_adapter.road_dashboard;
 
+import org.example.citywatch.interface_adapter.road_dashboard.RoadDashboardViewModel.LocationChoice;
+import org.example.citywatch.interface_adapter.road_dashboard.RoadDashboardViewModel.Page;
+import org.example.citywatch.interface_adapter.road_dashboard.RoadDashboardViewModel.Row;
+import org.example.citywatch.use_case.road_dashboard.RoadDashboardOutputBoundary;
+import org.example.citywatch.use_case.road_dashboard.RoadDashboardOutputData;
+import org.example.citywatch.use_case.road_dashboard.RoadDashboardOutputData.Period;
+import org.example.citywatch.use_case.road_dashboard.RoadDashboardOutputData.RankedRow;
+
+import javax.swing.SwingUtilities;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
-
-import javax.swing.SwingUtilities;
-
-import org.example.citywatch.interface_adapter.road_dashboard.RoadDashboardViewModel.LocationChoice;
-import org.example.citywatch.use_case.road_dashboard.RoadDashboardOutputData.Period;
-import org.example.citywatch.use_case.road_dashboard.RoadDashboardOutputData.RankedRow;
-import org.example.citywatch.interface_adapter.road_dashboard.RoadDashboardViewModel.Page;
-import org.example.citywatch.interface_adapter.road_dashboard.RoadDashboardViewModel.Row;
-import org.example.citywatch.use_case.road_dashboard.RoadDashboardOutputBoundary;
-import org.example.citywatch.use_case.road_dashboard.RoadDashboardOutputData;
 
 public final class RoadDashboardPresenter implements RoadDashboardOutputBoundary {
     private final RoadDashboardViewModel viewModel;

@@ -1,17 +1,7 @@
 package org.example.citywatch.use_case.road_dashboard;
 
-import java.time.Clock;
-import java.time.Instant;
-import java.util.List;
-import java.util.Optional;
-import java.util.TreeSet;
-import java.util.ArrayList;
-
 import org.example.citywatch.entity.EffectivePeriod;
 import org.example.citywatch.entity.Incident;
-import org.example.citywatch.use_case.road_dashboard.RoadDashboardOutputData.LocationOption;
-import org.example.citywatch.use_case.road_dashboard.RoadDashboardOutputData.Period;
-import org.example.citywatch.use_case.road_dashboard.RoadDashboardOutputData.RankedRow;
 import org.example.citywatch.entity.IncidentSource;
 import org.example.citywatch.entity.SavedLocation;
 import org.example.citywatch.entity.UserProfile;
@@ -19,7 +9,17 @@ import org.example.citywatch.use_case.gateway.DataAccessException;
 import org.example.citywatch.use_case.gateway.IncidentCache;
 import org.example.citywatch.use_case.gateway.IncidentSnapshot;
 import org.example.citywatch.use_case.gateway.ProfileRepository;
+import org.example.citywatch.use_case.road_dashboard.RoadDashboardOutputData.LocationOption;
+import org.example.citywatch.use_case.road_dashboard.RoadDashboardOutputData.Period;
+import org.example.citywatch.use_case.road_dashboard.RoadDashboardOutputData.RankedRow;
 import org.example.citywatch.use_case.road_dashboard.RoadDashboardOutputData.State;
+
+import java.time.Clock;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.TreeSet;
 
 public final class RoadDashboardInteractor implements RoadDashboardInputBoundary {
     private final ProfileRepository profiles;

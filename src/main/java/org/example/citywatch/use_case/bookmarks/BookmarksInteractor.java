@@ -1,5 +1,15 @@
 package org.example.citywatch.use_case.bookmarks;
 
+import org.example.citywatch.entity.Bookmark;
+import org.example.citywatch.entity.IncidentKey;
+import org.example.citywatch.entity.IncidentSource;
+import org.example.citywatch.entity.UserProfile;
+import org.example.citywatch.use_case.bookmarks.BookmarksOutputData.SavedReportRow;
+import org.example.citywatch.use_case.gateway.CachedIncident;
+import org.example.citywatch.use_case.gateway.DataAccessException;
+import org.example.citywatch.use_case.gateway.IncidentCache;
+import org.example.citywatch.use_case.gateway.ProfileRepository;
+
 import java.time.Clock;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -8,16 +18,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.logging.Logger;
-
-import org.example.citywatch.entity.Bookmark;
-import org.example.citywatch.entity.IncidentKey;
-import org.example.citywatch.entity.UserProfile;
-import org.example.citywatch.entity.IncidentSource;
-import org.example.citywatch.use_case.bookmarks.BookmarksOutputData.SavedReportRow;
-import org.example.citywatch.use_case.gateway.CachedIncident;
-import org.example.citywatch.use_case.gateway.DataAccessException;
-import org.example.citywatch.use_case.gateway.IncidentCache;
-import org.example.citywatch.use_case.gateway.ProfileRepository;
 
 public final class BookmarksInteractor implements BookmarksInputBoundary {
     private static final Logger LOGGER = Logger.getLogger(BookmarksInteractor.class.getName());

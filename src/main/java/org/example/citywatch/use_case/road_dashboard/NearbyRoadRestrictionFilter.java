@@ -2,8 +2,8 @@ package org.example.citywatch.use_case.road_dashboard;
 
 import org.example.citywatch.entity.Coordinates;
 import org.example.citywatch.entity.Incident;
-import org.example.citywatch.entity.SavedLocation;
 import org.example.citywatch.entity.IncidentSource;
+import org.example.citywatch.entity.SavedLocation;
 import org.example.citywatch.entity.UserPreferences;
 import org.example.citywatch.entity.UserProfile;
 import org.example.citywatch.use_case.gateway.DataAccessException;
@@ -13,10 +13,9 @@ import org.example.citywatch.use_case.gateway.ProfileRepository;
 
 import java.time.Duration;
 import java.time.Instant;
-import java.util.Optional;
-import java.util.stream.Collectors;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class NearbyRoadRestrictionFilter {
     private static final double EARTH_RADIUS_METERS = 6_371_000;

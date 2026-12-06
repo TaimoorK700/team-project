@@ -1,16 +1,16 @@
 package org.example.citywatch.use_case.saved_locations;
 
+import org.example.citywatch.entity.SavedLocation;
+import org.example.citywatch.entity.UserProfile;
+import org.example.citywatch.use_case.gateway.AddressGeocoder;
+import org.example.citywatch.use_case.gateway.AddressGeocoder.Match;
+import org.example.citywatch.use_case.gateway.DataAccessException;
+import org.example.citywatch.use_case.gateway.ProfileRepository;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
-
-import org.example.citywatch.use_case.gateway.AddressGeocoder;
-import org.example.citywatch.use_case.gateway.AddressGeocoder.Match;
-import org.example.citywatch.entity.SavedLocation;
-import org.example.citywatch.entity.UserProfile;
-import org.example.citywatch.use_case.gateway.DataAccessException;
-import org.example.citywatch.use_case.gateway.ProfileRepository;
 
 public final class SavedLocationsInteractor implements SavedLocationsInputBoundary {
     private final ProfileRepository repository;

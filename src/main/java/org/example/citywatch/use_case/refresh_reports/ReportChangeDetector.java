@@ -1,5 +1,14 @@
 package org.example.citywatch.use_case.refresh_reports;
 
+import org.example.citywatch.entity.Coordinates;
+import org.example.citywatch.entity.EffectivePeriod;
+import org.example.citywatch.entity.FieldChange;
+import org.example.citywatch.entity.Incident;
+import org.example.citywatch.entity.IncidentKey;
+import org.example.citywatch.entity.IncidentUpdate;
+import org.example.citywatch.entity.TransitScope;
+import org.example.citywatch.use_case.gateway.IncidentSnapshot;
+
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -10,15 +19,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Function;
-
-import org.example.citywatch.entity.Coordinates;
-import org.example.citywatch.entity.EffectivePeriod;
-import org.example.citywatch.entity.FieldChange;
-import org.example.citywatch.entity.Incident;
-import org.example.citywatch.entity.IncidentKey;
-import org.example.citywatch.entity.IncidentUpdate;
-import org.example.citywatch.entity.TransitScope;
-import org.example.citywatch.use_case.gateway.IncidentSnapshot;
 
 /**
  * Compares two successive complete snapshots from the same source and reports what changed between them.

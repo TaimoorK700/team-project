@@ -1,11 +1,11 @@
 package org.example.citywatch.interface_adapter.saved_locations;
 
+import org.example.citywatch.use_case.gateway.AddressGeocoder.Match;
+import org.example.citywatch.use_case.saved_locations.SavedLocationsOutputData.LocationData;
+
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.util.List;
-
-import org.example.citywatch.use_case.saved_locations.SavedLocationsOutputData.LocationData;
-import org.example.citywatch.use_case.gateway.AddressGeocoder.Match;
 
 public final class SavedLocationsViewModel {
     private final PropertyChangeSupport changes = new PropertyChangeSupport(this);

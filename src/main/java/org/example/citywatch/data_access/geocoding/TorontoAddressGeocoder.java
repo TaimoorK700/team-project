@@ -1,5 +1,11 @@
 package org.example.citywatch.data_access.geocoding;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.example.citywatch.entity.Coordinates;
+import org.example.citywatch.use_case.gateway.AddressGeocoder;
+import org.example.citywatch.use_case.gateway.DataAccessException;
+
 import java.io.IOException;
 import java.net.URI;
 import java.net.URLEncoder;
@@ -11,13 +17,6 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
-
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
-import org.example.citywatch.entity.Coordinates;
-import org.example.citywatch.use_case.gateway.AddressGeocoder;
-import org.example.citywatch.use_case.gateway.DataAccessException;
 
 public final class TorontoAddressGeocoder implements AddressGeocoder {
     private static final String ENDPOINT =

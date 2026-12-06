@@ -1,11 +1,11 @@
 package org.example.citywatch.interface_adapter.saved_locations;
 
-import javax.swing.SwingUtilities;
-import java.util.List;
-
+import org.example.citywatch.use_case.gateway.AddressGeocoder.Match;
 import org.example.citywatch.use_case.saved_locations.SavedLocationsOutputBoundary;
 import org.example.citywatch.use_case.saved_locations.SavedLocationsOutputData;
-import org.example.citywatch.use_case.gateway.AddressGeocoder.Match;
+
+import javax.swing.SwingUtilities;
+import java.util.List;
 
 public final class SavedLocationsPresenter implements SavedLocationsOutputBoundary {
     private final SavedLocationsViewModel viewModel;

@@ -1,8 +1,17 @@
 package org.example.citywatch.data_access.ttc;
 
 import com.google.protobuf.InvalidProtocolBufferException;
-import com.google.transit.realtime.GtfsRealtime.*;
-import org.example.citywatch.entity.*;
+import com.google.transit.realtime.GtfsRealtime.Alert;
+import com.google.transit.realtime.GtfsRealtime.EntitySelector;
+import com.google.transit.realtime.GtfsRealtime.FeedEntity;
+import com.google.transit.realtime.GtfsRealtime.FeedMessage;
+import com.google.transit.realtime.GtfsRealtime.TimeRange;
+import com.google.transit.realtime.GtfsRealtime.TranslatedString;
+import org.example.citywatch.entity.EffectivePeriod;
+import org.example.citywatch.entity.Incident;
+import org.example.citywatch.entity.IncidentKey;
+import org.example.citywatch.entity.IncidentSource;
+import org.example.citywatch.entity.TransitScope;
 import org.example.citywatch.use_case.gateway.IncidentFeed;
 import org.example.citywatch.use_case.gateway.IncidentFetchResult;
 import org.example.citywatch.use_case.gateway.IncidentSnapshot;
@@ -14,7 +23,9 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.time.Instant;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 public class TtcAlertsFeed implements IncidentFeed {
     static final String ALERT_URL = "https://gtfsrt.ttc.ca/alerts/all?format=binary";

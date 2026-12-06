@@ -1,8 +1,5 @@
 package org.example.citywatch.entity;
 
-import java.util.*;
-import java.time.*;
-
 /** Immutable shared value used by CityWatch. */
 public final class Coordinates {
     private final double latitude;

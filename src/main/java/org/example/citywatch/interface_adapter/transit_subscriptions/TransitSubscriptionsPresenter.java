@@ -5,7 +5,7 @@ import org.example.citywatch.use_case.transit_subscriptions.TransitSubscriptions
 import org.example.citywatch.use_case.transit_subscriptions.TransitSubscriptionsOutputData;
 import org.example.citywatch.use_case.transit_subscriptions.TransitSubscriptionsOutputData.ServiceRow;
 
-import javax.swing.*;
+import javax.swing.SwingUtilities;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;

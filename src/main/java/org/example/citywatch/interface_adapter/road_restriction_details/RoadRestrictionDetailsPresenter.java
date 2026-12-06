@@ -1,17 +1,16 @@
 package org.example.citywatch.interface_adapter.road_restriction_details;
 
+import org.example.citywatch.entity.EffectivePeriod;
+import org.example.citywatch.entity.Incident;
+import org.example.citywatch.use_case.road_restriction_details.RoadRestrictionDetailsOutputBoundary;
+import org.example.citywatch.use_case.road_restriction_details.RoadRestrictionDetailsOutputData;
+
+import javax.swing.SwingUtilities;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.Optional;
-
-import javax.swing.SwingUtilities;
-
-import org.example.citywatch.entity.EffectivePeriod;
-import org.example.citywatch.entity.Incident;
-import org.example.citywatch.use_case.road_restriction_details.RoadRestrictionDetailsOutputBoundary;
-import org.example.citywatch.use_case.road_restriction_details.RoadRestrictionDetailsOutputData;
 
 public final class RoadRestrictionDetailsPresenter implements RoadRestrictionDetailsOutputBoundary {
     private final RoadRestrictionDetailsViewModel viewModel;

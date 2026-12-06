@@ -1,8 +1,8 @@
 package org.example.citywatch.use_case.gateway;
 
-import java.util.List;
-
 import org.example.citywatch.entity.Coordinates;
+
+import java.util.List;
 
 public interface AddressGeocoder {
     List<Match> lookup(String address) throws DataAccessException;

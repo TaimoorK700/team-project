@@ -1,13 +1,13 @@
 package org.example.citywatch.use_case.incident_preferences;
 
-import java.util.Objects;
-import java.util.Set;
-
 import org.example.citywatch.entity.RankingWeights;
 import org.example.citywatch.entity.UserPreferences;
 import org.example.citywatch.entity.UserProfile;
 import org.example.citywatch.use_case.gateway.DataAccessException;
 import org.example.citywatch.use_case.gateway.ProfileRepository;
+
+import java.util.Objects;
+import java.util.Set;
 
 public final class IncidentPreferencesInteractor
         implements IncidentPreferencesInputBoundary {

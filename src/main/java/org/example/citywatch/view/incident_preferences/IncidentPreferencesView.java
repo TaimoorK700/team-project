@@ -1,16 +1,10 @@
 package org.example.citywatch.view.incident_preferences;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.GridLayout;
-import java.time.Duration;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Set;
-import java.util.TreeSet;
-import java.util.concurrent.ExecutionException;
+import org.example.citywatch.entity.RankingPreset;
+import org.example.citywatch.entity.RankingWeights;
+import org.example.citywatch.interface_adapter.incident_preferences.IncidentPreferencesController;
+import org.example.citywatch.interface_adapter.incident_preferences.IncidentPreferencesViewModel;
+import org.example.citywatch.interface_adapter.incident_preferences.IncidentPreferencesViewModel.PreferencesState;
 
 import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
@@ -23,12 +17,17 @@ import javax.swing.JRadioButton;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.SwingWorker;
-
-import org.example.citywatch.entity.RankingPreset;
-import org.example.citywatch.entity.RankingWeights;
-import org.example.citywatch.interface_adapter.incident_preferences.IncidentPreferencesController;
-import org.example.citywatch.interface_adapter.incident_preferences.IncidentPreferencesViewModel;
-import org.example.citywatch.interface_adapter.incident_preferences.IncidentPreferencesViewModel.PreferencesState;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.GridLayout;
+import java.time.Duration;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.concurrent.ExecutionException;
 
 public final class IncidentPreferencesView extends JPanel {
     private static final Map<String, String> RESTRICTION_TYPES = Map.of(

@@ -1,8 +1,10 @@
 package org.example.citywatch.use_case.gateway;
 
-import java.util.*;
-import java.time.*;
-import org.example.citywatch.entity.*;
+import org.example.citywatch.entity.Checks;
+import org.example.citywatch.entity.IncidentSource;
+
+import java.util.Objects;
+import java.util.Optional;
 
 /** Only COMPLETE results may replace a cached snapshot or trigger change detection. */
 public final class IncidentFetchResult {

@@ -1,11 +1,6 @@
 package org.example.citywatch.use_case.ttc_disruptions;
 
-import org.example.citywatch.entity.EffectivePeriod;
-import org.example.citywatch.entity.Incident;
-import org.example.citywatch.entity.TransitSubscription;
-
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 

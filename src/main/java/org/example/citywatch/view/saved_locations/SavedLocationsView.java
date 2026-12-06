@@ -1,12 +1,9 @@
 package org.example.citywatch.view.saved_locations;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.GridLayout;
-import java.util.List;
-import java.util.function.Consumer;
-import java.util.concurrent.ExecutionException;
+import org.example.citywatch.interface_adapter.saved_locations.SavedLocationsController;
+import org.example.citywatch.interface_adapter.saved_locations.SavedLocationsViewModel;
+import org.example.citywatch.use_case.gateway.AddressGeocoder.Match;
+import org.example.citywatch.use_case.saved_locations.SavedLocationsOutputData.LocationData;
 
 import javax.swing.BorderFactory;
 import javax.swing.DefaultListCellRenderer;
@@ -15,6 +12,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JList;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
@@ -22,12 +20,13 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingWorker;
-import javax.swing.JOptionPane;
-
-import org.example.citywatch.interface_adapter.saved_locations.SavedLocationsController;
-import org.example.citywatch.interface_adapter.saved_locations.SavedLocationsViewModel;
-import org.example.citywatch.use_case.saved_locations.SavedLocationsOutputData.LocationData;
-import org.example.citywatch.use_case.gateway.AddressGeocoder.Match;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.GridLayout;
+import java.util.List;
+import java.util.concurrent.ExecutionException;
+import java.util.function.Consumer;
 
 public final class SavedLocationsView extends JPanel {
     private static final CoveragePreset DEFAULT_COVERAGE = CoveragePreset.NEIGHBORHOOD;

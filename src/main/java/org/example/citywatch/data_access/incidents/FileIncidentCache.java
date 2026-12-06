@@ -1,5 +1,18 @@
 package org.example.citywatch.data_access.incidents;
 
+import org.example.citywatch.entity.Coordinates;
+import org.example.citywatch.entity.EffectivePeriod;
+import org.example.citywatch.entity.FieldChange;
+import org.example.citywatch.entity.Incident;
+import org.example.citywatch.entity.IncidentKey;
+import org.example.citywatch.entity.IncidentSource;
+import org.example.citywatch.entity.IncidentUpdate;
+import org.example.citywatch.entity.TransitScope;
+import org.example.citywatch.use_case.gateway.CachedIncident;
+import org.example.citywatch.use_case.gateway.DataAccessException;
+import org.example.citywatch.use_case.gateway.IncidentCache;
+import org.example.citywatch.use_case.gateway.IncidentSnapshot;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -18,19 +31,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Properties;
 import java.util.Set;
-
-import org.example.citywatch.entity.Coordinates;
-import org.example.citywatch.entity.EffectivePeriod;
-import org.example.citywatch.entity.FieldChange;
-import org.example.citywatch.entity.Incident;
-import org.example.citywatch.entity.IncidentKey;
-import org.example.citywatch.entity.IncidentSource;
-import org.example.citywatch.entity.IncidentUpdate;
-import org.example.citywatch.entity.TransitScope;
-import org.example.citywatch.use_case.gateway.CachedIncident;
-import org.example.citywatch.use_case.gateway.DataAccessException;
-import org.example.citywatch.use_case.gateway.IncidentCache;
-import org.example.citywatch.use_case.gateway.IncidentSnapshot;
 
 /**
  * Stores incident snapshots, last-known report details and update history in a

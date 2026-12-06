@@ -1,8 +1,8 @@
 package org.example.citywatch.interface_adapter.saved_locations;
 
+import org.example.citywatch.use_case.gateway.AddressGeocoder.Match;
 import org.example.citywatch.use_case.saved_locations.SavedLocationsInputBoundary;
 import org.example.citywatch.use_case.saved_locations.SavedLocationsInputData;
-import org.example.citywatch.use_case.gateway.AddressGeocoder.Match;
 
 public final class SavedLocationsController {
     private final SavedLocationsInputBoundary interactor;

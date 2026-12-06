@@ -1,7 +1,10 @@
 package org.example.citywatch.entity;
 
-import java.util.*;
-import java.time.*;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 
 /** Immutable shared value used by CityWatch. */
 public final class UserProfile {

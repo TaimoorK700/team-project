@@ -1,13 +1,8 @@
 package org.example.citywatch.view.bookmarks;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.util.Objects;
-import java.util.concurrent.ExecutionException;
-import java.util.function.BiConsumer;
-import java.util.Collections;
-import java.util.List;
+import org.example.citywatch.interface_adapter.bookmarks.BookmarksController;
+import org.example.citywatch.interface_adapter.bookmarks.BookmarksViewModel;
+import org.example.citywatch.interface_adapter.bookmarks.BookmarksViewModel.SavedReportItem;
 
 import javax.swing.BorderFactory;
 import javax.swing.DefaultListCellRenderer;
@@ -20,10 +15,14 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingWorker;
-
-import org.example.citywatch.interface_adapter.bookmarks.BookmarksController;
-import org.example.citywatch.interface_adapter.bookmarks.BookmarksViewModel;
-import org.example.citywatch.interface_adapter.bookmarks.BookmarksViewModel.SavedReportItem;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
+import java.util.concurrent.ExecutionException;
+import java.util.function.BiConsumer;
 
 public final class BookmarksView extends JPanel {
     private final BookmarksController controller;
