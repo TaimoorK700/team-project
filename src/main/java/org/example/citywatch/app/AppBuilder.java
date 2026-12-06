@@ -291,10 +291,15 @@ public final class AppBuilder {
                         profileRepository, presenter);
         RoadRestrictionDetailsController controller =
                 new RoadRestrictionDetailsController(interactor,
-                        bookmarksController);
+                        id -> bookmarksController.add(IncidentSource.TORONTO_ROAD.name(), id));
 
-        new RoadRestrictionDetailsView(controller, viewModel).showDialog(window,
-                match);
+        var location = match.getMatchedLocation();
+        new RoadRestrictionDetailsView(controller, viewModel).showDialog(
+                window,
+                match.getIncident().getKey().getSourceRecordId(),
+                location.getId(),
+                location.getLabel(),
+                match.getDistanceMetres());
     }
 
     /**

@@ -27,7 +27,7 @@ class RoadRestrictionDetailsInteractorTest {
     private static final SavedLocation CAMPUS =
             new SavedLocation("campus", "Campus", new Coordinates(43.6600, -79.3957), 500);
     private static final RoadRestrictionDetailsInputData SELECTED =
-            new RoadRestrictionDetailsInputData(KEY, CAMPUS, 320.0);
+            new RoadRestrictionDetailsInputData("123", "campus", "Campus", 320.0);
 
     // The in-memory versions let us control what the cache and profile contain.
     private final InMemoryIncidentCache cache = new InMemoryIncidentCache();
@@ -47,12 +47,13 @@ class RoadRestrictionDetailsInteractorTest {
 
         interactor.open(SELECTED);
 
-        assertEquals(KEY, output.details.report.getKey());
-        assertEquals(Optional.of("Lane restricted"), output.details.report.getDescription());
-        assertEquals("campus", output.details.matchedLocation.getId());
+        assertEquals(KEY.getSourceRecordId(), output.details.sourceRecordId);
+        assertEquals(Optional.of("Lane restricted"),output.details.description);
+        assertEquals("campus", output.details.matchedLocationId);
         assertEquals(320.0, output.details.distanceMetres, 1e-9);
         assertTrue(output.details.listed);
         assertFalse(output.details.bookmarked);
+        assertEquals("Campus", output.details.matchedLocationLabel);
     }
 
     @Test
@@ -62,11 +63,11 @@ class RoadRestrictionDetailsInteractorTest {
         interactor.open(SELECTED);
 
         // A report can still open when the source omitted these fields.
-        assertEquals(KEY, output.details.report.getKey());
-        assertTrue(output.details.report.getStreet().isEmpty());
-        assertTrue(output.details.report.getDescription().isEmpty());
-        assertTrue(output.details.report.getEffectivePeriods().isEmpty());
-        assertTrue(output.details.report.getSourceUpdatedAt().isEmpty());
+        assertEquals(KEY.getSourceRecordId(), output.details.sourceRecordId);
+        assertTrue(output.details.street.isEmpty());
+        assertTrue(output.details.description.isEmpty());
+        assertTrue(output.details.periods.isEmpty());
+        assertTrue(output.details.sourceUpdatedAt.isEmpty());
     }
 
     @Test
@@ -91,7 +92,7 @@ class RoadRestrictionDetailsInteractorTest {
                 List.of()), List.of());
         interactor.open(SELECTED);
 
-        assertEquals(KEY, output.details.report.getKey());
+        assertEquals(KEY.getSourceRecordId(), output.details.sourceRecordId);
         assertFalse(output.details.listed);
     }
 
