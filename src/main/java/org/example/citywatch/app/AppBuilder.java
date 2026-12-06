@@ -1,6 +1,7 @@
 package org.example.citywatch.app;
 
 import org.example.citywatch.data_access.geocoding.TorontoAddressGeocoder;
+import org.example.citywatch.entity.IncidentSource;
 import org.example.citywatch.data_access.incidents.FileIncidentCache;
 import org.example.citywatch.data_access.profile.FileProfileRepository;
 import org.example.citywatch.data_access.road.TorontoRoadRestrictionsFeed;
