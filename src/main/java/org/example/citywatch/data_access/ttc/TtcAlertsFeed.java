@@ -28,7 +28,8 @@ import java.util.List;
 import java.util.Optional;
 
 public class TtcAlertsFeed implements IncidentFeed {
-    static final String ALERT_URL = "https://gtfsrt.ttc.ca/alerts/all?format=binary";
+    static final String ALERT_URL =
+            "https://gtfsrt.ttc.ca/alerts/all?format=binary";
     private final HttpClient httpClient = HttpClient.newHttpClient();
 
     byte[] downloadFeed() throws IOException, InterruptedException {
@@ -37,20 +38,23 @@ public class TtcAlertsFeed implements IncidentFeed {
                 .GET()
                 .build();
 
-        HttpResponse<byte[]> response = httpClient.send(request, HttpResponse.BodyHandlers.ofByteArray());
+        HttpResponse<byte[]> response = httpClient.send(request,
+                HttpResponse.BodyHandlers.ofByteArray());
 
         if (response.statusCode() != 200) {
-            throw new IOException("TTC alerts request failed: HTTP " + response.statusCode());
+            throw new IOException(
+                    "TTC alerts request failed: HTTP " + response.statusCode());
         }
 
         return response.body();
     }
 
-    static FeedMessage parseFeed(byte[] bytes) throws InvalidProtocolBufferException {
+    static FeedMessage parseFeed(final byte[] bytes)
+            throws InvalidProtocolBufferException {
         return FeedMessage.parseFrom(bytes);
     }
 
-    static Optional<Incident> toIncident(FeedEntity entity) {
+    static Optional<Incident> toIncident(final FeedEntity entity) {
         if (!entity.hasAlert() || entity.getId().isBlank()) {
             return Optional.empty();
         }
@@ -61,7 +65,8 @@ public class TtcAlertsFeed implements IncidentFeed {
         }
 
         IncidentKey key = new IncidentKey(IncidentSource.TTC, entity.getId());
-        Incident.Builder builder = Incident.builder(key, withoutLeadingDash(title.get()));
+        Incident.Builder builder =
+                Incident.builder(key, withoutLeadingDash(title.get()));
 
         firstText(alert.getDescriptionText()).ifPresent(builder::description);
         firstText(alert.getUrl()).ifPresent(builder::sourceUrl);
@@ -80,7 +85,7 @@ public class TtcAlertsFeed implements IncidentFeed {
         return Optional.of(builder.build());
     }
 
-    private static List<TransitScope> toScopes(List<EntitySelector> selectors) {
+    private static List<TransitScope> toScopes(final List<EntitySelector> selectors) {
 
         List<TransitScope> scopes = new ArrayList<>();
 
@@ -103,7 +108,7 @@ public class TtcAlertsFeed implements IncidentFeed {
         return scopes;
     }
 
-    private static List<EffectivePeriod> toPeriods(List<TimeRange> ranges) {
+    private static List<EffectivePeriod> toPeriods(final List<TimeRange> ranges) {
         List<EffectivePeriod> periods = new ArrayList<>();
         for (TimeRange range : ranges) {
             Optional<Instant> start = Optional.empty();
@@ -121,26 +126,32 @@ public class TtcAlertsFeed implements IncidentFeed {
     }
 
     /**
-     * When one alert covers several routes, TTC leaves the route name empty and the title starts with
-     * an en dash, e.g. "– Temporary route change due to road closure". Remove that dash so every screen
+     * When one alert covers several routes, TTC leaves the route name empty
+     * and the title starts with
+     * an en dash, e.g. "– Temporary route change due to road closure".
+     * Remove that dash so every screen
      * (TTC Disruptions, Bookmarks) shows a clean title.
      */
-    static String withoutLeadingDash(String title) {
+    static String withoutLeadingDash(final String title) {
         String text = title.trim();
-        if (text.startsWith("–")) {                // "–" is the en dash TTC uses
+        if (text.startsWith(
+                "–")) {                // "–" is the en dash TTC uses
             text = text.substring(1).trim();
         }
-        return text.isEmpty() ? title : text;           // never return an empty title
+        return text.isEmpty() ? title :
+                text;           // never return an empty title
     }
 
-    static Optional<String> firstText(TranslatedString text) {
+    static Optional<String> firstText(final TranslatedString text) {
         Optional<String> fallBack = Optional.empty();
-        for (TranslatedString.Translation translation : text.getTranslationList()) {
+        for (TranslatedString.Translation translation :
+                text.getTranslationList()) {
             String value = translation.getText();
             if (value.isBlank()) {
                 continue;
             }
-            if (translation.getLanguage().isEmpty() || translation.getLanguage().startsWith("en")) {
+            if (translation.getLanguage().isEmpty() || translation.getLanguage()
+                    .startsWith("en")) {
                 return Optional.of(value);
             }
             if (fallBack.isEmpty()) { // Text is neither blank nor in English.
@@ -156,22 +167,26 @@ public class TtcAlertsFeed implements IncidentFeed {
         return IncidentSource.TTC;
     }
 
-    /** Downloads, parses and converts TTC alerts. */
+    /**
+     * Downloads, parses and converts TTC alerts.
+     */
     @Override
     public IncidentFetchResult fetch() {
         FeedMessage feed;
         try {
             feed = parseFeed(downloadFeed());
         } catch (IOException e) {
-            return IncidentFetchResult.failed(IncidentSource.TTC, "could not load TTC alerts: " + e.getMessage());
+            return IncidentFetchResult.failed(IncidentSource.TTC,
+                    "could not load TTC alerts: " + e.getMessage());
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            return IncidentFetchResult.failed(IncidentSource.TTC, "TTC alerts request was interrupted");
+            return IncidentFetchResult.failed(IncidentSource.TTC,
+                    "TTC alerts request was interrupted");
         }
         return toResult(feed, Instant.now());
     }
 
-    static IncidentFetchResult toResult(FeedMessage feed, Instant retrievedAt) {
+    static IncidentFetchResult toResult(final FeedMessage feed, final Instant retrievedAt) {
         List<Incident> incidents = new ArrayList<>();
         int skipped = 0;
         for (FeedEntity entity : feed.getEntityList()) {
@@ -190,13 +205,17 @@ public class TtcAlertsFeed implements IncidentFeed {
             }
         }
 
-        if (skipped > 0 ) {
-            return IncidentFetchResult.incomplete(IncidentSource.TTC, skipped + " TTC alerts could not be converted");
+        if (skipped > 0) {
+            return IncidentFetchResult.incomplete(IncidentSource.TTC,
+                    skipped + " TTC alerts could not be converted");
         }
         try {
-            return IncidentFetchResult.complete(new IncidentSnapshot(IncidentSource.TTC, retrievedAt, incidents));
+            return IncidentFetchResult.complete(
+                    new IncidentSnapshot(IncidentSource.TTC, retrievedAt,
+                            incidents));
         } catch (IllegalArgumentException e) {
-            return IncidentFetchResult.incomplete(IncidentSource.TTC, "TTC feed has duplicate alert ids");
+            return IncidentFetchResult.incomplete(IncidentSource.TTC,
+                    "TTC feed has duplicate alert ids");
         }
     }
 }

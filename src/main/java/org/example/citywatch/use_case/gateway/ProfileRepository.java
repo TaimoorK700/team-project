@@ -1,8 +1,8 @@
 package org.example.citywatch.use_case.gateway;
 
-import java.util.Optional;
-
 import org.example.citywatch.entity.UserProfile;
+
+import java.util.Optional;
 
 public interface ProfileRepository {
     /**

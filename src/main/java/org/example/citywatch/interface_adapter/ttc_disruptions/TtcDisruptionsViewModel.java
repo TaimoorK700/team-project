@@ -12,7 +12,8 @@ public class TtcDisruptionsViewModel {
     public static final String DISRUPTIONS_PROPERTY = "disruptions";
     public static final String ERROR_PROPERTY = "error";
 
-    private final PropertyChangeSupport changes = new PropertyChangeSupport(this);
+    private final PropertyChangeSupport changes =
+            new PropertyChangeSupport(this);
     private List<AlertItem> matches = List.of();
     private List<AlertItem> advisories = List.of();
     private String statusText = "";
@@ -23,25 +24,27 @@ public class TtcDisruptionsViewModel {
         return matches;
     }
 
-    public List<AlertItem> getAdvisories(){
+    public List<AlertItem> getAdvisories() {
         return advisories;
     }
 
-    public String getStatusText(){
+    public String getStatusText() {
         return statusText;
     }
 
-    public String getEmptyText(){
+    public String getEmptyText() {
         return emptyText;
     }
 
-    public String getError(){
+    public String getError() {
         return error;
     }
 
-    public void showDisruptions(List<AlertItem> matches, List<AlertItem> advisories, String statusText, String emptyText) {
+    public void showDisruptions(final List<AlertItem> matches,
+                                final List<AlertItem> advisories, final String statusText,
+                                final String emptyText) {
         this.matches = List.copyOf(matches);
-        this.advisories =List.copyOf( advisories);
+        this.advisories = List.copyOf(advisories);
         this.statusText = statusText;
         this.emptyText = emptyText;
         this.error = "";
@@ -49,12 +52,12 @@ public class TtcDisruptionsViewModel {
         changes.firePropertyChange(DISRUPTIONS_PROPERTY, null, this.matches);
     }
 
-    public void showError(String message) {
+    public void showError(final String message) {
         this.error = Objects.requireNonNull(message);
         changes.firePropertyChange(ERROR_PROPERTY, null, message);
     }
 
-    public void addPropertyChangeListener(PropertyChangeListener listener) {
+    public void addPropertyChangeListener(final PropertyChangeListener listener) {
         changes.addPropertyChangeListener(listener);
     }
 
@@ -70,7 +73,9 @@ public class TtcDisruptionsViewModel {
         public final String timeText;
         public final String sourceUrl;
 
-        public AlertItem(String alertId, String label, String title, String description, String affectedText, String timeText, String sourceUrl) {
+        public AlertItem(final String alertId, final String label, final String title,
+                         final String description, final String affectedText,
+                         final String timeText, final String sourceUrl) {
             this.alertId = alertId;
             this.label = label;
             this.title = title;

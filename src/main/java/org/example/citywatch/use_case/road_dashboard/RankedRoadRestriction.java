@@ -10,9 +10,9 @@ public final class RankedRoadRestriction {
     private final double categoryScore;
     private final OptionalDouble severityScore;
 
-    RankedRoadRestriction(NearbyRoadRestrictionMatch match, double totalScore,
-                          double proximityScore, double recencyScore,
-                          double categoryScore, OptionalDouble severityScore) {
+    RankedRoadRestriction(final NearbyRoadRestrictionMatch match, final double totalScore,
+                          final double proximityScore, final double recencyScore,
+                          final double categoryScore, final OptionalDouble severityScore) {
         this.match = match;
         this.totalScore = totalScore;
         this.proximityScore = proximityScore;

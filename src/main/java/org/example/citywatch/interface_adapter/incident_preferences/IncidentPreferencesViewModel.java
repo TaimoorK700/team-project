@@ -22,13 +22,13 @@ public final class IncidentPreferencesViewModel {
         return error;
     }
 
-    public void showPreferences(PreferencesState preferences) {
+    public void showPreferences(final PreferencesState preferences) {
         this.preferences = preferences;
         error = "";
         changes.firePropertyChange("preferences", null, preferences);
     }
 
-    public void showError(String message) {
+    public void showError(final String message) {
         error = message == null || message.isBlank()
                 ? "Could not complete the operation. Please retry."
                 : message;
@@ -36,7 +36,7 @@ public final class IncidentPreferencesViewModel {
         changes.firePropertyChange("error", null, error);
     }
 
-    public void addPropertyChangeListener(PropertyChangeListener listener) {
+    public void addPropertyChangeListener(final PropertyChangeListener listener) {
         changes.addPropertyChangeListener(listener);
     }
 
@@ -51,14 +51,14 @@ public final class IncidentPreferencesViewModel {
         public final boolean saved;
 
         PreferencesState(
-                Set<String> categories,
-                Optional<Duration> maximumAge,
-                boolean includeUnknownTimes,
-                double proximityWeight,
-                double recencyWeight,
-                double categoryWeight,
-                double severityWeight,
-                boolean saved) {
+                final Set<String> categories,
+                final Optional<Duration> maximumAge,
+                final boolean includeUnknownTimes,
+                final double proximityWeight,
+                final double recencyWeight,
+                final double categoryWeight,
+                final double severityWeight,
+                final boolean saved) {
             this.categories = Set.copyOf(categories);
             this.maximumAge = maximumAge;
             this.includeUnknownTimes = includeUnknownTimes;

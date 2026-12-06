@@ -8,7 +8,8 @@ import java.util.Objects;
 public final class BookmarksViewModel {
     public static final String BOOKMARKS_PROPERTY = "bookmarks";
     public static final String ERROR_PROPERTY = "error";
-    private final PropertyChangeSupport changes = new PropertyChangeSupport(this);
+    private final PropertyChangeSupport changes =
+            new PropertyChangeSupport(this);
     private List<SavedReportItem> bookmarks = List.of();
     private String message = "";
     private String error = "";
@@ -31,7 +32,7 @@ public final class BookmarksViewModel {
     /**
      * Replaces the shown bookmarks and status message, clears any error.
      */
-    public void showBookmarks(List<SavedReportItem> bookmarks, String message) {
+    public void showBookmarks(final List<SavedReportItem> bookmarks, final String message) {
         this.bookmarks = List.copyOf(bookmarks);
         this.message = Objects.requireNonNull(message);
         this.error = "";
@@ -41,12 +42,12 @@ public final class BookmarksViewModel {
     /**
      * Show an error and leaves the current bookmarks unchanged.
      */
-    public void showError(String message) {
+    public void showError(final String message) {
         this.error = Objects.requireNonNull(message);
         changes.firePropertyChange(ERROR_PROPERTY, null, message);
     }
 
-    public void addPropertyChangeListener(PropertyChangeListener listener) {
+    public void addPropertyChangeListener(final PropertyChangeListener listener) {
         changes.addPropertyChangeListener(listener);
     }
 
@@ -60,8 +61,9 @@ public final class BookmarksViewModel {
         public final String savedAtText;
         public final String statusText;
 
-        public SavedReportItem(String source, String sourceRecordId,
-                               String title, String savedAtText, String statusText) {
+        public SavedReportItem(final String source, final String sourceRecordId,
+                               final String title, final String savedAtText,
+                               final String statusText) {
             this.source = Objects.requireNonNull(source);
             this.sourceRecordId = Objects.requireNonNull(sourceRecordId);
             this.title = Objects.requireNonNull(title);

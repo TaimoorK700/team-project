@@ -1,17 +1,17 @@
 package org.example.citywatch.interface_adapter.incident_preferences;
 
+import org.example.citywatch.use_case.incident_preferences.IncidentPreferencesInputBoundary;
+import org.example.citywatch.use_case.incident_preferences.IncidentPreferencesInputData;
+
 import java.time.Duration;
 import java.util.Optional;
 import java.util.Set;
-
-import org.example.citywatch.use_case.incident_preferences.IncidentPreferencesInputBoundary;
-import org.example.citywatch.use_case.incident_preferences.IncidentPreferencesInputData;
 
 public final class IncidentPreferencesController {
     private final IncidentPreferencesInputBoundary interactor;
 
     public IncidentPreferencesController(
-            IncidentPreferencesInputBoundary interactor) {
+            final IncidentPreferencesInputBoundary interactor) {
         this.interactor = interactor;
     }
 
@@ -24,13 +24,13 @@ public final class IncidentPreferencesController {
     }
 
     public void save(
-            Optional<Set<String>> specificCategories,
-            Optional<Duration> maximumAge,
-            boolean includeUnknownTimes,
-            String proximityWeight,
-            String recencyWeight,
-            String categoryWeight,
-            String severityWeight) {
+            final Optional<Set<String>> specificCategories,
+            final Optional<Duration> maximumAge,
+            final boolean includeUnknownTimes,
+            final String proximityWeight,
+            final String recencyWeight,
+            final String categoryWeight,
+            final String severityWeight) {
         interactor.save(new IncidentPreferencesInputData(
                 specificCategories,
                 maximumAge,
