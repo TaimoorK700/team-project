@@ -8,7 +8,8 @@ import java.util.Objects;
 public final class BookmarksViewModel {
     public static final String BOOKMARKS_PROPERTY = "bookmarks";
     public static final String ERROR_PROPERTY = "error";
-    private final PropertyChangeSupport changes = new PropertyChangeSupport(this);
+    private final PropertyChangeSupport changes =
+            new PropertyChangeSupport(this);
     private List<SavedReportItem> bookmarks = List.of();
     private String message = "";
     private String error = "";
@@ -61,7 +62,8 @@ public final class BookmarksViewModel {
         public final String statusText;
 
         public SavedReportItem(String source, String sourceRecordId,
-                               String title, String savedAtText, String statusText) {
+                               String title, String savedAtText,
+                               String statusText) {
             this.source = Objects.requireNonNull(source);
             this.sourceRecordId = Objects.requireNonNull(sourceRecordId);
             this.title = Objects.requireNonNull(title);

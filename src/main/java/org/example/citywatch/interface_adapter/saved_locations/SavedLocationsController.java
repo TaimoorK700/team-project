@@ -17,7 +17,8 @@ public final class SavedLocationsController {
 
     public void add(String label, String address,
                     String radiusMetres, Match match) {
-        interactor.add(new SavedLocationsInputData(label, address, radiusMetres, match));
+        interactor.add(new SavedLocationsInputData(label, address, radiusMetres,
+                match));
     }
 
     public void edit(String id, String label, String address,

@@ -10,7 +10,8 @@ public final class RoadRestrictionDetailsOutputData {
     public final boolean listed;
     public final boolean bookmarked;
 
-    RoadRestrictionDetailsOutputData(Incident report, RoadRestrictionDetailsInputData input,
+    RoadRestrictionDetailsOutputData(Incident report,
+                                     RoadRestrictionDetailsInputData input,
                                      boolean listed, boolean bookmarked) {
         this.report = report;
         this.matchedLocation = input.matchedLocation;

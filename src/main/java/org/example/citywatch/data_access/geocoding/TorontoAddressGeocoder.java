@@ -20,7 +20,8 @@ import java.util.List;
 
 public final class TorontoAddressGeocoder implements AddressGeocoder {
     private static final String ENDPOINT =
-            "https://map.toronto.ca/cotgeocoder/rest/geocoder/findAddressCandidates";
+            "https://map.toronto"
+                    + ".ca/cotgeocoder/rest/geocoder/findAddressCandidates";
     private static final String UNAVAILABLE =
             "Toronto address lookup is unavailable. Please retry.";
 
@@ -31,15 +32,17 @@ public final class TorontoAddressGeocoder implements AddressGeocoder {
 
     @Override
     public List<Match> lookup(String address) throws DataAccessException {
-        String query = "?singleLine=" + URLEncoder.encode(address, StandardCharsets.UTF_8)
+        String query = "?singleLine=" + URLEncoder.encode(address,
+                StandardCharsets.UTF_8)
                 + "&retRowLimit=10&matchAddress=1&matchIntersection=0"
                 + "&matchPlacename=0&matchPostalCode=0";
 
-        HttpRequest request = HttpRequest.newBuilder(URI.create(ENDPOINT + query))
-                .timeout(Duration.ofSeconds(10))
-                .header("Accept", "application/json")
-                .GET()
-                .build();
+        HttpRequest request =
+                HttpRequest.newBuilder(URI.create(ENDPOINT + query))
+                        .timeout(Duration.ofSeconds(10))
+                        .header("Accept", "application/json")
+                        .GET()
+                        .build();
 
         try {
             HttpResponse<String> response = client.send(
@@ -49,7 +52,8 @@ public final class TorontoAddressGeocoder implements AddressGeocoder {
             }
 
             JsonNode body = mapper.readTree(response.body());
-            JsonNode rows = body == null ? null : body.path("result").path("rows");
+            JsonNode rows =
+                    body == null ? null : body.path("result").path("rows");
             if (rows == null || !rows.isArray()) {
                 throw new DataAccessException(UNAVAILABLE);
             }
@@ -57,30 +61,31 @@ public final class TorontoAddressGeocoder implements AddressGeocoder {
             List<Match> matches = new ArrayList<>();
             for (JsonNode row : rows) {
                 String matchedAddress = row.path("ADDRESS_FULL").asText("");
-                String municipality = row.path("MUNICIPALITY").asText("Toronto");
+                String municipality =
+                        row.path("MUNICIPALITY").asText("Toronto");
                 JsonNode latitude = row.path("LATITUDE");
                 JsonNode longitude = row.path("LONGITUDE");
 
-                if (matchedAddress.isBlank() || !latitude.isNumber() || !longitude.isNumber()) {
+                if (matchedAddress.isBlank() || !latitude.isNumber()
+                        || !longitude.isNumber()) {
                     throw new DataAccessException(UNAVAILABLE);
                 }
 
                 matches.add(new Match(matchedAddress, municipality,
-                        new Coordinates(latitude.doubleValue(), longitude.doubleValue()),
+                        new Coordinates(latitude.doubleValue(),
+                                longitude.doubleValue()),
                         "MATCH".equals(row.path("MATCHTYPE").asText())));
             }
             return matches;
-        }
-        catch (HttpTimeoutException exception) {
+        } catch (HttpTimeoutException exception) {
             throw new DataAccessException(
-                    "Toronto address lookup timed out. Please retry.", exception);
-        }
-        catch (InterruptedException exception) {
+                    "Toronto address lookup timed out. Please retry.",
+                    exception);
+        } catch (InterruptedException exception) {
             Thread.currentThread().interrupt();
             throw new DataAccessException(
                     "Address lookup was interrupted. Please retry.", exception);
-        }
-        catch (IOException | IllegalArgumentException exception) {
+        } catch (IOException | IllegalArgumentException exception) {
             throw new DataAccessException(UNAVAILABLE, exception);
         }
     }

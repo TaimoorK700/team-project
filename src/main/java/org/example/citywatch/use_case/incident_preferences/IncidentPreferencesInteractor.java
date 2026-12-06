@@ -60,7 +60,8 @@ public final class IncidentPreferencesInteractor
         presentPreferences(UserPreferences.defaults(), false);
     }
 
-    private void presentPreferences(UserPreferences preferences, boolean saved) {
+    private void presentPreferences(UserPreferences preferences,
+                                    boolean saved) {
         RankingWeights weights = preferences.getRankingWeights();
         output.presentPreferences(new IncidentPreferencesOutputData(
                 preferences.getCategories(),
@@ -90,13 +91,15 @@ public final class IncidentPreferencesInteractor
         }
 
         if (input.specificCategories == null) {
-            throw new IllegalArgumentException("Choose a restriction type option.");
+            throw new IllegalArgumentException(
+                    "Choose a restriction type option.");
         }
 
         Set<String> categories = input.specificCategories.orElseGet(Set::of);
         if (input.specificCategories.isPresent() && categories.isEmpty()) {
             throw new IllegalArgumentException(
-                    "Select at least one restriction type or choose All restriction types.");
+                    "Select at least one restriction type or choose All "
+                            + "restriction types.");
         }
 
         double proximity = parseWeight(

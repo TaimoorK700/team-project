@@ -22,12 +22,12 @@ public final class BookmarksPresenter implements BookmarksOutputBoundary {
 
     /**
      * @param viewModel the view model to update
-     * @param zone the time zone used to show saved timestamps
+     * @param zone      the time zone used to show saved timestamps
      */
     public BookmarksPresenter(BookmarksViewModel viewModel, ZoneId zone) {
         this.viewModel = Objects.requireNonNull(viewModel);
         this.savedAtFormat = DateTimeFormatter.ofPattern(
-                "d MMM yyyy, h:mm a", Locale.ENGLISH)
+                        "d MMM yyyy, h:mm a", Locale.ENGLISH)
                 .withZone(zone);
     }
 
@@ -42,7 +42,7 @@ public final class BookmarksPresenter implements BookmarksOutputBoundary {
     }
 
     @Override
-    public void presentError(String message){
+    public void presentError(String message) {
         onEventThread(() -> viewModel.showError(message));
     }
 
@@ -66,7 +66,8 @@ public final class BookmarksPresenter implements BookmarksOutputBoundary {
         }
 
         String savedAt = "Saved " + savedAtFormat.format(row.savedAt);
-        return new SavedReportItem(row.source, row.sourceRecordId, title, savedAt, status);
+        return new SavedReportItem(row.source, row.sourceRecordId, title,
+                savedAt, status);
     }
 
     /**

@@ -20,7 +20,8 @@ import java.util.Optional;
 import java.util.logging.Logger;
 
 public final class BookmarksInteractor implements BookmarksInputBoundary {
-    private static final Logger LOGGER = Logger.getLogger(BookmarksInteractor.class.getName());
+    private static final Logger LOGGER =
+            Logger.getLogger(BookmarksInteractor.class.getName());
 
     private final ProfileRepository profiles;
     private final IncidentCache cache;
@@ -46,7 +47,8 @@ public final class BookmarksInteractor implements BookmarksInputBoundary {
             return;
         }
 
-        output.presentBookmarks(buildOutput(BookmarksOutputData.Outcome.LOADED, profile));
+        output.presentBookmarks(
+                buildOutput(BookmarksOutputData.Outcome.LOADED, profile));
     }
 
     @Override
@@ -59,23 +61,27 @@ public final class BookmarksInteractor implements BookmarksInputBoundary {
             //already bookmarked, keep original savedAt time
             // and ID of the last update the user has seen
             if (profile.getBookmarks().containsKey(key)) {
-                output.presentBookmarks(buildOutput(BookmarksOutputData.Outcome.ALREADY_BOOKMARKED, profile));
+                output.presentBookmarks(buildOutput(
+                        BookmarksOutputData.Outcome.ALREADY_BOOKMARKED,
+                        profile));
                 return;
             }
 
-            Map<IncidentKey, Bookmark> bookmarks = new HashMap<>(profile.getBookmarks());
-            bookmarks.put(key, new Bookmark(key, clock.instant(), latestUpdateId(key)));
+            Map<IncidentKey, Bookmark> bookmarks =
+                    new HashMap<>(profile.getBookmarks());
+            bookmarks.put(key,
+                    new Bookmark(key, clock.instant(), latestUpdateId(key)));
 
             updated = profile.withBookmarks(bookmarks);
             profiles.save(updated);
-        }
-        catch (IllegalArgumentException | DataAccessException e) {
+        } catch (IllegalArgumentException | DataAccessException e) {
             output.presentError(e.getMessage());
             return;
         }
 
         //update the screen only after saving succeeds
-        output.presentBookmarks(buildOutput(BookmarksOutputData.Outcome.ADDED, updated));
+        output.presentBookmarks(
+                buildOutput(BookmarksOutputData.Outcome.ADDED, updated));
 
     }
 
@@ -86,12 +92,15 @@ public final class BookmarksInteractor implements BookmarksInputBoundary {
             IncidentKey key = toKey(input);
             UserProfile profile = loadProfile();
 
-            Map<IncidentKey, Bookmark> bookmarks = new HashMap<>(profile.getBookmarks());
+            Map<IncidentKey, Bookmark> bookmarks =
+                    new HashMap<>(profile.getBookmarks());
 
             //covers cases such as double input
             // so the call still goes through with no error message
             if (bookmarks.remove(key) == null) {
-                output.presentBookmarks(buildOutput(BookmarksOutputData.Outcome.REMOVED, profile));
+                output.presentBookmarks(
+                        buildOutput(BookmarksOutputData.Outcome.REMOVED,
+                                profile));
                 return;
             }
 
@@ -102,7 +111,8 @@ public final class BookmarksInteractor implements BookmarksInputBoundary {
             return;
         }
 
-        output.presentBookmarks(buildOutput(BookmarksOutputData.Outcome.REMOVED, updated));
+        output.presentBookmarks(
+                buildOutput(BookmarksOutputData.Outcome.REMOVED, updated));
     }
 
     /*
@@ -118,7 +128,9 @@ public final class BookmarksInteractor implements BookmarksInputBoundary {
 
     /**
      * Converts input data to report key.
-     * @throws IllegalArgumentException if the source or record ID is null or blank.
+     *
+     * @throws IllegalArgumentException if the source or record ID is null or
+     * blank.
      */
     private static IncidentKey toKey(BookmarksInputData input) {
         if (input == null || input.source == null) {
@@ -128,7 +140,8 @@ public final class BookmarksInteractor implements BookmarksInputBoundary {
         try {
             source = IncidentSource.valueOf(input.source);
         } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException("Unknown report source: " + input.source);
+            throw new IllegalArgumentException(
+                    "Unknown report source: " + input.source);
         }
         return new IncidentKey(source, input.sourceRecordId);
     }
@@ -139,11 +152,11 @@ public final class BookmarksInteractor implements BookmarksInputBoundary {
     private Optional<String> latestUpdateId(IncidentKey key) {
         try {
             return cache.find(key)
-                    .map(CachedIncident::getUpdates)    //same as calling getUpdates() on the CachedIncident object
+                    .map(CachedIncident::getUpdates)    //same as calling
+                    // getUpdates() on the CachedIncident object
                     .filter(updates -> !updates.isEmpty())
                     .map(updates -> updates.get(updates.size() - 1).getId());
-        }
-        catch (DataAccessException e){
+        } catch (DataAccessException e) {
             return Optional.empty();
         }
     }
@@ -154,9 +167,11 @@ public final class BookmarksInteractor implements BookmarksInputBoundary {
      */
     private BookmarksOutputData buildOutput(BookmarksOutputData.Outcome outcome,
                                             UserProfile profile) {
-        List<Bookmark> sorted = new ArrayList<>(profile.getBookmarks().values());
+        List<Bookmark> sorted =
+                new ArrayList<>(profile.getBookmarks().values());
         sorted.sort(Comparator.comparing(Bookmark::getSavedAt).reversed()
-                .thenComparing(bookmark -> bookmark.getIncidentKey().toString()));
+                .thenComparing(
+                        bookmark -> bookmark.getIncidentKey().toString()));
 
         List<SavedReportRow> rows = new ArrayList<>();
         for (Bookmark bookmark : sorted) {
@@ -166,7 +181,8 @@ public final class BookmarksInteractor implements BookmarksInputBoundary {
     }
 
     /**
-     * Turns one bookmark and its cached details (if any) into a plain row for the presenter.
+     * Turns one bookmark and its cached details (if any) into a plain row
+     * for the presenter.
      */
     private SavedReportRow toRow(Bookmark bookmark) {
         IncidentKey key = bookmark.getIncidentKey();
@@ -174,10 +190,12 @@ public final class BookmarksInteractor implements BookmarksInputBoundary {
         try {
             cached = cache.find(key);
         } catch (DataAccessException e) {
-            LOGGER.warning("Could not read cached details for " + key + ": " + e.getMessage());
+            LOGGER.warning("Could not read cached details for " + key + ": "
+                    + e.getMessage());
             cached = Optional.empty();
         }
-        return new SavedReportRow(key.getSource().name(), key.getSourceRecordId(),
+        return new SavedReportRow(key.getSource().name(),
+                key.getSourceRecordId(),
                 bookmark.getSavedAt(), cached.isPresent(),
                 cached.map(c -> c.getIncident().getTitle()).orElse(""),
                 cached.map(CachedIncident::getListed).orElse(false));

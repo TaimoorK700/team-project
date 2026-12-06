@@ -28,7 +28,8 @@ public final class BookmarksView extends JPanel {
     private final BookmarksController controller;
     private final BookmarksViewModel viewModel;
 
-    private final DefaultListModel<SavedReportItem> listModel = new DefaultListModel<>();
+    private final DefaultListModel<SavedReportItem> listModel =
+            new DefaultListModel<>();
     private final JList<SavedReportItem> bookmarks = new JList<>(listModel);
 
     private final JButton openButton = new JButton("Open");
@@ -38,11 +39,14 @@ public final class BookmarksView extends JPanel {
     private final JLabel messageLabel = new JLabel(" ");
     private final JTextArea errorArea = new JTextArea(2, 40);
 
-    private BiConsumer<String, String> onOpen = (source, id) -> { };
-    private BiConsumer<String, String> onRemove = (source, id) -> { };
+    private BiConsumer<String, String> onOpen = (source, id) -> {
+    };
+    private BiConsumer<String, String> onRemove = (source, id) -> {
+    };
     private boolean busy;
 
-    public BookmarksView(BookmarksController controller, BookmarksViewModel viewModel) {
+    public BookmarksView(BookmarksController controller,
+                         BookmarksViewModel viewModel) {
         super(new BorderLayout(12, 12));
         this.controller = Objects.requireNonNull(controller);
         this.viewModel = Objects.requireNonNull(viewModel);
@@ -96,19 +100,23 @@ public final class BookmarksView extends JPanel {
         removeButton.addActionListener(event -> {
             SavedReportItem selected = bookmarks.getSelectedValue();
             if (selected != null) {
-                runAsync(() -> controller.remove(selected.source, selected.sourceRecordId));
+                runAsync(() -> controller.remove(selected.source,
+                        selected.sourceRecordId));
             }
         });
         reloadButton.addActionListener(event -> loadBookmarks());
 
         viewModel.addPropertyChangeListener(event -> {
-            if (BookmarksViewModel.BOOKMARKS_PROPERTY.equals(event.getPropertyName())) {
-                List<SavedReportItem> before = Collections.list(listModel.elements());
+            if (BookmarksViewModel.BOOKMARKS_PROPERTY.equals(
+                    event.getPropertyName())) {
+                List<SavedReportItem> before =
+                        Collections.list(listModel.elements());
                 listModel.clear();
                 for (SavedReportItem item : viewModel.getBookmarks()) {
                     listModel.addElement(item);
                 }
-                //tell listeners about every bookmark that was shown before but is gone now
+                //tell listeners about every bookmark that was shown before
+                // but is gone now
                 for (SavedReportItem old : before) {
                     if (!contains(viewModel.getBookmarks(), old)) {
                         onRemove.accept(old.source, old.sourceRecordId);
@@ -140,7 +148,8 @@ public final class BookmarksView extends JPanel {
     }
 
     /**
-     * Sets what happens when a bookmark disappears from the list, e.g. clearing its details panel.
+     * Sets what happens when a bookmark disappears from the list, e.g.
+     * clearing its details panel.
      */
     public void setOnRemove(BiConsumer<String, String> onRemove) {
         this.onRemove = Objects.requireNonNull(onRemove);
@@ -148,12 +157,15 @@ public final class BookmarksView extends JPanel {
 
     private static String describe(SavedReportItem item) {
         String text = item.title + "  |  " + item.savedAtText;
-        return item.statusText.isEmpty() ? text : text + "  |  " + item.statusText;
+        return item.statusText.isEmpty() ? text :
+                text + "  |  " + item.statusText;
     }
 
-    private static boolean contains(List<SavedReportItem> items, SavedReportItem target) {
+    private static boolean contains(List<SavedReportItem> items,
+                                    SavedReportItem target) {
         for (SavedReportItem item : items) {
-            if (item.source.equals(target.source) && item.sourceRecordId.equals(target.sourceRecordId)) {
+            if (item.source.equals(target.source) && item.sourceRecordId.equals(
+                    target.sourceRecordId)) {
                 return true;
             }
         }

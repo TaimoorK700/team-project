@@ -41,7 +41,8 @@ public final class IncidentPreferencesView extends JPanel {
             new JRadioButton("All restriction types");
     private final JRadioButton specificRestrictionTypes =
             new JRadioButton("Specific restriction types");
-    private final JPanel categoryChoices = new JPanel(new GridLayout(0, 2, 8, 0));
+    private final JPanel categoryChoices =
+            new JPanel(new GridLayout(0, 2, 8, 0));
     private final Map<String, JCheckBox> categoryBoxes = new LinkedHashMap<>();
     private final JComboBox<AgeOption> ageChoices = new JComboBox<>();
     private final JCheckBox includeUnknownTimes = new JCheckBox("Include");
@@ -51,7 +52,8 @@ public final class IncidentPreferencesView extends JPanel {
 
     private final JButton saveButton = new JButton("Save preferences");
     private final JButton reloadButton = new JButton("Reload");
-    private final JButton restoreDefaultsButton = new JButton("Restore defaults");
+    private final JButton restoreDefaultsButton =
+            new JButton("Restore defaults");
     private final JTextArea statusArea = new JTextArea(3, 40);
 
     private boolean loaded;
@@ -120,13 +122,13 @@ public final class IncidentPreferencesView extends JPanel {
 
         saveButton.addActionListener(event -> savePreferences());
         reloadButton.addActionListener(event -> loadPreferences());
-        restoreDefaultsButton.addActionListener(event -> controller.previewDefaults());
+        restoreDefaultsButton.addActionListener(
+                event -> controller.previewDefaults());
 
         viewModel.addPropertyChangeListener(event -> {
             if ("preferences".equals(event.getPropertyName())) {
                 populate(viewModel.getPreferences());
-            }
-            else if ("error".equals(event.getPropertyName())) {
+            } else if ("error".equals(event.getPropertyName())) {
                 statusArea.setForeground(new Color(160, 0, 0));
                 statusArea.setText(viewModel.getError());
             }
@@ -164,7 +166,8 @@ public final class IncidentPreferencesView extends JPanel {
         for (String identifier : identifiers) {
             String label = RESTRICTION_TYPES.getOrDefault(
                     identifier, "Previously saved type (" + identifier + ")");
-            JCheckBox box = new JCheckBox(label, savedCategories.contains(identifier));
+            JCheckBox box =
+                    new JCheckBox(label, savedCategories.contains(identifier));
             categoryBoxes.put(identifier, box);
             categoryChoices.add(box);
         }
@@ -199,7 +202,8 @@ public final class IncidentPreferencesView extends JPanel {
                 : Optional.of(selectedCategoryIds());
         AgeOption age = (AgeOption) ageChoices.getSelectedItem();
         boolean unknownTimes = includeUnknownTimes.isSelected();
-        RankingOption ranking = (RankingOption) rankingChoices.getSelectedItem();
+        RankingOption ranking =
+                (RankingOption) rankingChoices.getSelectedItem();
 
         if (age == null || ranking == null) {
             return;
@@ -265,8 +269,10 @@ public final class IncidentPreferencesView extends JPanel {
     }
 
     private void updateRankingDescription() {
-        RankingOption selected = (RankingOption) rankingChoices.getSelectedItem();
-        rankingDescription.setText(selected == null ? "" : selected.description);
+        RankingOption selected =
+                (RankingOption) rankingChoices.getSelectedItem();
+        rankingDescription.setText(
+                selected == null ? "" : selected.description);
     }
 
     private void selectAge(Optional<Duration> maximumAge) {
@@ -289,8 +295,10 @@ public final class IncidentPreferencesView extends JPanel {
         allRestrictionTypes.setEnabled(editable);
         specificRestrictionTypes.setEnabled(editable);
 
-        boolean categoriesEditable = editable && specificRestrictionTypes.isSelected();
-        categoryBoxes.values().forEach(box -> box.setEnabled(categoriesEditable));
+        boolean categoriesEditable =
+                editable && specificRestrictionTypes.isSelected();
+        categoryBoxes.values()
+                .forEach(box -> box.setEnabled(categoriesEditable));
 
         ageChoices.setEnabled(editable);
         includeUnknownTimes.setEnabled(editable);
@@ -322,18 +330,15 @@ public final class IncidentPreferencesView extends JPanel {
             protected void done() {
                 try {
                     get();
-                }
-                catch (InterruptedException exception) {
+                } catch (InterruptedException exception) {
                     Thread.currentThread().interrupt();
                     viewModel.showError(
                             "Operation interrupted. Please retry.");
-                }
-                catch (ExecutionException exception) {
+                } catch (ExecutionException exception) {
                     viewModel.showError(
                             "Unexpected failure. Reload and retry: "
                                     + exception.getCause().getMessage());
-                }
-                finally {
+                } finally {
                     busy = false;
                     updateControls();
                 }

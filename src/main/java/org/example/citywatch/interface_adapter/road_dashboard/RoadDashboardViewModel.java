@@ -9,7 +9,8 @@ import java.util.Optional;
 public final class RoadDashboardViewModel {
     public static final String PAGE_PROPERTY = "page";
 
-    private final PropertyChangeSupport changes = new PropertyChangeSupport(this);
+    private final PropertyChangeSupport changes =
+            new PropertyChangeSupport(this);
     private Page page;
     private String error = "";
 
@@ -21,7 +22,8 @@ public final class RoadDashboardViewModel {
         return error;
     }
 
-    // Tell the view to redraw whenever the presenter publishes a page or an error.
+    // Tell the view to redraw whenever the presenter publishes a page or an
+    // error.
     void showPage(Page page) {
         this.page = page;
         error = "";
@@ -57,7 +59,8 @@ public final class RoadDashboardViewModel {
         public final String lastRetrievedText;
 
         Page(List<LocationChoice> locations, List<String> categories,
-             Optional<String> selectedLocationId, Optional<String> selectedCategory,
+             Optional<String> selectedLocationId,
+             Optional<String> selectedCategory,
              List<Row> rows, String message, String lastRetrievedText) {
             this.locations = List.copyOf(locations);
             this.categories = List.copyOf(categories);

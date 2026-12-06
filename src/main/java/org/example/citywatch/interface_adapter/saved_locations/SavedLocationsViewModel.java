@@ -8,7 +8,8 @@ import java.beans.PropertyChangeSupport;
 import java.util.List;
 
 public final class SavedLocationsViewModel {
-    private final PropertyChangeSupport changes = new PropertyChangeSupport(this);
+    private final PropertyChangeSupport changes =
+            new PropertyChangeSupport(this);
     private List<LocationData> locations = List.of();
     private List<Match> addressChoices = List.of();
     private String error = "";

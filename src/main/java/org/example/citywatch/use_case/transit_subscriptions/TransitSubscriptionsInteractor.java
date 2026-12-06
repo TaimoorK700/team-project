@@ -18,12 +18,17 @@ import java.util.Set;
  * Lets the user view, follow/unfollow TTC routes and stations.
  * Checks choices against the TTC catalog and saves them in the user's profile.
  */
-public final class TransitSubscriptionsInteractor implements TransitSubscriptionsInputBoundary{
-    private final ProfileRepository profiles;                   // where subscriptions are saved
-    private final TransitCatalog catalog;                       // all valid routes and stations
+public final class TransitSubscriptionsInteractor
+        implements TransitSubscriptionsInputBoundary {
+    private final ProfileRepository profiles;
+            // where subscriptions are saved
+    private final TransitCatalog catalog;
+            // all valid routes and stations
     private final TransitSubscriptionsOutputBoundary output;    // the presenter
 
-    public TransitSubscriptionsInteractor(ProfileRepository profiles, TransitCatalog catalog, TransitSubscriptionsOutputBoundary output) {
+    public TransitSubscriptionsInteractor(ProfileRepository profiles,
+                                          TransitCatalog catalog,
+                                          TransitSubscriptionsOutputBoundary output) {
         this.profiles = profiles;
         this.catalog = catalog;
         this.output = output;
@@ -33,7 +38,8 @@ public final class TransitSubscriptionsInteractor implements TransitSubscription
     public void load() {
         TransitSubscriptionsOutputData data;
         try {
-            data = buildOutput(TransitSubscriptionsOutputData.Outcome.LOADED, loadProfile());
+            data = buildOutput(TransitSubscriptionsOutputData.Outcome.LOADED,
+                    loadProfile());
         } catch (DataAccessException e) {
             output.presentError(e.getMessage());
             return;
@@ -48,26 +54,36 @@ public final class TransitSubscriptionsInteractor implements TransitSubscription
             TransitSubscription.Type type = checkInput(input);
 
             // Only services that exist in the catalog can be followed
-            Optional<TransitSubscription> found = catalog.find(type, input.serviceId);
+            Optional<TransitSubscription> found =
+                    catalog.find(type, input.serviceId);
             if (found.isEmpty()) {
-                output.presentError("Unknown TTC route or station: " + input.serviceId);
+                output.presentError(
+                        "Unknown TTC route or station: " + input.serviceId);
                 return;
             }
 
-            // Save the catalog's version, which has the display name and stop ids
+            // Save the catalog's version, which has the display name and
+            // stop ids
             TransitSubscription service = found.get();
             UserProfile profile = loadProfile();
 
             if (profile.getTransitSubscriptions().contains(service)) {
-                // Already followed: keep the single saved entry, just tell the user
-                data = buildOutput(TransitSubscriptionsOutputData.Outcome.ALREADY_SUBSCRIBED, profile);
+                // Already followed: keep the single saved entry, just tell
+                // the user
+                data = buildOutput(
+                        TransitSubscriptionsOutputData.Outcome.ALREADY_SUBSCRIBED,
+                        profile);
             } else {
-                // The profile's set can't be changed, so copy it, add, and save a new profile
-                Set<TransitSubscription> updatedSet = new HashSet<>(profile.getTransitSubscriptions());
+                // The profile's set can't be changed, so copy it, add, and
+                // save a new profile
+                Set<TransitSubscription> updatedSet =
+                        new HashSet<>(profile.getTransitSubscriptions());
                 updatedSet.add(service);
-                UserProfile updatedProfile = profile.withTransitSubscriptions(updatedSet);
+                UserProfile updatedProfile =
+                        profile.withTransitSubscriptions(updatedSet);
                 profiles.save(updatedProfile);
-                data = buildOutput(TransitSubscriptionsOutputData.Outcome.ADDED, updatedProfile);
+                data = buildOutput(TransitSubscriptionsOutputData.Outcome.ADDED,
+                        updatedProfile);
             }
         } catch (IllegalArgumentException | DataAccessException e) {
             output.presentError(e.getMessage());
@@ -86,7 +102,8 @@ public final class TransitSubscriptionsInteractor implements TransitSubscription
 
             // Keep every subscription except the one with the same type and id
             Set<TransitSubscription> updatedSet = new HashSet<>();
-            for (TransitSubscription subscription : profile.getTransitSubscriptions()) {
+            for (TransitSubscription subscription :
+                    profile.getTransitSubscriptions()) {
                 boolean same = subscription.getType() == type
                         && subscription.getServiceId().equals(input.serviceId);
                 if (!same) {
@@ -95,12 +112,18 @@ public final class TransitSubscriptionsInteractor implements TransitSubscription
             }
 
             if (updatedSet.size() == profile.getTransitSubscriptions().size()) {
-                // Nothing was removed (e.g. double click): no need to save, no error
-                data = buildOutput(TransitSubscriptionsOutputData.Outcome.REMOVED, profile);
+                // Nothing was removed (e.g. double click): no need to save,
+                // no error
+                data = buildOutput(
+                        TransitSubscriptionsOutputData.Outcome.REMOVED,
+                        profile);
             } else {
-                UserProfile updated = profile.withTransitSubscriptions(updatedSet);
+                UserProfile updated =
+                        profile.withTransitSubscriptions(updatedSet);
                 profiles.save(updated);
-                data = buildOutput(TransitSubscriptionsOutputData.Outcome.REMOVED, updated);
+                data = buildOutput(
+                        TransitSubscriptionsOutputData.Outcome.REMOVED,
+                        updated);
             }
         } catch (IllegalArgumentException | DataAccessException e) {
             output.presentError(e.getMessage());
@@ -109,43 +132,57 @@ public final class TransitSubscriptionsInteractor implements TransitSubscription
         output.presentSubscriptions(data);
     }
 
-    /** Verify user input. */
-    private static TransitSubscription.Type checkInput(TransitSubscriptionsInputData input) {
-        if (input == null || input.type == null || input.serviceId == null || input.serviceId.isBlank()) {
+    /**
+     * Verify user input.
+     */
+    private static TransitSubscription.Type checkInput(
+            TransitSubscriptionsInputData input) {
+        if (input == null || input.type == null || input.serviceId == null
+                || input.serviceId.isBlank()) {
             throw new IllegalArgumentException("Select a route or station.");
         }
         try {
-            // The outer layers send plain text, so only the interactor turns it into the entity's Type
+            // The outer layers send plain text, so only the interactor turns
+            // it into the entity's Type
             return TransitSubscription.Type.valueOf(input.type);
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException("Select a route or station.");
         }
     }
 
-    /** Loads the saved profile, or an empty profile if nothing has been saved yet. */
+    /**
+     * Loads the saved profile, or an empty profile if nothing has been saved
+     * yet.
+     */
     private UserProfile loadProfile() throws DataAccessException {
         return profiles.load().orElseGet(() -> UserProfile.empty("local"));
     }
 
     /**
      * Builds the result for the presenter.
+     *
      * @param outcome what happened
      * @param profile the profile whose subscriptions are shown
-     * @return the outcome, the user's subscriptions (rooutes first, then by name), and the full catalog
+     * @return the outcome, the user's subscriptions (rooutes first, then by
+     * name), and the full catalog
      * @throws DataAccessException if the TTC catalog can't be read
      */
     private TransitSubscriptionsOutputData buildOutput(
-            TransitSubscriptionsOutputData.Outcome outcome, UserProfile profile) throws DataAccessException {
-        List<TransitSubscription> sorted = new ArrayList<>(profile.getTransitSubscriptions());
+            TransitSubscriptionsOutputData.Outcome outcome, UserProfile profile)
+            throws DataAccessException {
+        List<TransitSubscription> sorted =
+                new ArrayList<>(profile.getTransitSubscriptions());
         sorted.sort(Comparator.comparing(TransitSubscription::getType)
                 .thenComparing(TransitSubscription::getDisplayName));
-        return new TransitSubscriptionsOutputData(outcome, toRows(sorted), toRows(catalog.listServices()));
+        return new TransitSubscriptionsOutputData(outcome, toRows(sorted),
+                toRows(catalog.listServices()));
     }
 
     private static List<ServiceRow> toRows(List<TransitSubscription> services) {
         List<ServiceRow> rows = new ArrayList<>();
         for (TransitSubscription service : services) {
-            rows.add(new ServiceRow(service.getType().name(), service.getServiceId(), service.getDisplayName()));
+            rows.add(new ServiceRow(service.getType().name(),
+                    service.getServiceId(), service.getDisplayName()));
         }
         return rows;
     }

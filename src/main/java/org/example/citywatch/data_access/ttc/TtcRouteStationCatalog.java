@@ -21,18 +21,21 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class TtcRouteStationCatalog implements TransitCatalog {
-    static final String ROUTES_FILE =  "/ttc/routes.txt";
+    static final String ROUTES_FILE = "/ttc/routes.txt";
     static final String STOPS_FILE = "/ttc/stops.txt";
 
     // Matches train platforms and captures the station name (group 1):
     //      "Finch West Station - Northbound Platform" -> "Finch West Station"
     //      "Wynford Station Eastbound Platform"       -> "Wynford Station"
     //      "York University - Northbound Platform"    -> "York University"
-    //      "Union Station - Northbound Platform Towards Finch" -> "Union Station"
-    // Matches only train platforms and not buses because a station subscription is about train service there;
+    //      "Union Station - Northbound Platform Towards Finch" -> "Union
+    //      Station"
+    // Matches only train platforms and not buses because a station
+    // subscription is about train service there;
     // bus problems reach users through the bus route they follow.
     private static final Pattern PLATFORM = Pattern.compile(
-            "^(.+?)(?: -)? (?:Northbound|Southbound|Eastbound|Westbound|Subway|LRT) Platform(?: Towards .+)?$"
+            "^(.+?)(?: -)? (?:Northbound|Southbound|Eastbound|Westbound"
+                    + "|Subway|LRT) Platform(?: Towards .+)?$"
     );
 
     private List<TransitSubscription> services;
@@ -45,17 +48,22 @@ public class TtcRouteStationCatalog implements TransitCatalog {
                 loaded.addAll(toRoutes(readLines(ROUTES_FILE)));
                 loaded.addAll(toStations(readLines(STOPS_FILE)));
                 services = List.copyOf(loaded);
-            } catch (IOException | IllegalArgumentException | IndexOutOfBoundsException e){
-                throw new DataAccessException("could not load TTC catalog: " + e.getMessage(), e);
+            } catch (IOException | IllegalArgumentException |
+                     IndexOutOfBoundsException e) {
+                throw new DataAccessException(
+                        "could not load TTC catalog: " + e.getMessage(), e);
             }
         }
         return services;
     }
 
     @Override
-    public Optional<TransitSubscription> find(TransitSubscription.Type type, String serviceId) throws DataAccessException {
+    public Optional<TransitSubscription> find(TransitSubscription.Type type,
+                                              String serviceId)
+            throws DataAccessException {
         for (TransitSubscription service : listServices()) {
-            if (service.getType() == type && service.getServiceId().equals(serviceId)) {
+            if (service.getType() == type && service.getServiceId()
+                    .equals(serviceId)) {
                 return Optional.of(service);
             }
         }
@@ -63,31 +71,42 @@ public class TtcRouteStationCatalog implements TransitCatalog {
     }
 
     static List<TransitSubscription> toRoutes(List<String> lines) {
-        // lines = ["route_id,agency_id,route_short_name,...,route_text_color", "1,1,1,Line 1 (Yonge-University),,1,,D5C82B,000000", ...]
+        // lines = ["route_id,agency_id,route_short_name,...,
+        // route_text_color", "1,1,1,Line 1 (Yonge-University),,1,,D5C82B,
+        // 000000", ...]
         List<TransitSubscription> routes = new ArrayList<>();
 
-        List<String> headers = columns(lines.get(0)); // [route_id, agency_id, route_short_name, ..., route_text_color]
+        List<String> headers = columns(lines.get(
+                0)); // [route_id, agency_id, route_short_name, ...,
+        // route_text_color]
         int idColumn = columnIndex(headers, "route_id");
         int shortColumn = columnIndex(headers, "route_short_name");
         int longColumn = columnIndex(headers, "route_long_name");
 
-        for (String line : lines.subList(1, lines.size())) { // line iterates through all the rows of routes.txt except the header
+        for (String line : lines.subList(1,
+                lines.size())) { // line iterates through all the rows of
+            // routes.txt except the header
             // line = "1,1,1,Line 1 (Yonge-University),,1,,D5C82B,000000"
             if (line.isBlank()) {
                 continue;
             }
-            List<String> row = columns(line); // ["1","1","1","Line 1 (Yonge-University)","","1","","D5C82B","000000"]
+            List<String> row =
+                    columns(line); // ["1","1","1","Line 1 (Yonge-University)
+            // ","","1","","D5C82B","000000"]
             String name = getName(row, longColumn, shortColumn);
 
             // Routes need no stop ids: alerts are matched to routes by route_id
-            routes.add(new TransitSubscription(TransitSubscription.Type.ROUTE, row.get(idColumn), name, Set.of()));
+            routes.add(new TransitSubscription(TransitSubscription.Type.ROUTE,
+                    row.get(idColumn), name, Set.of()));
         }
 
         return routes;
     }
 
-    private static String getName(List<String> row, int longColumn, int shortColumn) {
-        String longName = row.get(longColumn); // longName = "Line 1 (Yonge-University)"
+    private static String getName(List<String> row, int longColumn,
+                                  int shortColumn) {
+        String longName =
+                row.get(longColumn); // longName = "Line 1 (Yonge-University)"
 
         String name;
         if (longName.startsWith("Line")) {
@@ -95,7 +114,8 @@ public class TtcRouteStationCatalog implements TransitCatalog {
             // name = "Line 1 (Yonge-University)"
             name = longName;
         } else {
-            // bus/streetcar: longName only contains the street or destination name, which may be the same for many of them
+            // bus/streetcar: longName only contains the street or
+            // destination name, which may be the same for many of them
             // put the number in front of the longName
             name = row.get(shortColumn) + " " + longName;
         }
@@ -104,22 +124,27 @@ public class TtcRouteStationCatalog implements TransitCatalog {
 
     /**
      * Groups rail platform stops by station name.
+     *
      * @param lines all lines of stops.txt, including the header line
-     * @return list of stations where each station holds the stop ids of its platforms
+     * @return list of stations where each station holds the stop ids of its
+     * platforms
      */
     static List<TransitSubscription> toStations(List<String> lines) {
 
-        List<String> headers = columns(lines.get(0)); // ["stop_id","stop_code",...,"wheelchair_boarding"]
+        List<String> headers = columns(lines.get(
+                0)); // ["stop_id","stop_code",...,"wheelchair_boarding"]
         int idColumn = columnIndex(headers, "stop_id");
         int nameColumn = columnIndex(headers, "stop_name");
 
         Map<String, Set<String>> stationToPlatforms = new LinkedHashMap<>();
         for (String line : lines.subList(1, lines.size())) {
-            // e.g., line = "15659,15659,Finch West Station - Northbound Platform,,43.764855,-79.491118,,,,,,1"
+            // e.g., line = "15659,15659,Finch West Station - Northbound
+            // Platform,,43.764855,-79.491118,,,,,,1"
             if (line.isBlank()) {
                 continue;
             }
-            // row = ["15659","15659","Finch West Station - Northbound Platform",...,"1"]
+            // row = ["15659","15659","Finch West Station - Northbound
+            // Platform",...,"1"]
             List<String> row = columns(line);
 
             Matcher matcher = PLATFORM.matcher(row.get(nameColumn));
@@ -135,20 +160,24 @@ public class TtcRouteStationCatalog implements TransitCatalog {
                 stationToPlatforms.get(stationName).add(stopId);
             }
         }
-        
-        // GTFS has no station id, so the station name will be used as both the id and the display name.
+
+        // GTFS has no station id, so the station name will be used as both
+        // the id and the display name.
         List<TransitSubscription> stations = new ArrayList<>();
-        for (Map.Entry<String, Set<String>> entry : stationToPlatforms.entrySet()) {
+        for (Map.Entry<String, Set<String>> entry :
+                stationToPlatforms.entrySet()) {
             stations.add(
                     new TransitSubscription(
-                            TransitSubscription.Type.STATION, entry.getKey(), entry.getKey(), entry.getValue()
+                            TransitSubscription.Type.STATION, entry.getKey(),
+                            entry.getKey(), entry.getValue()
                     )
             );
         }
         return stations;
     }
 
-    // Finds a column by its header name; fails with a clear message if the file format changed
+    // Finds a column by its header name; fails with a clear message if the
+    // file format changed
     private static int columnIndex(List<String> headers, String name) {
         int index = headers.indexOf(name);
         if (index < 0) {
@@ -162,14 +191,16 @@ public class TtcRouteStationCatalog implements TransitCatalog {
     }
 
     private static List<String> readLines(String resource) throws IOException {
-        InputStream stream = TtcRouteStationCatalog.class.getResourceAsStream(resource);
+        InputStream stream =
+                TtcRouteStationCatalog.class.getResourceAsStream(resource);
 
         if (stream == null) {
             throw new IOException("missing resource " + resource);
         }
 
         List<String> lines = new ArrayList<>();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
+        try (BufferedReader reader = new BufferedReader(
+                new InputStreamReader(stream, StandardCharsets.UTF_8))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 lines.add(line);

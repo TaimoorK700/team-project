@@ -73,24 +73,32 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public final class AppBuilder {
-    // Share this repository with every feature that reads or changes the profile.
+    // Share this repository with every feature that reads or changes the
+    // profile.
     private final ProfileRepository profileRepository;
-    // Share this cache with every feature that reads reports (dashboard, TTC view, bookmarks).
+    // Share this cache with every feature that reads reports (dashboard, TTC
+    // view, bookmarks).
     private final IncidentCache incidentCache;
-    // One refresh shared by every view with a refresh button; pass both to those views.
-    private final RefreshReportsViewModel refreshViewModel = new RefreshReportsViewModel();
+    // One refresh shared by every view with a refresh button; pass both to
+    // those views.
+    private final RefreshReportsViewModel refreshViewModel =
+            new RefreshReportsViewModel();
     private final RefreshReportsController refreshController;
-    private final TransitSubscriptionsViewModel transitSubscriptionsViewModel = new TransitSubscriptionsViewModel();
-    private final BookmarksViewModel bookmarksViewModel = new BookmarksViewModel();
+    private final TransitSubscriptionsViewModel transitSubscriptionsViewModel =
+            new TransitSubscriptionsViewModel();
+    private final BookmarksViewModel bookmarksViewModel =
+            new BookmarksViewModel();
     private BookmarksController bookmarksController;
 
     public AppBuilder() {
         this(new FileProfileRepository(dataFile("profile.properties")),
                 new FileIncidentCache(dataFile("incidents.properties")),
-                List.of(new TorontoRoadRestrictionsFeed(), new TtcAlertsFeed()));
+                List.of(new TorontoRoadRestrictionsFeed(),
+                        new TtcAlertsFeed()));
     }
 
-    public AppBuilder(ProfileRepository profileRepository, IncidentCache incidentCache,
+    public AppBuilder(ProfileRepository profileRepository,
+                      IncidentCache incidentCache,
                       List<IncidentFeed> feeds) {
         this.profileRepository = Objects.requireNonNull(profileRepository);
         this.incidentCache = Objects.requireNonNull(incidentCache);
@@ -101,27 +109,32 @@ public final class AppBuilder {
         MainWindow window = new MainWindow();
         SavedLocationsView savedLocations = createSavedLocationsView();
         IncidentPreferencesView preferences = createIncidentPreferencesView();
-        TransitSubscriptionsView transitSubscriptions = createTransitSubscriptionsView();
+        TransitSubscriptionsView transitSubscriptions =
+                createTransitSubscriptionsView();
         BookmarksView bookmarks = createBookmarksView();
         BookmarkUpdatesView bookmarkUpdates = createBookmarkUpdatesView();
-        //opening a bookmark in the list shows its details and updates in the panel
+        //opening a bookmark in the list shows its details and updates in the
+        // panel
         bookmarks.setOnOpen(bookmarkUpdates::open);
         bookmarks.setOnRemove(bookmarkUpdates::close);
         TtcDisruptionsView ttcDisruptions = createTtcDisruptionsView();
 
         transitSubscriptionsViewModel.addPropertyChangeListener(event -> {
-            if (TransitSubscriptionsViewModel.SUBSCRIPTIONS_PROPERTY.equals(event.getPropertyName())) {
+            if (TransitSubscriptionsViewModel.SUBSCRIPTIONS_PROPERTY.equals(
+                    event.getPropertyName())) {
                 ttcDisruptions.loadDisruptions();
             }
         });
 
-        // Replace placeholders with wired feature views as they become available.
+        // Replace placeholders with wired feature views as they become
+        // available.
         window.addView("Saved Locations", savedLocations);
         window.addView("Incident Preferences", preferences);
         window.addView("Road Dashboard", createRoadDashboardView(window));
         window.addView("TTC Subscriptions", transitSubscriptions);
         window.addView("TTC Disruptions", ttcDisruptions);
-        window.addView("Bookmarks", createBookmarksTab(bookmarks, bookmarkUpdates));
+        window.addView("Bookmarks",
+                createBookmarksTab(bookmarks, bookmarkUpdates));
 
         window.pack();
         window.setLocationRelativeTo(null);
@@ -137,9 +150,11 @@ public final class AppBuilder {
 
     private SavedLocationsView createSavedLocationsView() {
         SavedLocationsViewModel viewModel = new SavedLocationsViewModel();
-        SavedLocationsPresenter presenter = new SavedLocationsPresenter(viewModel);
+        SavedLocationsPresenter presenter =
+                new SavedLocationsPresenter(viewModel);
         SavedLocationsInteractor interactor =
-                new SavedLocationsInteractor(profileRepository, new TorontoAddressGeocoder(), presenter);
+                new SavedLocationsInteractor(profileRepository,
+                        new TorontoAddressGeocoder(), presenter);
         SavedLocationsController controller =
                 new SavedLocationsController(interactor);
 
@@ -164,20 +179,29 @@ public final class AppBuilder {
     //TRANSIT SUBSCRIPTIONS
 
     private TransitSubscriptionsView createTransitSubscriptionsView() {
-        TransitSubscriptionsPresenter presenter = new TransitSubscriptionsPresenter(transitSubscriptionsViewModel);
-        TransitSubscriptionsInteractor interactor = new TransitSubscriptionsInteractor(
-                profileRepository, new TtcRouteStationCatalog(), presenter);
-        TransitSubscriptionsController controller = new TransitSubscriptionsController(interactor);
+        TransitSubscriptionsPresenter presenter =
+                new TransitSubscriptionsPresenter(
+                        transitSubscriptionsViewModel);
+        TransitSubscriptionsInteractor interactor =
+                new TransitSubscriptionsInteractor(
+                        profileRepository, new TtcRouteStationCatalog(),
+                        presenter);
+        TransitSubscriptionsController controller =
+                new TransitSubscriptionsController(interactor);
 
-        return new TransitSubscriptionsView(controller, transitSubscriptionsViewModel);
+        return new TransitSubscriptionsView(controller,
+                transitSubscriptionsViewModel);
     }
 
     //BOOKMARKS & BOOKMARK UPDATES
 
     private BookmarksView createBookmarksView() {
-        BookmarksPresenter presenter = new BookmarksPresenter(bookmarksViewModel, ZoneId.systemDefault());
+        BookmarksPresenter presenter =
+                new BookmarksPresenter(bookmarksViewModel,
+                        ZoneId.systemDefault());
         BookmarksInteractor interactor = new BookmarksInteractor(
-                profileRepository, incidentCache, Clock.systemDefaultZone(), presenter);
+                profileRepository, incidentCache, Clock.systemDefaultZone(),
+                presenter);
         bookmarksController = new BookmarksController(interactor);
 
         return new BookmarksView(bookmarksController, bookmarksViewModel);
@@ -188,8 +212,10 @@ public final class AppBuilder {
         BookmarkUpdatesPresenter presenter =
                 new BookmarkUpdatesPresenter(viewModel, ZoneId.systemDefault());
         BookmarkUpdatesInteractor interactor =
-                new BookmarkUpdatesInteractor(profileRepository, incidentCache, presenter);
-        BookmarkUpdatesController controller = new BookmarkUpdatesController(interactor);
+                new BookmarkUpdatesInteractor(profileRepository, incidentCache,
+                        presenter);
+        BookmarkUpdatesController controller =
+                new BookmarkUpdatesController(interactor);
 
         return new BookmarkUpdatesView(controller, viewModel);
     }
@@ -197,74 +223,100 @@ public final class AppBuilder {
     // TTC Disruptions
     private TtcDisruptionsView createTtcDisruptionsView() {
         TtcDisruptionsViewModel viewModel = new TtcDisruptionsViewModel();
-        TtcDisruptionsPresenter presenter = new TtcDisruptionsPresenter(viewModel, ZoneId.systemDefault());
+        TtcDisruptionsPresenter presenter =
+                new TtcDisruptionsPresenter(viewModel, ZoneId.systemDefault());
         TtcDisruptionsInteractor interactor = new TtcDisruptionsInteractor(
-                incidentCache, profileRepository, new TtcAlertMatcher(), presenter
+                incidentCache, profileRepository, new TtcAlertMatcher(),
+                presenter
         );
-        TtcDisruptionsController controller = new TtcDisruptionsController(interactor);
+        TtcDisruptionsController controller =
+                new TtcDisruptionsController(interactor);
 
         return new TtcDisruptionsView(
-                controller, viewModel, refreshController, refreshViewModel, bookmarksController, bookmarksViewModel
+                controller, viewModel, refreshController, refreshViewModel,
+                bookmarksController, bookmarksViewModel
         );
     }
 
     /**
-     * Puts the bookmark list on the left and the selected bookmark's updates on the right.
+     * Puts the bookmark list on the left and the selected bookmark's updates
+     * on the right.
      */
-    private static JSplitPane createBookmarksTab(BookmarksView bookmarks, BookmarkUpdatesView updates) {
+    private static JSplitPane createBookmarksTab(BookmarksView bookmarks,
+                                                 BookmarkUpdatesView updates) {
         bookmarks.setPreferredSize(new Dimension(380, 400));
-        JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, bookmarks, updates);
+        JSplitPane split =
+                new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, bookmarks, updates);
         split.setResizeWeight(0.4);
         return split;
     }
 
     private RoadDashboardView createRoadDashboardView(JFrame window) {
-        // Share the app's profile, incident cache, and refresh objects with this tab.
+        // Share the app's profile, incident cache, and refresh objects with
+        // this tab.
         RoadDashboardViewModel viewModel = new RoadDashboardViewModel();
-        RoadDashboardPresenter presenter = new RoadDashboardPresenter(viewModel, ZoneId.systemDefault());
-        NearbyRoadRestrictionFilter filter = new NearbyRoadRestrictionFilter(incidentCache, profileRepository);
+        RoadDashboardPresenter presenter =
+                new RoadDashboardPresenter(viewModel, ZoneId.systemDefault());
+        NearbyRoadRestrictionFilter filter =
+                new NearbyRoadRestrictionFilter(incidentCache,
+                        profileRepository);
         RoadDashboardInteractor interactor = new RoadDashboardInteractor(
-                profileRepository, incidentCache, filter, new RoadRestrictionRanker(),
+                profileRepository, incidentCache, filter,
+                new RoadRestrictionRanker(),
                 Clock.systemUTC(), presenter);
 
-        return new RoadDashboardView(new RoadDashboardController(interactor), viewModel,
+        return new RoadDashboardView(new RoadDashboardController(interactor),
+                viewModel,
                 refreshController, refreshViewModel,
                 sourceRecordId -> interactor.findDisplayedMatch(sourceRecordId)
                         .ifPresentOrElse(
                                 match -> showRoadDetails(window, match),
                                 () -> JOptionPane.showMessageDialog(
-                                        window, "This road restriction is unavailable.")));
+                                        window,
+                                        "This road restriction is unavailable"
+                                                + ".")));
     }
 
-    private void showRoadDetails(JFrame window, NearbyRoadRestrictionMatch match) {
+    private void showRoadDetails(JFrame window,
+                                 NearbyRoadRestrictionMatch match) {
         // Create a fresh details screen for this selection. Reuse the app's
         // cache, profile repository, and existing Bookmarks controller.
-        RoadRestrictionDetailsViewModel viewModel = new RoadRestrictionDetailsViewModel();
+        RoadRestrictionDetailsViewModel viewModel =
+                new RoadRestrictionDetailsViewModel();
         RoadRestrictionDetailsPresenter presenter =
-                new RoadRestrictionDetailsPresenter(viewModel, ZoneId.systemDefault());
+                new RoadRestrictionDetailsPresenter(viewModel,
+                        ZoneId.systemDefault());
         RoadRestrictionDetailsInteractor interactor =
-                new RoadRestrictionDetailsInteractor(incidentCache, profileRepository, presenter);
+                new RoadRestrictionDetailsInteractor(incidentCache,
+                        profileRepository, presenter);
         RoadRestrictionDetailsController controller =
-                new RoadRestrictionDetailsController(interactor, bookmarksController);
+                new RoadRestrictionDetailsController(interactor,
+                        bookmarksController);
 
-        new RoadRestrictionDetailsView(controller, viewModel).showDialog(window, match);
+        new RoadRestrictionDetailsView(controller, viewModel).showDialog(window,
+                match);
     }
 
     /**
      * Builds the shared refresh slice: fetches run on one thread per source,
-     * and the refresh itself runs on a background thread so the window never freezes.
+     * and the refresh itself runs on a background thread so the window never
+     * freezes.
      */
-    private RefreshReportsController createRefreshController(List<IncidentFeed> feeds) {
+    private RefreshReportsController createRefreshController(
+            List<IncidentFeed> feeds) {
         RefreshReportsPresenter presenter =
-                new RefreshReportsPresenter(refreshViewModel, ZoneId.systemDefault());
+                new RefreshReportsPresenter(refreshViewModel,
+                        ZoneId.systemDefault());
         RefreshReportsInteractor interactor = new RefreshReportsInteractor(
                 feeds, incidentCache, new ReportChangeDetector(), presenter,
                 daemonPool("citywatch-fetch", Math.max(1, feeds.size())));
-        return new RefreshReportsController(interactor, daemonPool("citywatch-refresh", 1));
+        return new RefreshReportsController(interactor,
+                daemonPool("citywatch-refresh", 1));
     }
 
     /**
-     * A fixed thread pool whose threads do not keep the app running after the window closes.
+     * A fixed thread pool whose threads do not keep the app running after
+     * the window closes.
      */
     private static ExecutorService daemonPool(String name, int threads) {
         return Executors.newFixedThreadPool(threads, task -> {

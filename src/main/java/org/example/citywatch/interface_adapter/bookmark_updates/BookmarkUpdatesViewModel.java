@@ -9,12 +9,14 @@ import java.util.Optional;
 public class BookmarkUpdatesViewModel {
     public static final String UPDATES_PROPERTY = "updates";
     public static final String ERROR_PROPERTY = "error";
-    private final PropertyChangeSupport changes = new PropertyChangeSupport(this);
+    private final PropertyChangeSupport changes =
+            new PropertyChangeSupport(this);
     private Report report;
     private String error;
 
     /**
-     * Returns the report being shown, or empty before any bookmark has been opened.
+     * Returns the report being shown, or empty before any bookmark has been
+     * opened.
      */
     public Optional<Report> getReport() {
         return Optional.ofNullable(report);
@@ -42,7 +44,8 @@ public class BookmarkUpdatesViewModel {
     }
 
     /**
-     * Stops showing any report, e.g. after its bookmark is removed, then notifies listeners.
+     * Stops showing any report, e.g. after its bookmark is removed, then
+     * notifies listeners.
      */
     public void clear() {
         this.report = null;
@@ -74,8 +77,10 @@ public class BookmarkUpdatesViewModel {
         public final boolean hasUnread;
 
         public Report(String source, String sourceRecordId, String title,
-                      String listingText, List<String> detailLines, String summaryText,
-                      String message, List<UpdateItem> updates, boolean hasUnread) {
+                      String listingText, List<String> detailLines,
+                      String summaryText,
+                      String message, List<UpdateItem> updates,
+                      boolean hasUnread) {
             this.source = Objects.requireNonNull(source);
             this.sourceRecordId = Objects.requireNonNull(sourceRecordId);
             this.title = Objects.requireNonNull(title);

@@ -9,7 +9,8 @@ public class BookmarkUpdatesInputData {
         this(source, sourceRecordId, null);
     }
 
-    public BookmarkUpdatesInputData(String source, String sourceRecordId, String reviewUpdateId) {
+    public BookmarkUpdatesInputData(String source, String sourceRecordId,
+                                    String reviewUpdateId) {
         this.source = source;
         this.sourceRecordId = sourceRecordId;
         this.reviewedUpdateId = reviewUpdateId;

@@ -37,8 +37,7 @@ public final class IncidentPreferencesPresenter
     private static void onEventThread(Runnable action) {
         if (SwingUtilities.isEventDispatchThread()) {
             action.run();
-        }
-        else {
+        } else {
             SwingUtilities.invokeLater(action);
         }
     }

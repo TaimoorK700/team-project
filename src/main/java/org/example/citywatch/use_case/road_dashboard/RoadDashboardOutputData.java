@@ -9,6 +9,7 @@ public final class RoadDashboardOutputData {
     public enum State {
         NO_SAVED_LOCATIONS, REPORTS_NOT_LOADED, NO_MATCHES, RESULTS
     }
+
     public static final class LocationOption {
         public final String id;
         public final String label;
@@ -31,7 +32,8 @@ public final class RoadDashboardOutputData {
 
         RankedRow(String sourceRecordId, String title, Optional<String> street,
                   String matchedLocationLabel, double distanceMetres,
-                  Optional<Instant> sourceUpdatedAt, Optional<Instant> reportedAt,
+                  Optional<Instant> sourceUpdatedAt,
+                  Optional<Instant> reportedAt,
                   List<Period> periods) {
             this.sourceRecordId = sourceRecordId;
             this.title = title;
@@ -62,8 +64,11 @@ public final class RoadDashboardOutputData {
     public final List<RankedRow> ranked;
     public final Optional<Instant> lastRetrievedAt;
 
-    RoadDashboardOutputData(State state, Optional<String> selectedLocationId, Optional<String> selectedCategory,
-            List<LocationOption> locations, List<String> categories, List<RankedRow> ranked, Optional<Instant> lastRetrievedAt) {
+    RoadDashboardOutputData(State state, Optional<String> selectedLocationId,
+                            Optional<String> selectedCategory,
+                            List<LocationOption> locations,
+                            List<String> categories, List<RankedRow> ranked,
+                            Optional<Instant> lastRetrievedAt) {
         this.state = state;
         this.selectedLocationId = selectedLocationId;
         this.selectedCategory = selectedCategory;

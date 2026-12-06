@@ -17,9 +17,12 @@ public class BookmarkUpdatesController {
     }
 
     /**
-     * Marks updates reviewed up to and including updateId, the newest update the view showed.
+     * Marks updates reviewed up to and including updateId, the newest update
+     * the view showed.
      */
-    public void markReviewed(String source, String sourceRecordId, String updateId) {
-        interactor.markReviewed(new BookmarkUpdatesInputData(source, sourceRecordId, updateId));
+    public void markReviewed(String source, String sourceRecordId,
+                             String updateId) {
+        interactor.markReviewed(
+                new BookmarkUpdatesInputData(source, sourceRecordId, updateId));
     }
 }

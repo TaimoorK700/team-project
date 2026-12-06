@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-public class RefreshReportsPresenter implements RefreshReportsOutputBoundary{
+public class RefreshReportsPresenter implements RefreshReportsOutputBoundary {
     static final String ALL_REFRESHED = "Reports refreshed.";
     static final String SOME_FAILED = "Some reports could not be refreshed.";
     static final String ALL_FAILED = "Reports could not be refreshed.";
@@ -22,9 +22,11 @@ public class RefreshReportsPresenter implements RefreshReportsOutputBoundary{
     private final RefreshReportsViewModel viewModel;
     private final DateTimeFormatter timeFormat;
 
-    public RefreshReportsPresenter(RefreshReportsViewModel viewModel, ZoneId zone) {
+    public RefreshReportsPresenter(RefreshReportsViewModel viewModel,
+                                   ZoneId zone) {
         this.viewModel = Objects.requireNonNull(viewModel);
-        this.timeFormat = DateTimeFormatter.ofPattern("d MMM yyyy, h:mm a", Locale.ENGLISH).withZone(zone);
+        this.timeFormat = DateTimeFormatter.ofPattern("d MMM yyyy, h:mm a",
+                Locale.ENGLISH).withZone(zone);
     }
 
     @Override
@@ -48,15 +50,18 @@ public class RefreshReportsPresenter implements RefreshReportsOutputBoundary{
      */
     private SourceStatus toStatus(SourceResult result) {
         String name = sourceName(result.source);
-        String time = result.lastSuccessfulRetrieval.map(timeFormat::format).orElse("");
+        String time = result.lastSuccessfulRetrieval.map(timeFormat::format)
+                .orElse("");
         boolean refreshed = result.outcome == Outcome.REFRESHED;
 
         String text;
         if (refreshed) {
-            text = name + ": updated " + time + changesText(result.updatesRecorded);
+            text = name + ": updated " + time + changesText(
+                    result.updatesRecorded);
         } else {
             String reason = result.message.orElse("no details given");
-            String data = time.isEmpty() ? "No data yet." : "Showing data from " + time + ".";
+            String data = time.isEmpty() ? "No data yet." :
+                    "Showing data from " + time + ".";
             text = name + ": could not refresh (" + reason + "). " + data;
         }
         return new SourceStatus(result.source, refreshed, text, time);
@@ -99,7 +104,8 @@ public class RefreshReportsPresenter implements RefreshReportsOutputBoundary{
     }
 
     /**
-     * Runs the update on the Swing thread. If not on the EDT, queues the action.
+     * Runs the update on the Swing thread. If not on the EDT, queues the
+     * action.
      */
     private static void onEventThread(Runnable action) {
         if (SwingUtilities.isEventDispatchThread()) {

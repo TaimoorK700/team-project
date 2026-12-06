@@ -20,7 +20,8 @@ import java.util.Set;
 
 /**
  * Shows the TTC alerts that affect the user's route and station subscriptions.
- * Reads the latest saved TTC alerts from cache for the screen to open faster and works offline.
+ * Reads the latest saved TTC alerts from cache for the screen to open faster
+ * and works offline.
  */
 public class TtcDisruptionsInteractor implements TtcDisruptionsInputBoundary {
 
@@ -29,7 +30,10 @@ public class TtcDisruptionsInteractor implements TtcDisruptionsInputBoundary {
     private final TtcAlertMatcher matcher;
     private final TtcDisruptionsOutputBoundary output;
 
-    public TtcDisruptionsInteractor(IncidentCache cache, ProfileRepository profiles, TtcAlertMatcher matcher, TtcDisruptionsOutputBoundary output) {
+    public TtcDisruptionsInteractor(IncidentCache cache,
+                                    ProfileRepository profiles,
+                                    TtcAlertMatcher matcher,
+                                    TtcDisruptionsOutputBoundary output) {
         this.cache = cache;
         this.profiles = profiles;
         this.matcher = matcher;
@@ -40,16 +44,21 @@ public class TtcDisruptionsInteractor implements TtcDisruptionsInputBoundary {
     public void load() {
         TtcDisruptionsOutputData data;
         try {
-            Optional<IncidentSnapshot> snapshot = cache.getLatestSnapshot(IncidentSource.TTC);
-            List<Incident> alerts = snapshot.map(IncidentSnapshot::getIncidents).orElse(List.of());
-            Optional<Instant> retrievedAt = snapshot.map(IncidentSnapshot::getRetrievedAt);
+            Optional<IncidentSnapshot> snapshot =
+                    cache.getLatestSnapshot(IncidentSource.TTC);
+            List<Incident> alerts = snapshot.map(IncidentSnapshot::getIncidents)
+                    .orElse(List.of());
+            Optional<Instant> retrievedAt =
+                    snapshot.map(IncidentSnapshot::getRetrievedAt);
 
             Set<TransitSubscription> subscriptionSet = profiles.load()
                     .map(UserProfile::getTransitSubscriptions)
                     .orElse(Set.of());
 
-            TtcAlertMatcher.Result result = matcher.match(alerts, subscriptionSet);
-            data = toOutputData(retrievedAt, !subscriptionSet.isEmpty(), result);
+            TtcAlertMatcher.Result result =
+                    matcher.match(alerts, subscriptionSet);
+            data = toOutputData(retrievedAt, !subscriptionSet.isEmpty(),
+                    result);
         } catch (DataAccessException e) {
             output.presentError(e.getMessage());
             return;
@@ -57,22 +66,25 @@ public class TtcDisruptionsInteractor implements TtcDisruptionsInputBoundary {
         output.presentDisruptions(data);
     }
 
-    private static TtcDisruptionsOutputData toOutputData(Optional<Instant> retrievedAt, boolean hasSubscriptions,
-                                                         TtcAlertMatcher.Result result){
+    private static TtcDisruptionsOutputData toOutputData(
+            Optional<Instant> retrievedAt, boolean hasSubscriptions,
+            TtcAlertMatcher.Result result) {
         List<AlertRow> matchRows = new ArrayList<>();
-        for(TtcAlertMatcher.Match match : result.matches) {
+        for (TtcAlertMatcher.Match match : result.matches) {
             matchRows.add(toAlertRow(match.alert, match.affected));
         }
         List<AlertRow> advisoryRows = new ArrayList<>();
         for (Incident alert : result.generalAdvisories) {
             advisoryRows.add(toAlertRow(alert, Set.of()));
         }
-        return new TtcDisruptionsOutputData(retrievedAt, hasSubscriptions, matchRows, advisoryRows);
+        return new TtcDisruptionsOutputData(retrievedAt, hasSubscriptions,
+                matchRows, advisoryRows);
     }
 
-    private static AlertRow toAlertRow(Incident alert, Set<TransitSubscription> affected){
+    private static AlertRow toAlertRow(Incident alert,
+                                       Set<TransitSubscription> affected) {
         List<String> names = new ArrayList<>();
-        for (TransitSubscription subscription : affected){
+        for (TransitSubscription subscription : affected) {
             names.add(subscription.getDisplayName());
         }
         names.sort(null);
@@ -81,7 +93,8 @@ public class TtcDisruptionsInteractor implements TtcDisruptionsInputBoundary {
         for (EffectivePeriod period : alert.getEffectivePeriods()) {
             periods.add(new PeriodRow(period.getStart(), period.getEnd()));
         }
-        return new AlertRow(alert.getKey().getSourceRecordId(), alert.getTitle(), alert.getDescription(),
+        return new AlertRow(alert.getKey().getSourceRecordId(),
+                alert.getTitle(), alert.getDescription(),
                 names, periods, alert.getSourceUrl());
     }
 }

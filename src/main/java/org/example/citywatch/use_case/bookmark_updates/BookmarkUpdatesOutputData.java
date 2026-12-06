@@ -6,19 +6,21 @@ import java.util.Objects;
 import java.util.Optional;
 
 public class BookmarkUpdatesOutputData {
-    public enum Outcome {OPENED, MARKED_REVIEWED}
+    public enum Outcome { OPENED, MARKED_REVIEWED }
 
     public final Outcome outcome;
     public final String source;
     public final String sourceRecordId;
     public final Optional<Details> details;
-    //false when the report is missing from its source's latest complete snapshot
+    //false when the report is missing from its source's latest complete
+    // snapshot
     public final boolean listed;
     public final List<UpdateRow> updates;
     public final int unreadCount;
 
     public BookmarkUpdatesOutputData(Outcome outcome, String source,
-                                     String sourceRecordId, Optional<Details> details,
+                                     String sourceRecordId,
+                                     Optional<Details> details,
                                      boolean listed, List<UpdateRow> updates) {
         this.outcome = Objects.requireNonNull(outcome);
         this.source = Objects.requireNonNull(source);
@@ -26,7 +28,8 @@ public class BookmarkUpdatesOutputData {
         this.details = Objects.requireNonNull(details);
         this.listed = listed;
         this.updates = List.copyOf(updates);
-        this.unreadCount = (int) this.updates.stream().filter(u -> u.unread).count();
+        this.unreadCount =
+                (int) this.updates.stream().filter(u -> u.unread).count();
 
     }
 
@@ -43,9 +46,12 @@ public class BookmarkUpdatesOutputData {
         public final Optional<String> sourceUrl;
         public final Optional<Instant> reportedAt;
 
-        public Details(String title, Optional<String> description, Optional<String> street,
-                       Optional<String> category, Optional<String> severity, Optional<String> status,
-                       Optional<String> sourceUrl, Optional<Instant> reportedAt) {
+        public Details(String title, Optional<String> description,
+                       Optional<String> street,
+                       Optional<String> category, Optional<String> severity,
+                       Optional<String> status,
+                       Optional<String> sourceUrl,
+                       Optional<Instant> reportedAt) {
             this.title = Objects.requireNonNull(title);
             this.description = Objects.requireNonNull(description);
             this.street = Objects.requireNonNull(street);
@@ -79,14 +85,16 @@ public class BookmarkUpdatesOutputData {
     }
 
     /**
-     * One changed field; either value is empty when the source did not supply it.
+     * One changed field; either value is empty when the source did not
+     * supply it.
      */
     public static final class ChangeRow {
         public final String field;
         public final Optional<String> previousValue;
         public final Optional<String> newValue;
 
-        public ChangeRow(String field, Optional<String> previousValue, Optional<String> newValue) {
+        public ChangeRow(String field, Optional<String> previousValue,
+                         Optional<String> newValue) {
             this.field = Objects.requireNonNull(field);
             this.previousValue = Objects.requireNonNull(previousValue);
             this.newValue = Objects.requireNonNull(newValue);

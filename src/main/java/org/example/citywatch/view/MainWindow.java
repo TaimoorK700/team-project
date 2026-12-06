@@ -5,7 +5,9 @@ import javax.swing.JFrame;
 import javax.swing.JTabbedPane;
 import java.awt.Dimension;
 
-/** The application window; feature construction belongs in AppBuilder. */
+/**
+ * The application window; feature construction belongs in AppBuilder.
+ */
 public final class MainWindow extends JFrame {
     private final JTabbedPane navigation = new JTabbedPane();
 
@@ -16,7 +18,10 @@ public final class MainWindow extends JFrame {
         setContentPane(navigation);
     }
 
-    /** Registers a feature's existing view, retaining its state between tab changes. */
+    /**
+     * Registers a feature's existing view, retaining its state between tab
+     * changes.
+     */
     public void addView(String title, JComponent view) {
         navigation.addTab(title, view);
     }

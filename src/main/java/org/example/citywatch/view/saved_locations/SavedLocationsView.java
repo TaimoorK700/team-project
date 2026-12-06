@@ -29,17 +29,20 @@ import java.util.concurrent.ExecutionException;
 import java.util.function.Consumer;
 
 public final class SavedLocationsView extends JPanel {
-    private static final CoveragePreset DEFAULT_COVERAGE = CoveragePreset.NEIGHBORHOOD;
+    private static final CoveragePreset DEFAULT_COVERAGE =
+            CoveragePreset.NEIGHBORHOOD;
     private final SavedLocationsController controller;
     private final SavedLocationsViewModel viewModel;
 
-    private final DefaultListModel<LocationData> listModel = new DefaultListModel<>();
+    private final DefaultListModel<LocationData> listModel =
+            new DefaultListModel<>();
     private final JList<LocationData> locations = new JList<>(listModel);
 
     private final JTextField labelField = new JTextField(18);
 
     private final JTextField addressField = new JTextField(18);
-    private final JComboBox<CoveragePreset> coverageDropdown = new JComboBox<>(CoveragePreset.values());
+    private final JComboBox<CoveragePreset> coverageDropdown =
+            new JComboBox<>(CoveragePreset.values());
 
 
     private final JButton addButton = new JButton("Add");
@@ -69,11 +72,15 @@ public final class SavedLocationsView extends JPanel {
             JLabel label = (JLabel) renderer.getListCellRendererComponent(
                     list, value, index, selected, focused);
             label.putClientProperty("html.disable", Boolean.TRUE);
-            String address = value.address.isBlank() ? "Address unavailable" : value.address;
-            CoveragePreset coverage = CoveragePreset.fromRadius(value.radiusMetres);
-            String coverageLabel = coverage == null ? "Custom coverage" : coverage.label;
+            String address = value.address.isBlank() ? "Address unavailable" :
+                    value.address;
+            CoveragePreset coverage =
+                    CoveragePreset.fromRadius(value.radiusMetres);
+            String coverageLabel =
+                    coverage == null ? "Custom coverage" : coverage.label;
 
-            label.setText(value.label + " | " + address + " | " + coverageLabel);
+            label.setText(
+                    value.label + " | " + address + " | " + coverageLabel);
             return label;
         });
 
@@ -120,7 +127,8 @@ public final class SavedLocationsView extends JPanel {
                 if (selected != null) {
                     labelField.setText(selected.label);
                     addressField.setText(selected.address);
-                    coverageDropdown.setSelectedItem(CoveragePreset.fromRadius(selected.radiusMetres));
+                    coverageDropdown.setSelectedItem(
+                            CoveragePreset.fromRadius(selected.radiusMetres));
                 }
                 updateControls();
             }
@@ -165,17 +173,18 @@ public final class SavedLocationsView extends JPanel {
 
         String label = labelField.getText();
         String address = addressField.getText();
-        CoveragePreset coverage = (CoveragePreset) coverageDropdown.getSelectedItem();
-        double radiusMetres = editing ? selected.radiusMetres : DEFAULT_COVERAGE.radiusMetres;
+        CoveragePreset coverage =
+                (CoveragePreset) coverageDropdown.getSelectedItem();
+        double radiusMetres =
+                editing ? selected.radiusMetres : DEFAULT_COVERAGE.radiusMetres;
         if (coverage != null) {
-          radiusMetres = coverage.radiusMetres;
+            radiusMetres = coverage.radiusMetres;
         }
         String radius = Double.toString(radiusMetres);
         Consumer<Match> submit = match -> {
             if (editing) {
                 controller.edit(selected.id, label, address, radius, match);
-            }
-            else {
+            } else {
                 controller.add(label, address, radius, match);
             }
         };
@@ -191,7 +200,8 @@ public final class SavedLocationsView extends JPanel {
 
         Match selected = (Match) JOptionPane.showInputDialog(
                 this, "Select the address to save.", "Choose an address",
-                JOptionPane.QUESTION_MESSAGE, null, choices.toArray(), choices.get(0));
+                JOptionPane.QUESTION_MESSAGE, null, choices.toArray(),
+                choices.get(0));
 
         if (selected != null) {
             runAsync(() -> submit.accept(selected));
@@ -220,7 +230,8 @@ public final class SavedLocationsView extends JPanel {
     }
 
     private void runAsync(Runnable action) {
-        runAsync(action, () -> { });
+        runAsync(action, () -> {
+        });
     }
 
     private void runAsync(Runnable action, Runnable afterSuccess) {
@@ -242,18 +253,15 @@ public final class SavedLocationsView extends JPanel {
             protected void done() {
                 try {
                     get();
-                }
-                catch (InterruptedException exception) {
+                } catch (InterruptedException exception) {
                     Thread.currentThread().interrupt();
                     viewModel.showError("Operation interrupted. Please retry.");
                     return;
-                }
-                catch (ExecutionException exception) {
+                } catch (ExecutionException exception) {
                     viewModel.showError("Unexpected failure. Reload and retry: "
                             + exception.getCause().getMessage());
                     return;
-                }
-                finally {
+                } finally {
                     busy = false;
                     updateControls();
                 }
@@ -271,7 +279,8 @@ public final class SavedLocationsView extends JPanel {
         private final String distanceLabel;
         private final double radiusMetres;
 
-        CoveragePreset(String label, String distanceLabel, double radiusMetres) {
+        CoveragePreset(String label, String distanceLabel,
+                       double radiusMetres) {
             this.label = label;
             this.distanceLabel = distanceLabel;
             this.radiusMetres = radiusMetres;

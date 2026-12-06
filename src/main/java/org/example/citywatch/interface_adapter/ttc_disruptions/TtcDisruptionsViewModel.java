@@ -12,7 +12,8 @@ public class TtcDisruptionsViewModel {
     public static final String DISRUPTIONS_PROPERTY = "disruptions";
     public static final String ERROR_PROPERTY = "error";
 
-    private final PropertyChangeSupport changes = new PropertyChangeSupport(this);
+    private final PropertyChangeSupport changes =
+            new PropertyChangeSupport(this);
     private List<AlertItem> matches = List.of();
     private List<AlertItem> advisories = List.of();
     private String statusText = "";
@@ -23,25 +24,27 @@ public class TtcDisruptionsViewModel {
         return matches;
     }
 
-    public List<AlertItem> getAdvisories(){
+    public List<AlertItem> getAdvisories() {
         return advisories;
     }
 
-    public String getStatusText(){
+    public String getStatusText() {
         return statusText;
     }
 
-    public String getEmptyText(){
+    public String getEmptyText() {
         return emptyText;
     }
 
-    public String getError(){
+    public String getError() {
         return error;
     }
 
-    public void showDisruptions(List<AlertItem> matches, List<AlertItem> advisories, String statusText, String emptyText) {
+    public void showDisruptions(List<AlertItem> matches,
+                                List<AlertItem> advisories, String statusText,
+                                String emptyText) {
         this.matches = List.copyOf(matches);
-        this.advisories =List.copyOf( advisories);
+        this.advisories = List.copyOf(advisories);
         this.statusText = statusText;
         this.emptyText = emptyText;
         this.error = "";
@@ -70,7 +73,9 @@ public class TtcDisruptionsViewModel {
         public final String timeText;
         public final String sourceUrl;
 
-        public AlertItem(String alertId, String label, String title, String description, String affectedText, String timeText, String sourceUrl) {
+        public AlertItem(String alertId, String label, String title,
+                         String description, String affectedText,
+                         String timeText, String sourceUrl) {
             this.alertId = alertId;
             this.label = label;
             this.title = title;

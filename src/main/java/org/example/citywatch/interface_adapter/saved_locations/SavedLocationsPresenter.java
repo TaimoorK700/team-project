@@ -7,7 +7,8 @@ import org.example.citywatch.use_case.saved_locations.SavedLocationsOutputData;
 import javax.swing.SwingUtilities;
 import java.util.List;
 
-public final class SavedLocationsPresenter implements SavedLocationsOutputBoundary {
+public final class SavedLocationsPresenter
+        implements SavedLocationsOutputBoundary {
     private final SavedLocationsViewModel viewModel;
 
     public SavedLocationsPresenter(SavedLocationsViewModel viewModel) {
@@ -32,8 +33,7 @@ public final class SavedLocationsPresenter implements SavedLocationsOutputBounda
     private static void onEventThread(Runnable action) {
         if (SwingUtilities.isEventDispatchThread()) {
             action.run();
-        }
-        else {
+        } else {
             SwingUtilities.invokeLater(action);
         }
     }

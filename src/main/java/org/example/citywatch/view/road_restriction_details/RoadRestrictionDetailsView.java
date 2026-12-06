@@ -27,8 +27,9 @@ public final class RoadRestrictionDetailsView extends JPanel {
     private boolean busy;
     private boolean bookmarkAttempted;
 
-    public RoadRestrictionDetailsView(RoadRestrictionDetailsController controller,
-                                      RoadRestrictionDetailsViewModel viewModel) {
+    public RoadRestrictionDetailsView(
+            RoadRestrictionDetailsController controller,
+            RoadRestrictionDetailsViewModel viewModel) {
         super(new BorderLayout(8, 8));
         this.controller = controller;
         this.viewModel = viewModel;
@@ -45,7 +46,8 @@ public final class RoadRestrictionDetailsView extends JPanel {
         footer.add(bookmarkButton, BorderLayout.EAST);
         add(footer, BorderLayout.SOUTH);
 
-        // Send the selected match to the controller and listen for the updated screen state.
+        // Send the selected match to the controller and listen for the
+        // updated screen state.
         bookmarkButton.addActionListener(event -> {
             bookmarkAttempted = true;
             runAsync(() -> controller.bookmark(selected), "Saving bookmark...");
@@ -84,8 +86,10 @@ public final class RoadRestrictionDetailsView extends JPanel {
     }
 
     private void updateButton() {
-        // Disable repeat clicks while saving and mark reports that are already saved.
-        bookmarkButton.setText(viewModel.isBookmarked() ? "Bookmarked" : "Bookmark");
+        // Disable repeat clicks while saving and mark reports that are
+        // already saved.
+        bookmarkButton.setText(
+                viewModel.isBookmarked() ? "Bookmarked" : "Bookmark");
         bookmarkButton.setEnabled(selected != null && viewModel.hasDetails()
                 && !viewModel.isBookmarked() && !busy);
     }
@@ -111,7 +115,8 @@ public final class RoadRestrictionDetailsView extends JPanel {
                     Thread.currentThread().interrupt();
                     status.setText("Operation interrupted.");
                 } catch (ExecutionException exception) {
-                    status.setText("Could not complete the request. Try again.");
+                    status.setText(
+                            "Could not complete the request. Try again.");
                 } finally {
                     busy = false;
                     updateButton();

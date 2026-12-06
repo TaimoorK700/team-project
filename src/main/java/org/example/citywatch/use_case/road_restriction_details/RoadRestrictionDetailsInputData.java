@@ -10,13 +10,15 @@ public final class RoadRestrictionDetailsInputData {
     public final SavedLocation matchedLocation;
     public final double distanceMetres;
 
-    public RoadRestrictionDetailsInputData(IncidentKey key, SavedLocation matchedLocation,
+    public RoadRestrictionDetailsInputData(IncidentKey key,
+                                           SavedLocation matchedLocation,
                                            double distanceMetres) {
         this.key = Objects.requireNonNull(key);
         this.matchedLocation = Objects.requireNonNull(matchedLocation);
 
         if (!Double.isFinite(distanceMetres) || distanceMetres < 0) {
-            throw new IllegalArgumentException("Distance must be finite and non-negative.");
+            throw new IllegalArgumentException(
+                    "Distance must be finite and non-negative.");
         }
         this.distanceMetres = distanceMetres;
     }

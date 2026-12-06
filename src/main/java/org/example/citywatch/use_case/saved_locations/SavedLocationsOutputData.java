@@ -6,7 +6,7 @@ public final class SavedLocationsOutputData {
     public final List<LocationData> locations;
 
     public SavedLocationsOutputData(List<LocationData> locations) {
-       this.locations = List.copyOf(locations);
+        this.locations = List.copyOf(locations);
     }
 
     public static final class LocationData {
@@ -15,7 +15,8 @@ public final class SavedLocationsOutputData {
         public final String address;
         public final double radiusMetres;
 
-        LocationData(String id, String label, String address, double radiusMetres) {
+        LocationData(String id, String label, String address,
+                     double radiusMetres) {
             this.id = id;
             this.label = label;
             this.address = address;

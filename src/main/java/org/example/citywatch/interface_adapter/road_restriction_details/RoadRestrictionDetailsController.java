@@ -10,8 +10,9 @@ public final class RoadRestrictionDetailsController {
     private final RoadRestrictionDetailsInputBoundary interactor;
     private final BookmarksController bookmarks;
 
-    public RoadRestrictionDetailsController(RoadRestrictionDetailsInputBoundary interactor,
-                                            BookmarksController bookmarks) {
+    public RoadRestrictionDetailsController(
+            RoadRestrictionDetailsInputBoundary interactor,
+            BookmarksController bookmarks) {
         this.interactor = interactor;
         this.bookmarks = bookmarks;
     }
@@ -19,15 +20,18 @@ public final class RoadRestrictionDetailsController {
     public void open(NearbyRoadRestrictionMatch match) {
         // Keep the dashboard's original key, location, and distance together.
         interactor.open(new RoadRestrictionDetailsInputData(
-                match.getIncident().getKey(), match.getMatchedLocation(), match.getDistanceMetres()));
+                match.getIncident().getKey(), match.getMatchedLocation(),
+                match.getDistanceMetres()));
     }
 
     public void bookmark(NearbyRoadRestrictionMatch match) {
-        // The shared bookmark flow saves the report and updates the Bookmarks tab.
+        // The shared bookmark flow saves the report and updates the
+        // Bookmarks tab.
         IncidentKey key = match.getIncident().getKey();
         bookmarks.add(key.getSource().name(), key.getSourceRecordId());
 
-        // Read the profile again so the button reflects what was actually saved.
+        // Read the profile again so the button reflects what was actually
+        // saved.
         open(match);
     }
 }

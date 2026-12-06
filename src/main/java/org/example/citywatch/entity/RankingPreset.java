@@ -3,7 +3,8 @@ package org.example.citywatch.entity;
 public enum RankingPreset {
     RECOMMENDED(
             "Recommended",
-            "Balance distance, recency, preferred types, and reported severity.",
+            "Balance distance, recency, preferred types, and reported "
+                    + "severity.",
             UserPreferences.defaults().getRankingWeights()),
 
     NEARBY_FIRST(
@@ -44,11 +45,11 @@ public enum RankingPreset {
     public boolean matches(RankingWeights candidate) {
         return Double.compare(
                 weights.getProximity(), candidate.getProximity()) == 0
-            && Double.compare(
-                    weights.getRecency(), candidate.getRecency()) == 0
-            && Double.compare(
-                    weights.getCategory(), candidate.getCategory()) == 0
-            && Double.compare(
-                    weights.getSeverity(), candidate.getSeverity()) == 0;
+                && Double.compare(
+                weights.getRecency(), candidate.getRecency()) == 0
+                && Double.compare(
+                weights.getCategory(), candidate.getCategory()) == 0
+                && Double.compare(
+                weights.getSeverity(), candidate.getSeverity()) == 0;
     }
 }

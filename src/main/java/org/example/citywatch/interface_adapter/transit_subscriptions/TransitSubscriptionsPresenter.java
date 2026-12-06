@@ -13,10 +13,12 @@ import java.util.Objects;
 /**
  * Turns interactor results into text for the TTC subscriptions screen.
  */
-public final class TransitSubscriptionsPresenter implements TransitSubscriptionsOutputBoundary {
+public final class TransitSubscriptionsPresenter
+        implements TransitSubscriptionsOutputBoundary {
     private final TransitSubscriptionsViewModel viewModel;
 
-    public TransitSubscriptionsPresenter(TransitSubscriptionsViewModel viewModel) {
+    public TransitSubscriptionsPresenter(
+            TransitSubscriptionsViewModel viewModel) {
         this.viewModel = Objects.requireNonNull(viewModel);
     }
 
@@ -25,7 +27,9 @@ public final class TransitSubscriptionsPresenter implements TransitSubscriptions
         List<ServiceItem> subscriptions = toItems(data.subscriptions);
         List<ServiceItem> available = toItems(data.available);
         String message = messageFor(data.outcome);
-        onEventThread(() -> viewModel.showSubscriptions(subscriptions, available, message));
+        onEventThread(
+                () -> viewModel.showSubscriptions(subscriptions, available,
+                        message));
     }
 
     @Override
@@ -35,7 +39,9 @@ public final class TransitSubscriptionsPresenter implements TransitSubscriptions
 
     // ---------- helpers ----------
 
-    /** Formats each row with a "Route: " or "Station: " label. */
+    /**
+     * Formats each row with a "Route: " or "Station: " label.
+     */
     private static List<ServiceItem> toItems(List<ServiceRow> rows) {
         List<ServiceItem> items = new ArrayList<>();
         for (ServiceRow row : rows) {
@@ -44,7 +50,9 @@ public final class TransitSubscriptionsPresenter implements TransitSubscriptions
         return items;
     }
 
-    /** e.g. "Route: 29 Dufferin" or "Station: Finch West Station". */
+    /**
+     * e.g. "Route: 29 Dufferin" or "Station: Finch West Station".
+     */
     private static String labelFor(ServiceRow row) {
         if (TransitSubscriptionsOutputData.ROUTE.equals(row.type)) {
             return "Route: " + row.displayName;
@@ -52,8 +60,11 @@ public final class TransitSubscriptionsPresenter implements TransitSubscriptions
         return "Station: " + row.displayName;
     }
 
-    /** Chooses the feedback message shown after an action. */
-    private static String messageFor(TransitSubscriptionsOutputData.Outcome outcome) {
+    /**
+     * Chooses the feedback message shown after an action.
+     */
+    private static String messageFor(
+            TransitSubscriptionsOutputData.Outcome outcome) {
         switch (outcome) {
             case ADDED:
                 return "Subscription added.";
@@ -67,7 +78,9 @@ public final class TransitSubscriptionsPresenter implements TransitSubscriptions
         }
     }
 
-    /** Runs the update on the Swing thread. If not on that thread, queues it. */
+    /**
+     * Runs the update on the Swing thread. If not on that thread, queues it.
+     */
     private static void onEventThread(Runnable action) {
         if (SwingUtilities.isEventDispatchThread()) {
             action.run();

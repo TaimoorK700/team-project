@@ -21,7 +21,8 @@ public final class IncidentPreferencesInputData {
             String recencyWeight,
             String categoryWeight,
             String severityWeight) {
-        this.specificCategories = specificCategories == null ? null : specificCategories.map(Set::copyOf);
+        this.specificCategories = specificCategories == null ? null :
+                specificCategories.map(Set::copyOf);
         this.maximumAge = maximumAge;
         this.includeUnknownTimes = includeUnknownTimes;
         this.proximityWeight = proximityWeight;

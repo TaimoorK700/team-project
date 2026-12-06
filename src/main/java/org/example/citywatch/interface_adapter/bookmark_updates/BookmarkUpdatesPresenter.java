@@ -17,7 +17,8 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 
-public final class BookmarkUpdatesPresenter implements BookmarkUpdatesOutputBoundary {
+public final class BookmarkUpdatesPresenter
+        implements BookmarkUpdatesOutputBoundary {
     static final String NO_LONGER_LISTED = "No longer listed by source";
     static final String DETAILS_UNAVAILABLE = "Details unavailable";
     static final String NO_UPDATES = "No recorded updates yet.";
@@ -30,11 +31,13 @@ public final class BookmarkUpdatesPresenter implements BookmarkUpdatesOutputBoun
 
     /**
      * @param viewModel the view model to update
-     * @param zone the time zone used to show times
+     * @param zone      the time zone used to show times
      */
-    public BookmarkUpdatesPresenter(BookmarkUpdatesViewModel viewModel, ZoneId zone) {
+    public BookmarkUpdatesPresenter(BookmarkUpdatesViewModel viewModel,
+                                    ZoneId zone) {
         this.viewModel = Objects.requireNonNull(viewModel);
-        this.timeFormat = DateTimeFormatter.ofPattern("d MMM yyyy, h:mm a", Locale.ENGLISH)
+        this.timeFormat = DateTimeFormatter.ofPattern("d MMM yyyy, h:mm a",
+                        Locale.ENGLISH)
                 .withZone(zone);
     }
 
@@ -46,8 +49,10 @@ public final class BookmarkUpdatesPresenter implements BookmarkUpdatesOutputBoun
         }
 
         String title = data.details.map(d -> d.title)
-                .orElse(sourceName(data.source) + " report " + data.sourceRecordId);
-        String message = data.outcome == BookmarkUpdatesOutputData.Outcome.MARKED_REVIEWED
+                .orElse(sourceName(data.source) + " report "
+                        + data.sourceRecordId);
+        String message = data.outcome
+                == BookmarkUpdatesOutputData.Outcome.MARKED_REVIEWED
                 ? MARKED_REVIEWED : "";
 
         Report report = new Report(data.source, data.sourceRecordId, title,
@@ -70,12 +75,14 @@ public final class BookmarkUpdatesPresenter implements BookmarkUpdatesOutputBoun
                     + change.previousValue.orElse(NO_VALUE) + " → "
                     + change.newValue.orElse(NO_VALUE));
         }
-        return new UpdateItem(row.id, kindText(row.kind), timeFormat.format(row.observedAt),
+        return new UpdateItem(row.id, kindText(row.kind),
+                timeFormat.format(row.observedAt),
                 row.unread, lines);
     }
 
     /**
-     * Labels a report the cache does not know, or one its source no longer lists.
+     * Labels a report the cache does not know, or one its source no longer
+     * lists.
      */
     private static String listingText(BookmarkUpdatesOutputData data) {
         if (data.details.isEmpty()) {
@@ -98,7 +105,8 @@ public final class BookmarkUpdatesPresenter implements BookmarkUpdatesOutputBoun
         d.category.ifPresent(v -> lines.add("Category: " + v));
         d.severity.ifPresent(v -> lines.add("Severity: " + v));
         d.status.ifPresent(v -> lines.add("Status: " + v));
-        d.reportedAt.ifPresent(v -> lines.add("Reported: " + timeFormat.format(v)));
+        d.reportedAt.ifPresent(
+                v -> lines.add("Reported: " + timeFormat.format(v)));
         d.sourceUrl.ifPresent(v -> lines.add("Source link: " + v));
         return lines;
     }
@@ -110,7 +118,8 @@ public final class BookmarkUpdatesPresenter implements BookmarkUpdatesOutputBoun
         if (data.unreadCount == 0) {
             return NO_UNREAD;
         }
-        return data.unreadCount == 1 ? "1 unread update." : data.unreadCount + " unread updates.";
+        return data.unreadCount == 1 ? "1 unread update." :
+                data.unreadCount + " unread updates.";
     }
 
     private static String kindText(String kind) {
@@ -170,7 +179,8 @@ public final class BookmarkUpdatesPresenter implements BookmarkUpdatesOutputBoun
     }
 
     /**
-     * Runs the update on the Swing thread. If not on the EDT, queues the action.
+     * Runs the update on the Swing thread. If not on the EDT, queues the
+     * action.
      */
     private static void onEventThread(Runnable action) {
         if (SwingUtilities.isEventDispatchThread()) {

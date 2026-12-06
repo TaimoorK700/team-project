@@ -8,7 +8,8 @@ import java.util.Optional;
 
 public class RefreshReportsViewModel {
     public static final String REFRESH_PROPERTY = "refresh";
-    private final PropertyChangeSupport changes = new PropertyChangeSupport(this);
+    private final PropertyChangeSupport changes =
+            new PropertyChangeSupport(this);
     private List<SourceStatus> statuses = List.of();
     private String summary = "";
 
@@ -17,7 +18,8 @@ public class RefreshReportsViewModel {
     }
 
     public Optional<SourceStatus> getStatus(String source) {
-        return statuses.stream().filter(s -> s.source.equals(source)).findFirst();
+        return statuses.stream().filter(s -> s.source.equals(source))
+                .findFirst();
     }
 
     public String getSummary() {

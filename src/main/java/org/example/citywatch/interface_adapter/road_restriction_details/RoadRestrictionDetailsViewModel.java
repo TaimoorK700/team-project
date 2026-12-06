@@ -6,7 +6,8 @@ import java.beans.PropertyChangeSupport;
 public final class RoadRestrictionDetailsViewModel {
     public static final String DETAILS_PROPERTY = "roadRestrictionDetails";
 
-    private final PropertyChangeSupport changes = new PropertyChangeSupport(this);
+    private final PropertyChangeSupport changes =
+            new PropertyChangeSupport(this);
     private String details = "";
     private String error = "";
     private boolean bookmarked;

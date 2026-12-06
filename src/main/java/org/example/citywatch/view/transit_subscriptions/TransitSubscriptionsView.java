@@ -34,20 +34,26 @@ public final class TransitSubscriptionsView extends JPanel {
 
     // Left side: search box & catalog list
     private final JTextField searchField = new JTextField();
-    private final DefaultListModel<ServiceItem> availableModel = new DefaultListModel<>();
-    private final JList<ServiceItem> availableList = new JList<>(availableModel);
+    private final DefaultListModel<ServiceItem> availableModel =
+            new DefaultListModel<>();
+    private final JList<ServiceItem> availableList =
+            new JList<>(availableModel);
     private final JButton followButton = new JButton("Follow");
 
     // Right side: the user's subscriptions
-    private final DefaultListModel<ServiceItem> subscriptionModel = new DefaultListModel<>();
-    private final JList<ServiceItem> subscriptionList = new JList<>(subscriptionModel);
+    private final DefaultListModel<ServiceItem> subscriptionModel =
+            new DefaultListModel<>();
+    private final JList<ServiceItem> subscriptionList =
+            new JList<>(subscriptionModel);
     private final JButton unfollowButton = new JButton("Unfollow");
 
     // Bottom: feedback and errors
     private final JLabel messageLabel = new JLabel(" ");
     private final JTextArea errorArea = new JTextArea(2, 40);
 
-    private boolean busy;   // true while a background action is running, so buttons can't be pressed until it finishes
+    private boolean busy;
+            // true while a background action is running, so buttons can't be
+    // pressed until it finishes
 
     public TransitSubscriptionsView(TransitSubscriptionsController controller,
                                     TransitSubscriptionsViewModel viewModel) {
@@ -118,13 +124,15 @@ public final class TransitSubscriptionsView extends JPanel {
         followButton.addActionListener(event -> {
             ServiceItem selected = availableList.getSelectedValue();
             if (selected != null) {
-                runAsync(() -> controller.add(selected.type, selected.serviceId));
+                runAsync(() -> controller.add(selected.type,
+                        selected.serviceId));
             }
         });
         unfollowButton.addActionListener(event -> {
             ServiceItem selected = subscriptionList.getSelectedValue();
             if (selected != null) {
-                runAsync(() -> controller.remove(selected.type, selected.serviceId));
+                runAsync(() -> controller.remove(selected.type,
+                        selected.serviceId));
             }
         });
 
@@ -133,13 +141,15 @@ public final class TransitSubscriptionsView extends JPanel {
 
         // Redraw when the view model changes
         viewModel.addPropertyChangeListener(event -> {
-            if (TransitSubscriptionsViewModel.SUBSCRIPTIONS_PROPERTY.equals(event.getPropertyName())) {
+            if (TransitSubscriptionsViewModel.SUBSCRIPTIONS_PROPERTY.equals(
+                    event.getPropertyName())) {
                 showAvailable();
                 subscriptionModel.clear();
                 for (ServiceItem item : viewModel.getSubscriptions()) {
                     subscriptionModel.addElement(item);
                 }
-                messageLabel.setText(viewModel.getMessage().isEmpty() ? " " : viewModel.getMessage());
+                messageLabel.setText(viewModel.getMessage().isEmpty() ? " " :
+                        viewModel.getMessage());
             }
             errorArea.setText(viewModel.getError());
             updateControls();
@@ -148,12 +158,18 @@ public final class TransitSubscriptionsView extends JPanel {
         updateControls();
     }
 
-    /** Asks for the catalog and saved subscriptions. Call once when the app starts. */
+    /**
+     * Asks for the catalog and saved subscriptions. Call once when the app
+     * starts.
+     */
     public void loadSubscriptions() {
         runAsync(controller::load);
     }
 
-    /** Fills the left list with catalog items whose label contains the search text (ignoring case). */
+    /**
+     * Fills the left list with catalog items whose label contains the search
+     * text (ignoring case).
+     */
     private void showAvailable() {
         String query = searchField.getText().trim().toLowerCase(Locale.ROOT);
         availableModel.clear();
@@ -164,13 +180,20 @@ public final class TransitSubscriptionsView extends JPanel {
         }
     }
 
-    /** Buttons only work when something is selected and nothing else is running. */
+    /**
+     * Buttons only work when something is selected and nothing else is running.
+     */
     private void updateControls() {
-        followButton.setEnabled(!busy && availableList.getSelectedValue() != null);
-        unfollowButton.setEnabled(!busy && subscriptionList.getSelectedValue() != null);
+        followButton.setEnabled(
+                !busy && availableList.getSelectedValue() != null);
+        unfollowButton.setEnabled(
+                !busy && subscriptionList.getSelectedValue() != null);
     }
 
-    /** Runs the action off the Swing thread so the window doesn't freeze while files are read or saved. */
+    /**
+     * Runs the action off the Swing thread so the window doesn't freeze
+     * while files are read or saved.
+     */
     private void runAsync(Runnable action) {
         if (busy) {
             return;

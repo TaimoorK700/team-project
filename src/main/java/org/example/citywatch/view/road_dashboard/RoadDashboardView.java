@@ -46,7 +46,8 @@ public final class RoadDashboardView extends JPanel {
     private boolean reloadPending;
     private boolean refreshing;
 
-    public RoadDashboardView(RoadDashboardController controller, RoadDashboardViewModel viewModel,
+    public RoadDashboardView(RoadDashboardController controller,
+                             RoadDashboardViewModel viewModel,
                              RefreshReportsController refreshController,
                              RefreshReportsViewModel refreshViewModel,
                              Consumer<String> onOpen) {
@@ -70,11 +71,14 @@ public final class RoadDashboardView extends JPanel {
         controls.add(openButton);
         add(controls, BorderLayout.NORTH);
 
-        // Show the presenter's row text and allow one report to be selected at a time.
+        // Show the presenter's row text and allow one report to be selected
+        // at a time.
         reports.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         DefaultListCellRenderer renderer = new DefaultListCellRenderer();
         reports.setCellRenderer((list, row, index, selected, focus) -> {
-            Component cell = renderer.getListCellRendererComponent(list, "", index, selected, focus);
+            Component cell =
+                    renderer.getListCellRendererComponent(list, "", index,
+                            selected, focus);
             JLabel label = (JLabel) cell;
             label.putClientProperty("html.disable", Boolean.TRUE);
             label.setText(row == null ? "" : row.text);
@@ -87,7 +91,8 @@ public final class RoadDashboardView extends JPanel {
         messages.add(refreshStatus, BorderLayout.SOUTH);
         add(messages, BorderLayout.SOUTH);
 
-        // Filter changes reload the dashboard. Open details forwards the original match.
+        // Filter changes reload the dashboard. Open details forwards the
+        // original match.
         locations.addActionListener(event -> filterChanged());
         categories.addActionListener(event -> filterChanged());
         reports.addListSelectionListener(event -> updateControls());
@@ -99,20 +104,24 @@ public final class RoadDashboardView extends JPanel {
         });
         refreshButton.addActionListener(event -> startRefresh());
 
-        // A shared refresh can finish even if it was started from another feature.
+        // A shared refresh can finish even if it was started from another
+        // feature.
         viewModel.addPropertyChangeListener(event -> render());
         refreshViewModel.addPropertyChangeListener(event -> {
-            if (RefreshReportsViewModel.REFRESH_PROPERTY.equals(event.getPropertyName())) {
+            if (RefreshReportsViewModel.REFRESH_PROPERTY.equals(
+                    event.getPropertyName())) {
                 refreshing = false;
                 updateRefreshStatus();
                 loadDashboard();
             }
         });
 
-        // Re-read the profile when this tab becomes visible so changes made in the
+        // Re-read the profile when this tab becomes visible so changes made
+        // in the
         // Saved Locations or Incident Preferences tab take effect here too.
         addHierarchyListener(event -> {
-            if ((event.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0 && isShowing()) {
+            if ((event.getChangeFlags() & HierarchyEvent.SHOWING_CHANGED) != 0
+                    && isShowing()) {
                 loadDashboard();
             }
         });
@@ -126,7 +135,8 @@ public final class RoadDashboardView extends JPanel {
     }
 
     public void loadDashboard() {
-        // Keep file reads off Swing's event thread. If a refresh finishes during
+        // Keep file reads off Swing's event thread. If a refresh finishes
+        // during
         // a load, schedule one more read when the current request finishes.
         if (loading) {
             reloadPending = true;
@@ -183,7 +193,8 @@ public final class RoadDashboardView extends JPanel {
                 categories.removeAllItems();
                 categories.addItem(Choice.all("All types"));
                 page.categories.forEach(category ->
-                        categories.addItem(new Choice(Optional.of(category), categoryLabel(category))));
+                        categories.addItem(new Choice(Optional.of(category),
+                                categoryLabel(category))));
                 select(categories, page.selectedCategory);
             } finally {
                 rendering = false;
@@ -199,7 +210,8 @@ public final class RoadDashboardView extends JPanel {
     }
 
     private void startRefresh() {
-        // The shared controller runs live requests in the background and rejects overlaps.
+        // The shared controller runs live requests in the background and
+        // rejects overlaps.
         if (refreshController.refresh()) {
             refreshing = true;
             updateRefreshStatus();
@@ -217,18 +229,23 @@ public final class RoadDashboardView extends JPanel {
         String cachedTime = page == null ? "" : page.lastRetrievedText;
         String text = refreshViewModel.getStatus("TORONTO_ROAD")
                 .map(status -> {
-                    // If the refresh result lacks a timestamp, use the dashboard snapshot's time.
-                    if (!status.refreshed && status.lastRetrievedText.isEmpty() && !cachedTime.isEmpty()) {
-                        return status.statusText + " Last successful retrieval " + cachedTime + ".";
+                    // If the refresh result lacks a timestamp, use the
+                    // dashboard snapshot's time.
+                    if (!status.refreshed && status.lastRetrievedText.isEmpty()
+                            && !cachedTime.isEmpty()) {
+                        return status.statusText + " Last successful retrieval "
+                                + cachedTime + ".";
                     }
                     return status.statusText;
                 })
-                .orElse(cachedTime.isEmpty() ? " " : "Last successful retrieval " + cachedTime + ".");
+                .orElse(cachedTime.isEmpty() ? " " :
+                        "Last successful retrieval " + cachedTime + ".");
         refreshStatus.setText(text);
     }
 
     private void updateControls() {
-        // Disable controls whose actions depend on a page while that page loads.
+        // Disable controls whose actions depend on a page while that page
+        // loads.
         locations.setEnabled(!loading && locations.getItemCount() > 1);
         categories.setEnabled(!loading && categories.getItemCount() > 1);
         openButton.setEnabled(!loading && reports.getSelectedValue() != null);
