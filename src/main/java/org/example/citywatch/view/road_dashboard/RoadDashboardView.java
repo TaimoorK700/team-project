@@ -185,6 +185,9 @@ public final class RoadDashboardView extends JPanel {
                 page.categories.forEach(category ->
                         categories.addItem(new Choice(Optional.of(category), categoryLabel(category))));
                 select(categories, page.selectedCategory);
+
+                rows.clear();
+                page.rows.forEach(rows::addElement);
             } finally {
                 rendering = false;
             }
