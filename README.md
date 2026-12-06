@@ -103,7 +103,7 @@ As a user, I want to bookmark road restrictions and TTC alerts and review change
 3. The application applies the user's category preferences and recency filter.
 4. The application calculates a relevance score using documented rules for proximity, recency, category preferences, and source-reported severity where available.
 5. The application displays matching reports in relevance order with their sources and available times.
-6. The user can narrow the results by saved location or restriction type.
+6. The user can narrow the results by saved location.
 
 **Outcome:** The user can see which road restrictions are most relevant to their saved places.
 
