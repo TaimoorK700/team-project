@@ -34,7 +34,6 @@ public final class RoadDashboardView extends JPanel {
     private final Consumer<String> onOpen;
 
     private final JComboBox<Choice> locations = new JComboBox<>();
-    private final JComboBox<Choice> categories = new JComboBox<>();
     private final DefaultListModel<Row> rows = new DefaultListModel<>();
     private final JList<Row> reports = new JList<>(rows);
     private final JButton openButton = new JButton("Open details");
@@ -58,15 +57,12 @@ public final class RoadDashboardView extends JPanel {
         this.refreshViewModel = refreshViewModel;
         this.onOpen = onOpen;
 
-        // Set up the selectors above the results and the status messages below.
+        // Set up the controls above the results and the status messages below.
         setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
         locations.addItem(Choice.all("All locations"));
-        categories.addItem(Choice.all("All types"));
         JPanel controls = new JPanel();
         controls.add(new JLabel("Saved location"));
         controls.add(locations);
-        controls.add(new JLabel("Restriction type"));
-        controls.add(categories);
         controls.add(refreshButton);
         controls.add(openButton);
         add(controls, BorderLayout.NORTH);
@@ -94,7 +90,6 @@ public final class RoadDashboardView extends JPanel {
         // Filter changes reload the dashboard. Open details forwards the
         // original match.
         locations.addActionListener(event -> filterChanged());
-        categories.addActionListener(event -> filterChanged());
         reports.addListSelectionListener(event -> updateControls());
         openButton.addActionListener(event -> {
             Row selected = reports.getSelectedValue();
@@ -144,13 +139,12 @@ public final class RoadDashboardView extends JPanel {
         }
         loading = true;
         Optional<String> location = selectedId(locations);
-        Optional<String> category = selectedId(categories);
         updateControls();
 
         new SwingWorker<Void, Void>() {
             @Override
             protected Void doInBackground() {
-                controller.load(location, category);
+                controller.load(location, Optional.empty());
                 return null;
             }
 
@@ -189,13 +183,6 @@ public final class RoadDashboardView extends JPanel {
                 page.locations.forEach(location -> locations.addItem(
                         new Choice(Optional.of(location.id), location.label)));
                 select(locations, page.selectedLocationId);
-
-                categories.removeAllItems();
-                categories.addItem(Choice.all("All types"));
-                page.categories.forEach(category ->
-                        categories.addItem(new Choice(Optional.of(category),
-                                categoryLabel(category))));
-                select(categories, page.selectedCategory);
 
                 rows.clear();
                 page.rows.forEach(rows::addElement);
@@ -250,7 +237,6 @@ public final class RoadDashboardView extends JPanel {
         // Disable controls whose actions depend on a page while that page
         // loads.
         locations.setEnabled(!loading && locations.getItemCount() > 1);
-        categories.setEnabled(!loading && categories.getItemCount() > 1);
         openButton.setEnabled(!loading && reports.getSelectedValue() != null);
         refreshButton.setEnabled(!refreshing);
     }
@@ -267,19 +253,6 @@ public final class RoadDashboardView extends JPanel {
                 box.setSelectedIndex(index);
                 return;
             }
-        }
-    }
-
-    private static String categoryLabel(final String category) {
-        switch (category) {
-            case "CONSTRUCTION":
-                return "Construction";
-            case "ROAD_CLOSED":
-                return "Road closure";
-            case "HAZARD":
-                return "Road hazard";
-            default:
-                return category;
         }
     }
 
