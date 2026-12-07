@@ -365,7 +365,7 @@ Both adapters would retain source attribution and available timestamps. They wou
 
 ### UML Class Diagram
 
-TBD
+<img width="2518" height="1610" alt="bookmarks" src="https://github.com/user-attachments/assets/9317825f-1f04-4a41-bb24-cf44d9888562" />
 
 ### Sequence Diagrams
 
