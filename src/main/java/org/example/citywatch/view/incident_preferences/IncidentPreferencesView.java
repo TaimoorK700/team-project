@@ -79,8 +79,6 @@ public final class IncidentPreferencesView extends JPanel {
         JPanel form = new JPanel(new GridLayout(0, 2, 8, 8));
         form.add(new JLabel("Report recency"));
         form.add(ageChoices);
-        form.add(new JLabel("Reports with unknown timestamps"));
-        form.add(includeUnknownTimes);
 
         rankingDescription.setEditable(false);
         rankingDescription.setFocusable(false);
