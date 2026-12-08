@@ -265,14 +265,15 @@ public final class TtcDisruptionsView extends JPanel {
         } else {
             AlertItem alert = item.get();
             StringBuilder text = new StringBuilder();
-            text.append("<b>").append(html(alert.title)).append("</b<br><br>");
+            text.append("<b>").append(html(alert.title)).append("</b><br><br>");
             if (!alert.affectedText.isEmpty()) {
-                text.append(html(alert.affectedText)).append("<br><br>");
+                String names = alert.affectedText.replaceFirst("^Affects: ", "");
+                text.append("<b>Affects</b>: ").append(html(names)).append("<br><br>");
             }
             text.append("<b>When</b>: ").append(alert.timeText)
                     .append("<br><br>");
             if (!alert.description.isEmpty()) {
-                text.append(alert.description).append("</b><br><br>");
+                text.append(html(alert.description)).append("<br><br>");
             }
             text.append("<b>Source</b>: TTC");
             if (!alert.sourceUrl.isEmpty()) {
