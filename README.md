@@ -240,10 +240,6 @@ The proposed MVP would be a Java desktop application with a Swing GUI, one local
 | Lian | Use Case 5 -- Manage Transit Subscriptions, Use Case 6 -- View Matching TTC Disruptions |
 | Michael | Use Case 7 -- Manage Bookmarks, Use Case 8 -- Review Bookmarked Incident Updates, Use Case 9 -- Refresh Reports |
 
-Taimoor also leads the shared Swing application shell, navigation, and local profile storage. Mohid implements the Toronto Road Restrictions adapter, and Lian implements the TTC service alerts adapter and verifies the identifiers needed for matching. Michael leads the shared refresh process, report cache, and change detection. The team agrees on the incident model and data access interfaces early so that each use case can be developed and tested with sample reports.
-
-The minimum working demonstration would allow a user to save a location and preferences, refresh reports, view ranked road restrictions, inspect alerts for a subscribed TTC service, bookmark a report, and review a detected change. The user can restart the application and recover their saved profile data.
-
 ---
 
 ## Entities
