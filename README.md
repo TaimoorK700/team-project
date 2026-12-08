@@ -113,22 +113,6 @@ As a user, I want to bookmark road restrictions and TTC alerts and review change
 - A report needs usable coordinates to qualify as nearby. Missing severity is treated as unknown.
 - If a refresh fails, the dashboard labels retained road reports with their last successful retrieval time.
 
-#### Road restriction ranking
-
-The ranker scores the matches returned by the nearby road restriction filter. Each score component is between 0 and 1.
-
-| Component | Scoring rule |
-| --- | --- |
-| Proximity | `500 / (500 + distanceInMetres)`. The score is 1 at 0 m and 0.5 at 500 m. |
-| Recency | Use the source update time when available, then fall back to the reported time. The score starts at 1 and decreases linearly to 0 over seven days. Future timestamps score 1 and missing timestamps score 0. |
-| Preferred category | An explicitly preferred category scores 1. Other categories and profiles with an empty preferred category list score 0 for this component. |
-| Reported severity | `None` scores 0, `Low` scores 1/3, `Medium` scores 2/3, and `High` scores 1. Missing or unrecognized values stay unknown and contribute zero points. |
-
-The total is the weighted average of the four component scores, using the profile's saved weights. Results sort by total score from highest to lowest. Equal scores sort by source name and then source record ID in ascending order.
-
-Each ranked result retains the original match, including its saved location and distance, along with the total and individual scores.
-
-
 ### Use Case 4 -- Inspect a Road Restriction
 
 **Related user story:** User Story 2
