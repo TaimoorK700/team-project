@@ -30,7 +30,7 @@ Users can also subscribe to TTC routes and stations and see matching service ale
 
 As a user, I want to save important locations, set a monitoring radius for each, and choose incident preferences so that CityWatch focuses on road restrictions relevant to me.
 
-### User Story 2 -- View a Prioritized Incident Dashboard
+### User Story 2 -- View Road Restrictions
 
 As a user, I want to see nearby road restrictions ranked by relevance, with their sources and available times, so that I can quickly understand which disruptions might affect me.
 
