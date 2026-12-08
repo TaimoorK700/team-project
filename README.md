@@ -369,7 +369,7 @@ Both adapters would retain source attribution and available timestamps. They wou
 
 ### Sequence Diagrams
 
-TBD
+<img width="3792" height="1498" alt="mermaid-diagram-2026-12-08-093442" src="https://github.com/user-attachments/assets/16da4a65-9953-4ad4-858d-a882b02613f9" />
 
 ---
 
@@ -377,26 +377,4 @@ TBD
 
 Run `org.example.citywatch.app.Main` from your IDE using Java 11 or later.
 It opens one CityWatch window with tabs for Saved Locations, Incident Preferences,
-Road Dashboard, TTC Disruptions, and Bookmarks. Unfinished features show placeholders.
-
-### Registering a Feature View
-
-`AppBuilder` constructs each feature's view, controller, interactor, presenter, and
-view model. Replace the relevant placeholder in `build()` with the constructed
-view using `window.addView("Feature Name", view)`. `MainWindow` handles navigation
-and keeps the same view instances when switching tabs.
-
-Pass `AppBuilder`'s existing `profileRepository` to feature interactors so all
-features use the same local profile. When the report cache implementation is
-available, construct one shared instance in `AppBuilder` and pass it to each
-feature that needs it. Saved Locations is already wired through this builder.
-
----
-
-## Notes
-
-The application will follow Clean Architecture. A Swing view sends user actions to its controller, which passes input to the interactor through an input boundary. The interactor applies the use case logic and accesses reports or profile data through interfaces defined in the use case layer. It sends output through an output boundary to a presenter, which updates the view model used by the view.
-
-The application entry point will connect the Swing views, controllers, interactors, presenters, and data access implementations. The road and TTC adapters will implement the same report source interface so the shared refresh use case can call both. The dashboard, TTC view, and bookmarks will read from the same report cache through their data access interfaces.
-
-Each use case lead will write interactor tests for their work. Sample reports and in-memory data access implementations will support testing location validation, radius matching, ranking, TTC subscriptions, bookmarks, and change detection.
+Road Dashboard, TTC Disruptions, and Bookmarks.
